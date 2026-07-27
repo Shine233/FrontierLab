@@ -2,10 +2,10 @@
 type: method-comparison
 title: "Any-view Visual Geometry Foundation Models"
 direction: [3d-reconstruction, dense-vision, robotics-autonomous-driving]
-methods: [Depth-Anything-3, VGGT-Omega, VGGT, Pi3, MapAnything, LingBot-Map, Depth-Anything-2, DUSt3R, MASt3R, CUT3R, MoGe-3, FoundationGeo]
+methods: [Depth-Anything-3, VGGT-Omega, VGGT, Pi3, MapAnything, LingBot-Map, Depth-Anything-2, DUSt3R, MASt3R, CUT3R, MoGe-3, FoundationGeo, D4RT]
 status: initial-completed
 confidence: medium
-updated: 2026-07-23
+updated: 2026-07-27
 ---
 
 # Any-view Visual Geometry Foundation Models 横向对比
@@ -24,6 +24,7 @@ updated: 2026-07-23
 | **online visual mapping 主候选** | **LingBot-Map** | causal streaming、长视频、实时 pose/depth/point cloud 明确；与 DA3 的离线 any-view 范式互补 | 训练代码未开源；没有显式 loop closure；不是多先验 prompt 模型 |
 | **单目 depth baseline** | **Depth Anything 2** | 轻量、成熟、单图相对/metric depth 仍实用 | 不输出多视图一致 pose/ray/point cloud；不能替代 DA3 的 any-view geometry |
 | **单目细节保真主候选** | **MoGe-3** | 把细化从 2D 图像空间搬到 3D 稀疏体素空间（voxel shell + sparse conv），9 个 zero-shot benchmark 上细节指标（局部 point F1/boundary F1/严格 δ）明显领先 MoGe-2/Depth Pro/UniK3D 等，同时保持 metric 输出 | **代码/权重截至 2026-07-23 未发布**（仅公告 coming soon），当前不可复现；数值来自论文/项目页，未本地核实 |
+| **动态 4D + 统一查询接口主候选** | **D4RT** | 编码一次得固定 Global Scene Representation，之后任意时空查询 `q=(u,v,t_src,t_tgt,t_cam)` 独立 cross-attend 解码；同一 decoder 覆盖 3D 跟踪/点云/深度/内外参；Fig. 3 位姿精度与 200+ FPS 同时占据右上角，60 FPS 下可维持 550 条 track（STv2 的约 19 倍） | **无官方代码/权重**（项目页与 arXiv 均无仓库入口），当前完全不可复现；"CVPR 2026 Best Paper" 仅项目页自述、待核验；训练需 64 TPU + DeepMind 内部 Kauldron + 未公开 internal 数据 |
 | **单目 metric 主候选（开源）** | **FoundationGeo** | 两阶段 relative→metric 显式桥接（逐像素 scale field + ray 修正场），7 个零样本基准 metric 平均 AbsRel 14.8/δ₁ 80.8，优于 MoGe-2/UniDepth V2/DepthPro，且不需真值内参；代码 MIT、训练/权重/评测全开源 | 内参分布外（极端长焦/鱼眼）泛化仍是瓶颈；「平均超基线 5.2%」聚合口径存疑 |
 
 ## 1. 方法分工
@@ -39,7 +40,9 @@ updated: 2026-07-23
 | 单图相对深度、部署简单 | DA2 或 DA3MONO-LARGE | DA2 生态成熟；DA3MONO 在论文 Table 10 中比 DA2 student 更强 |
 | 只有单张图、要 metric point map 且需要真实尺度，追求即用开源 | FoundationGeo | 单图无需内参先验即出 metric 点图；代码/训练/权重/评测全 MIT 开源，可直接跑官方 eval 复现 |
 | 只有单张图、场景含大量细结构（栏杆/树枝/物体边界），要精细几何保真 | MoGe-3（watch，待权重发布） | SSR 把细化搬进 3D 稀疏体素空间，避免 2D 解码器跨深度断层的特征混合，细节指标（Point F1/boundary F1）明显领先同类单目模型；但代码权重未发布，当前只能规划不能立即用 |
-| 研究架构机制 | DA3 vs VGGT vs Pi3 | DA3 的“plain transformer + depth-ray”与 VGGT/Pi3 是清晰对照 |
+| 动态视频要稠密 3D 点轨迹（含遮挡后重现），且要极高吞吐 | D4RT（watch，无代码） | 查询独立解码使 track 数与编码成本脱钩，60 FPS 下 550 条 / 1 FPS 下 40k 条 track；但无官方实现，只能作为设计参考与指标上界 |
+| 想在同一权重上按需切换稀疏点跟踪 / 稠密点云 / 深度图 / 位姿 | D4RT（watch，无代码） | 任务差异只体现在查询模式（固定或扫描哪几个坐标分量），不需要 task-specific head |
+| 研究架构机制 | DA3 vs VGGT vs Pi3 vs D4RT | DA3 的“plain transformer + depth-ray”与 VGGT/Pi3 是清晰对照 |
 
 ## 2. 一页总表
 
@@ -136,6 +139,28 @@ updated: 2026-07-23
 - **MoGe-3 未开源，数值全部来自论文/项目页，未经本地复现**；**FoundationGeo 已开源（代码 MIT，训练/权重/评测全公开）**，具备可直接复现的条件。这一开源状态差异本身就是选型时的强约束：MoGe-3 目前只能"规划关注"，FoundationGeo 可以"立即验证接入"。
 - 拿不准的地方均标注定性判断（如"细节增益明显""metric 泛化更鲁棒"），不编造跨论文的精确数字对比。
 
+## 3.8 查询式统一接口分支：D4RT
+
+上表主体（DA3 / VGGT / VGGT-Ω / Pi3 / MapAnything / LingBot-Map）都是**稠密逐帧输出**架构：一次前向对每帧每像素给出几何量，任务差异体现在不同的 decoder head。D4RT 换了一个正交的轴——**把"要解码哪个时空点"变成输入参数**，解码器只有一个，任务差异只体现在查询模式。
+
+| 维度 | D4RT | 稠密逐帧派（DA3 / VGGT / VGGT-Ω / Pi3） |
+|---|---|---|
+| 输出粒度由谁决定 | 由查询数量决定；同一权重可稀疏（几条 track）也可稠密（Algorithm 1 覆盖全像素） | 由架构决定；输出是固定的逐帧稠密张量 |
+| 任务如何切换 | 只改查询 `(u,v,t_src,t_tgt,t_cam)` 中哪些分量固定/扫描：点跟踪 / 点云 / 深度图 / 内外参 | 换 task-specific head（VGGT 多 head、DA3 dual-DPT + GS-DPT） |
+| 参考系 | `t_cam` 是显式可指定的查询参数，用户按需选参考帧 | VGGT/DUSt3R 以首帧为参考系；Pi3 反方向走 reference-free / permutation-equivariant |
+| 动态场景对应关系 | 原生支持（`t_src≠t_tgt` 即跨帧对应），是主打能力 | VGGT/DA3/Pi3 无动态对应；VGGT-Ω 用大规模动态数据训练覆盖动态场景，但输出仍是逐帧几何而非点轨迹 |
+| 编码成本与查询数量的关系 | 完全脱钩：`F` 只算一次，加查询只加解码边际成本（decoder 仅 144M） | 耦合：提高输出规模需重跑整个稠密前向 |
+| 效率定位 | Fig. 3 位姿精度与吞吐同时最优（200+ FPS，约 VGGT 的 9 倍、MegaSaM 的两个数量级） | 精度-速度普遍呈 trade-off 分布 |
+| 规模 | encoder ViT-g + decoder 144M；训练 64 TPU / 500k 步 / 约 2 天 | VGGT-Ω 走到 10B / 128 H100；DA3 复用 DINOv2 plain transformer |
+| 开源现状 | **无官方代码/权重**，项目页与 arXiv 均无仓库入口 | DA3 Apache 代码 + 分级权重；VGGT-Ω 仅推理 + gated 权重；Pi3 含 training branch |
+
+**可比性说明**：
+
+- D4RT 与 VGGT / MapAnything / π³ 在 Sintel / ScanNet / RealEstate10K 上有**共同评测集**（论文 Tab. 5/6 直接列出这些 baseline 的数字），因此与主表方法的位姿/深度对比是论文内的直接对照，比 §3.7 的跨论文三角推断可靠。
+- 但 Fig. 3 的 FPS 对比需要保留：论文明确"移除了 baseline 中与相机估计无关的解码头以保证公平对比"，即这些数字**不是各 baseline 官方默认配置下的吞吐**，重现需按论文附录还原该处理（本记录未能访问附录）。
+- D4RT **未与 VGGT-Ω / DA3 直接对照**（时间线与 baseline 选择所限），"D4RT vs VGGT-Ω 谁更强"目前无论文级证据，只能定性说两者优化的是不同轴：VGGT-Ω 是规模化稠密派的上限，D4RT 是接口灵活性与吞吐的上限。
+- 所有 D4RT 数值均为论文转述，**无代码无权重、未本地复现**；且"CVPR 2026 Best Paper" 目前只有项目页自述，WebSearch 核验时工具持续 500，未完成独立交叉验证。
+
 ## 4. 复现优先级
 
 1. **VGGT-Ω gated checkpoint sanity check**：申请 `facebook/VGGT-Omega` 权重，先跑 3-10 张图和一个短视频，导出 depth / cameras / GLB，记录 1B-512 显存和速度。
@@ -148,6 +173,7 @@ updated: 2026-07-23
 8. **许可证筛选**：商业相关实验优先使用 Apache 权重或仅记录 CC BY-NC / FAIR Noncommercial 权重为 research-only。
 9. **FoundationGeo inference sanity check**：拉 `mxliu-hku/FoundationGeo-1.1` 权重，跑官方 eval 脚本在公开评测集（Ruicheng/monocular-geometry-evaluation）复现 metric AbsRel/δ₁，记录与论文数字的差异。
 10. **MoGe-3 watch**：持续跟踪 `microsoft/MoGe` 仓库，待 `moge-3-vitl`/`moge-3-vitg` 权重上线后立即做 NYUv2/iBims-1 zero-shot 推理，比对 Point F1/boundary F1；发布前不建议投入复现资源。
+11. **D4RT watch + Algorithm 1 独立验证**：官方无代码，主体不可复现；但 Algorithm 1（占用网格稠密跟踪）与具体模型解耦，可先在任意已有前馈点跟踪模型上单独实现，验证其加速比是否成立——这是本篇成本最低且可立即执行的部分。同时跟踪 DeepMind 是否在 CVPR 2026 前后放出代码/权重。
 
 ## 5. 不确定性
 
@@ -158,6 +184,8 @@ updated: 2026-07-23
 - DA3 README 提到 `-1.1` 权重修复 training bug；论文表格与 refreshed checkpoints 的精确对应关系需复跑确认。
 - MoGe-3 代码/权重截至 2026-07-23 未发布，所有数值来自论文/项目页，未经本地复现；与 FoundationGeo 无共同 baseline 表，跨论文对照仅为粗略三角推断，不可视为严格可比。
 - FoundationGeo 摘要中「平均超更重 baseline 5.2%」的聚合口径与权重许可证逐仓核实情况仍待补充（见 papers 分析文件的存疑标注）。
+- D4RT 无官方代码/权重，全部数值来自论文转述；Fig. 3 的 FPS 对比基于"移除 baseline 无关解码头"的处理，非各 baseline 官方默认配置；且 D4RT 未与 VGGT-Ω / DA3 直接对照，两者强弱无论文级证据。
+- D4RT 项目页自述的「CVPR 2026 Best Paper」尚未独立核验（WebSearch 持续 500），frontmatter 与正文均保留"待核验"标注。
 
 ## Sources
 
@@ -179,3 +207,6 @@ updated: 2026-07-23
 - FoundationGeo analysis note: [`../../papers/3d-reconstruction/2026-foundationgeo.md`](../../papers/3d-reconstruction/2026-foundationgeo.md)
 - FoundationGeo paper: <https://arxiv.org/abs/2607.11588>
 - FoundationGeo GitHub: <https://github.com/mx-liu6/FoundationGeo>
+- D4RT analysis note: [`../../papers/3d-reconstruction/2026-d4rt.md`](../../papers/3d-reconstruction/2026-d4rt.md)
+- D4RT paper: <https://arxiv.org/abs/2512.08924>
+- D4RT project page（无代码入口）: <https://d4rt-paper.github.io/>

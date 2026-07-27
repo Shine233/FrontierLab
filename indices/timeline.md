@@ -2,6 +2,7 @@
 
 ## 2026
 
+- [D4RT](.././papers/3d-reconstruction/2026-d4rt.md) — 把动态 4D 场景重建重构成一个统一的编码器-解码器查询接口：编码器把视频压成一个固定的 Global Scene Representation，解码器对任意 (2D 点, 源时刻, 目标时刻, 参考相机) 组成的查询独立解码出 3D 位置，用同一套权重通过改变查询模式覆盖点云、深度图、点跟踪、内外参五类任务，从而摆脱按任务定制 dense decoder 的架构负担，换来数量级的推理加速。
 - [DreamZero](.././papers/world-models/2026-dreamzero.md) — 
 - [FoundationGeo](.././papers/3d-reconstruction/2026-foundationgeo.md) — 两阶段单目度量几何：Stage-1 用 DINOv3 初始化的 ViT 在 10.2M 多域样本上训一个仿射不变（relative）点图模型；Stage-2 冻结/复用该 backbone，加一组逐像素空间标定场（scale field S + ray-direction 修正场 Δ）把 relative 几何显式桥接到 metric 尺度，产出度量一致的 3D point map。
 - [LingBot-Map](.././papers/3d-reconstruction/2026-lingbot-map.md) — 用 Geometric Context Attention 把流式状态拆成 anchor / local window / trajectory memory 三级上下文，在保持因果 streaming 的同时把每帧新增上下文从整图 token 压到少量 context token，实现万帧级实时在线 3D 重建。
@@ -17,7 +18,7 @@
 - [X-World](.././papers/world-models/2026-x-world.md) — 
 - [Xiaomi Auto World Model / JointWM](.././papers/world-models/2026-xiaomi-auto-world-model.md) — 
 
-方向分布：3d-reconstruction: 9, dense-vision: 5, depth-estimation: 1, efficient-training-inference: 2, evaluation-benchmarks: 8, generation-diffusion: 6, image-matching: 1, monocular-depth: 1, multi-agent: 1, online-streaming: 1, robotics-autonomous-driving: 10, vision-foundation-models: 1, visual-localization: 2, world-models: 6
+方向分布：3d-reconstruction: 10, dense-vision: 6, depth-estimation: 1, efficient-training-inference: 2, evaluation-benchmarks: 8, generation-diffusion: 6, image-matching: 1, monocular-depth: 1, multi-agent: 1, online-streaming: 1, robotics-autonomous-driving: 10, vision-foundation-models: 1, visual-localization: 2, world-models: 6
 
 ## 2025
 

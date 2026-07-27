@@ -30,6 +30,7 @@
 - [TTT3R](.././papers/3d-reconstruction/2025-ttt3r.md) （2025）
 - [VGGT](.././papers/3d-reconstruction/2025-vggt.md) （2025）
 - [WinT3R](.././papers/3d-reconstruction/2025-wint3r.md) （2025）
+- [D4RT](.././papers/3d-reconstruction/2026-d4rt.md) （2026）
 - [FoundationGeo](.././papers/3d-reconstruction/2026-foundationgeo.md) （2026）
 - [LingBot-Map](.././papers/3d-reconstruction/2026-lingbot-map.md) （2026）
 - [LoMa](.././papers/image-matching/2026-loma.md) （2026）
@@ -63,6 +64,7 @@
 - [TTT3R](.././papers/3d-reconstruction/2025-ttt3r.md) （2025）
 - [VGGT](.././papers/3d-reconstruction/2025-vggt.md) （2025）
 - [WinT3R](.././papers/3d-reconstruction/2025-wint3r.md) （2025）
+- [D4RT](.././papers/3d-reconstruction/2026-d4rt.md) （2026）
 - [FoundationGeo](.././papers/3d-reconstruction/2026-foundationgeo.md) （2026）
 - [MAGiSt3R](.././papers/3d-reconstruction/2026-magist3r.md) （2026）
 - [MoGe-3](.././papers/3d-reconstruction/2026-moge3.md) （2026）

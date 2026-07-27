@@ -11,6 +11,7 @@ github: ""   # 项目页标注 "Code (coming soon)"，截至核实未放出仓�
 open_source: false
 license: ""  # 代码未发布，未声明许可证；项目页本身为 CC BY-SA 4.0
 training_open_source: "unknown"  # 代码/训练脚本均未发布，无法核实
+oss_last_checked: 2026-07-27  # 复核项目页：仍只写 "Code (coming soon)"，无 GitHub 仓库链接，状态未变
 direction: [3d-reconstruction, dense-vision, online-streaming, multi-agent]
 method_family: [feed-forward-3d-reconstruction, pointmap-regression, online-streaming-reconstruction, multi-agent-slam, pose-graph-optimization, loop-closure]
 tasks: [dense-pointmap-estimation, camera-tracking, 3d-reconstruction, multi-agent-mapping, loop-closure]

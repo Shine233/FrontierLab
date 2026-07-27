@@ -12,6 +12,7 @@ github: "https://github.com/dtc111111/Reloc-VGGT"
 open_source: false
 license: "CC BY-NC-SA 4.0 (arXiv listing); code/weights license not released"
 training_open_source: false
+oss_last_checked: 2026-07-27
 weights_availability: "unknown; no public weights found in the placeholder GitHub repo as of 2026-06-04."
 data_availability: "Training follows Reloc3r-style posed image-pair datasets (~8M posed image pairs per the paper); full training data package is not released by Reloc-VGGT."
 direction: [visual-localization, 3d-reconstruction, robotics-autonomous-driving, evaluation-benchmarks]

@@ -3,15 +3,16 @@
 > 由 `scripts/scan_open_source.py` 从 frontmatter 生成。
 > 重新核实某篇后：更新其 `open_source`/`training_open_source`，回填 `oss_last_checked: YYYY-MM-DD`，重跑本脚本。
 
-## 未开源（10）
+## 未开源（11）
 
 | Paper | Year | open_source | training | 上次核实 | Repo |
 |---|---:|---|---|---|---|
 | [SIFT](.././papers/3d-reconstruction/2004-sift.md) | 2004 | closed | n/a | — | [repo](https://www.cs.ubc.ca/~lowe/keypoints/) |
 | [KinectFusion](.././papers/3d-reconstruction/2011-kinectfusion.md) | 2011 | closed | n/a | — | [repo](https://github.com/PointCloudLibrary/pcl) |
-| [MAGiSt3R](.././papers/3d-reconstruction/2026-magist3r.md) | 2026 | closed | unknown | — | [repo](https://zorangong.github.io/magist3r_page/) |
-| [MoGe-3](.././papers/3d-reconstruction/2026-moge3.md) | 2026 | closed | unknown | — | [repo](https://github.com/microsoft/MoGe) |
-| [Reloc-VGGT](.././papers/visual-localization/2026-reloc-vggt.md) | 2026 | closed | closed | — | [repo](https://github.com/dtc111111/Reloc-VGGT) |
+| [D4RT](.././papers/3d-reconstruction/2026-d4rt.md) | 2026 | closed | unknown | 2026-07-27 | — |
+| [MAGiSt3R](.././papers/3d-reconstruction/2026-magist3r.md) | 2026 | closed | unknown | 2026-07-27 | [repo](https://zorangong.github.io/magist3r_page/) |
+| [MoGe-3](.././papers/3d-reconstruction/2026-moge3.md) | 2026 | closed | unknown | 2026-07-27 | [repo](https://github.com/microsoft/MoGe) |
+| [Reloc-VGGT](.././papers/visual-localization/2026-reloc-vggt.md) | 2026 | closed | closed | 2026-07-27 | [repo](https://github.com/dtc111111/Reloc-VGGT) |
 | [X-Cache](.././papers/efficient-training-inference/2026-x-cache.md) | 2026 | closed | closed | — | — |
 | [X-Foresight](.././papers/world-models/2026-x-foresight.md) | 2026 | closed | closed | — | — |
 | [X-Mind](.././papers/world-models/2026-x-mind.md) | 2026 | closed | closed | — | — |

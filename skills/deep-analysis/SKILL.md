@@ -27,6 +27,24 @@ description: 按仓库深度模板（架构/原理/公式/性能+配图）分析
 5. 完成后从 `journal.jsonl` 取每个 agent 的 result dict（**不要**读被截断的 .output）；按 slug 去重，保留 verify（后出现）那份，加长度守卫 `len(markdown) >= 0.6*len(prev)` 防止拿到占位稿。
 6. 落盘每篇 markdown 到 `papers/<dir>/<slug>.md`；核对 agent 下载的图片确实在 `assets/<dir>/<slug>/`（`test -f && file`），删掉编造/放错年份的孤儿目录。
 
+### ⚠️ workflow stall：不要重试，换路径
+
+`create-papers.js` 的 verify 阶段把完整 markdown 塞进 prompt 并要求逐字返回。论文一大就 stall，且**重试无用**：2026-07-27 分析 D4RT 时 6 次尝试全部 `no progress for 180000ms`，`result: []`，烧掉 375k tokens / 223 tool uses / ~9080s，磁盘零产出。
+
+症状（任一出现即判定，立刻停手）：
+
+- `pipeline[0] failed: agent stalled on all N attempts`
+- `agents_done: 0` 且 `agents_error: 1`
+- journal 里 result 为空数组
+
+**换成单 agent 落盘路径**（D4RT 用这条一次成功，240 行达标）：派一个 `executor`，prompt 里必须写明
+
+1. 用 Write 直接写 `papers/<dir>/<slug>.md`，**不要把完整 markdown 作为返回值**；
+2. 只返回 ≤500 字报告（做了什么、开源状态核实结论、留了哪些 unknown、遗留待办）；
+3. 附上深度模板小节清单、公式规范、已下载好的图片路径（复用可省一轮抓图）。
+
+单 agent 不会自己收尾——它只动那一个文件。对比文件、索引、KB-MEMORY 全部要主控自己按下面「收尾」补完。
+
 ## 手动路径（单篇/无 workflow）
 直接走 `paper-read` skill 的步骤 1-10（同样的深度模板 + 取图 + 公式规范 + 横向对比 + 索引重建）。
 

@@ -4,7 +4,7 @@ title: "3D Reconstruction 方向发展全景（2000 → 2026）"
 direction: [3d-reconstruction]
 status: draft
 confidence: medium
-updated: 2026-07-01
+updated: 2026-07-27
 ---
 
 # 3D Reconstruction 方向发展全景（2000 → 2026）
@@ -44,6 +44,7 @@ timeline
              : MoGe-3 单目几何 3D 体素细化
              : FoundationGeo 单目 metric 标定场
              : MAGiSt3R 多智能体协作重建
+             : D4RT 查询式统一 4D 解码接口
 ```
 
 > 说明：Mermaid `timeline` 在 GitHub 网页会渲染成时间轴图；在 Obsidian 中需启用 Mermaid（内置，默认开）。节点内不能放链接，具体论文链接见下方状态清单。
@@ -92,6 +93,7 @@ timeline
 | ✅ | 2026 | MoGe-3 | 单目几何 2D→3D 稀疏体素细化，恢复细结构 | [2026-moge3](../../papers/3d-reconstruction/2026-moge3.md) |
 | ✅ | 2026 | FoundationGeo | 单目 metric 几何，逐像素标定场桥接 relative→metric | [2026-foundationgeo](../../papers/3d-reconstruction/2026-foundationgeo.md) |
 | ✅ | 2026 | MAGiSt3R | 多智能体协作前馈重建 + PGO 抑漂移 | [2026-magist3r](../../papers/3d-reconstruction/2026-magist3r.md) |
+| ✅ | 2026 | D4RT | 编码一次 + 任意时空查询独立解码，单 decoder 统一 4D 几何接口 | [2026-d4rt](../../papers/3d-reconstruction/2026-d4rt.md) |
 
 ### 跨方向关联（已分析，direction 含 3d-reconstruction）
 
@@ -102,7 +104,7 @@ timeline
 
 ## 3. 已分析 vs 待补充 小结
 
-- **已独立分析（3d-recon 主目录，28 篇）：** 历史里程碑 SIFT(2004)、KinectFusion(2011)、COLMAP(2016)、NeRF(2020)、Instant-NGP(2022)、3DGS(2023) 已补齐；前馈谱系 DUSt3R(2023)→MASt3R(2024)→{Spann3R、Fast3R、MV-DUSt3R}→VGGT(2025)→{Depth Anything 3、MapAnything、CUT3R、OmniVGGT、HunyuanWorld-Mirror}→{VGGT-Ω、Pi3、LingBot-Map}(2026) 全部入库；动态/流式分支 MonST3R、MegaSaM、Stream3R、Wint3R、TTT3R 亦已补齐；2026-07 新增单目几何 MoGe-3（2D→3D 体素细化）、FoundationGeo（单目 metric 标定场）与多智能体 MAGiSt3R。
+- **已独立分析（3d-recon 主目录，29 篇）：** 历史里程碑 SIFT(2004)、KinectFusion(2011)、COLMAP(2016)、NeRF(2020)、Instant-NGP(2022)、3DGS(2023) 已补齐；前馈谱系 DUSt3R(2023)→MASt3R(2024)→{Spann3R、Fast3R、MV-DUSt3R}→VGGT(2025)→{Depth Anything 3、MapAnything、CUT3R、OmniVGGT、HunyuanWorld-Mirror}→{VGGT-Ω、Pi3、LingBot-Map}(2026) 全部入库；动态/流式分支 MonST3R、MegaSaM、Stream3R、Wint3R、TTT3R 亦已补齐；2026-07 新增单目几何 MoGe-3（2D→3D 体素细化）、FoundationGeo（单目 metric 标定场）、多智能体 MAGiSt3R，以及 D4RT——它把"稠密逐帧输出"这条主线之外的另一个轴打开：编码一次得固定场景表示，之后任意时空查询独立解码，任务差异只体现在查询模式而非 decoder head。
 - **本方向 survey 已全部落地为独立分析文件**，🟡/⬜ 清零。后续新论文按 paper-read SOP 增量补入并同步本表。
 
 ## 4. 补全路线（优先级）

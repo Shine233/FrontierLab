@@ -121,6 +121,10 @@
 
 - [LoMa](.././papers/image-matching/2026-loma.md) （2026）
 
+## decoupled-encoder-decoder
+
+- [D4RT](.././papers/3d-reconstruction/2026-d4rt.md) （2026）
+
 ## deep-visual-slam
 
 - [MegaSaM](.././papers/3d-reconstruction/2025-megasam.md) （2025）
@@ -195,6 +199,7 @@
 ## dynamic-4d-reconstruction
 
 - [MonST3R](.././papers/3d-reconstruction/2025-monst3r.md) （2025）
+- [D4RT](.././papers/3d-reconstruction/2026-d4rt.md) （2026）
 
 ## early-multiview-fusion
 
@@ -227,6 +232,7 @@
 - [TTT3R](.././papers/3d-reconstruction/2025-ttt3r.md) （2025）
 - [VGGT](.././papers/3d-reconstruction/2025-vggt.md) （2025）
 - [WinT3R](.././papers/3d-reconstruction/2025-wint3r.md) （2025）
+- [D4RT](.././papers/3d-reconstruction/2026-d4rt.md) （2026）
 - [FoundationGeo](.././papers/3d-reconstruction/2026-foundationgeo.md) （2026）
 - [MAGiSt3R](.././papers/3d-reconstruction/2026-magist3r.md) （2026）
 - [Pi3](.././papers/3d-reconstruction/2026-pi3.md) （2026）
@@ -457,6 +463,10 @@
 - [HunyuanWorld-Mirror](.././papers/3d-reconstruction/2025-hunyuanworld-mirror.md) （2025）
 - [MapAnything](.././papers/3d-reconstruction/2025-mapanything.md) （2025）
 
+## query-based-decoding
+
+- [D4RT](.././papers/3d-reconstruction/2026-d4rt.md) （2026）
+
 ## radiance-field
 
 - [3DGS](.././papers/3d-reconstruction/2023-3dgs.md) （2023）
@@ -505,6 +515,10 @@
 ## scene-coordinate-regression
 
 - [MARePo](.././papers/visual-localization/2024-marepo.md) （2024）
+
+## scene-representation-transformer
+
+- [D4RT](.././papers/3d-reconstruction/2026-d4rt.md) （2026）
 
 ## self-distillation
 
