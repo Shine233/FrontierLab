@@ -6,7 +6,8 @@
   2) 差分：给一批候选，只回没见过的（首扫可能几百篇，再扫可能几篇甚至 0）；
   3) 记录每次扫描的时间窗，支撑「上次扫到哪、这次从哪续」。
 
-状态文件：indices/frontier-scan-history.jsonl（每行一次扫描记录，可 git 追踪）。
+状态文件：indices/frontier-scans/history.jsonl（每行一次扫描记录，可 git 追踪）。
+每次扫描的叙述性摘要写同目录的 <window>.md；KB-MEMORY 只留续扫起点与教训。
 已入库论文的 arxiv id 由 frontmatter 自动纳入「已见」，无需手动登记。
 
 用法：
@@ -25,7 +26,7 @@ import glob
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lib_frontmatter as fm
 
-HIST = os.path.join("indices", "frontier-scan-history.jsonl")
+HIST = os.path.join("indices", "frontier-scans", "history.jsonl")
 
 
 def _norm_id(s):
