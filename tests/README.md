@@ -1,18 +1,13 @@
-# Tests / Benchmarks
+# Tests
 
-本目录放轻量测试、sanity check、benchmark 脚本或说明。
+`scripts/` 的 pytest 单测。运行：
 
-建议组织：
-
-```text
-tests/<direction>/<method>/
-├── README.md              # 测试目标、环境、运行命令、期望输出
-├── configs/               # 小型配置，可提交
-└── scripts/               # 小型脚本，可提交
+```bash
+python -m pytest tests -q
 ```
 
-原则：
+- `test_frontmatter.py` — frontmatter 解析（缺 frontmatter、YAML 错误、`_` 前缀跳过）
+- `test_render.py` — 各索引片段渲染（表格转义、landmark ★、方向分组）
+- `test_build_indices.py` — AUTO/MANUAL 区拼接的幂等性
 
-- 不提交大数据、模型权重、缓存。
-- 每个测试说明输入、输出、成功标准、失败解释。
-- 若只是复现实验日志，优先放到 `reproductions/`；若是可重复执行的检查，再放到这里。
+`fixtures/papers/` 是最小论文样例，不要放真实论文。改动 `scripts/lib_frontmatter.py`、`scripts/lib_render.py`、`scripts/build_indices.py` 后必须跑一遍。
