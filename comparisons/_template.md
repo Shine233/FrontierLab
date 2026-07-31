@@ -76,6 +76,7 @@ updated: 2026-05-08
 
 ## 6. 后续动作
 
-- [ ] 更新 `indices/comparisons.md`
-- [ ] 更新 `indices/methods.md`
+> `indices/comparisons.md` 的清单由 `python3 scripts/build_indices.py` 自动生成，**不要在这里写「更新 indices/comparisons.md」**。本节只留需要人做判断的动作。
+
+- [ ] `indices/methods.md` 的 MANUAL 区：若本对比确立了新的方法族定位/固定对比维度，手工补进去（该区不由脚本生成）
 - [ ] 若确定复现，创建 `reproductions/<direction>/<method>/README.md`

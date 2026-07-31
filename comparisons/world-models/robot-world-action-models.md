@@ -4,7 +4,7 @@ title: "Robot World Action Models / video-diffusion robot policies 横向对比"
 direction: [world-models, robotics-autonomous-driving, generation-diffusion, evaluation-benchmarks]
 methods: [DreamZero, GR00T N1.x, pi_0, pi_0.5, V-JEPA 2, Genie]
 status: initial-completed
-updated: 2026-06-11
+updated: 2026-07-29
 ---
 
 # Robot World Action Models / video-diffusion robot policies 横向对比
@@ -33,10 +33,10 @@ updated: 2026-06-11
 | Method | GitHub / Project | 是否开源 | 是否开源训练 | 权重 | 数据 | License | 复现状态 |
 |---|---|---|---|---|---|---|---|
 | DreamZero | [dreamzero0/dreamzero](https://github.com/dreamzero0/dreamzero) | 是 | 是 | DreamZero-DROID / DreamZero-AgiBot public on Hugging Face | DROID preprocessed public；AgiBot internal data 未释放 | Code Apache-2.0；DROID weights CC-BY-NC-4.0；AgiBot weights Apache-2.0 | planned |
-| GR00T N1.x | NVIDIA project / repo，需单独按版本核验 | 部分公开 | 需按具体版本核验 | 需按具体版本核验 | 训练数据完整性需核验 | 需按具体版本核验 | baseline-only |
-| pi_0 / pi_0.5 | Physical Intelligence / openpi 生态，需按具体版本核验 | 部分公开 | 需按具体版本核验 | 需按具体版本核验 | 训练数据完整性需核验 | 需按具体版本核验 | baseline-only |
-| V-JEPA 2 | Meta / project，需单独建条目核验 | 待核验 | 待核验 | 待核验 | 待核验 | 待核验 | triage |
-| Genie / video world models | 多个实现，需拆分具体论文 | 待核验 | 待核验 | 待核验 | 待核验 | 待核验 | triage |
+| GR00T N1.x | [NVIDIA/Isaac-GR00T](https://github.com/NVIDIA/Isaac-GR00T)（7.7k★，活跃） | 是 | 是（微调/post-training：`examples/*finetune.py` + `getting_started/finetune_new_embodiment.md`；非从零预训练） | `nvidia/GR00T-N1.5-3B` 等，HF 上**未 gated**可直接下 | 训练数据部分公开（`nvidia/PhysicalAI-Robotics-GR00T-X-Embodiment-Sim` 是仿真集，真机数据未全放） | 代码 Apache-2.0；**权重 model card 无 license 字段**，不可推定与代码同许可，商用前须向 NVIDIA 确认 | baseline-only |
+| pi_0 / pi_0.5 | [Physical-Intelligence/openpi](https://github.com/Physical-Intelligence/openpi)（13k★） | 是 | 是（`scripts/train.py` JAX + `scripts/train_pytorch.py` PyTorch 双实现） | HF `lerobot/pi0_base`、`pi05_base` 等多档（pi05_base 下载量最高） | PI 内部真机数据未公开；DROID 等公开集可用 | 代码 Apache-2.0 + **单列 LICENSE_GEMMA**（backbone 含 Gemma，须另守其条款） | baseline-only |
+| V-JEPA 2 | [facebookresearch/vjepa2](https://github.com/facebookresearch/vjepa2)（4.4k★，最后推送 2026-03） | 是 | 是（`app/vjepa`、`app/vjepa_2_1`、`app/vjepa_droid` 三套 + `configs/` + `main_distributed.py`） | `facebook/vjepa2-vitl-fpc64-256` 等，MIT，未 gated | 预训练用大规模公开视频；`vjepa_droid` 对接 DROID | MIT（代码与权重一致） | baseline-only（**注意**：主体不输出机器人动作，指标与 action model 不可等价比较） |
+| Genie / video world models | 无官方开源实现（DeepMind Genie 系列未放代码/权重） | 否 | 否 | 未公开 | 未公开 | Unknown | **triage —— 名称指代多个不同工作**（Genie 1/2/3、Genie-Envisioner 等），引用前须先拆到具体论文与 arXiv id，否则数字无归属 |
 | X-Foresight | [project](https://x-foresight-1.github.io/en/)（无公开 GitHub） | 否 | 否 | 未公开 | XPeng internal | Unknown | blocked-code-unavailable |
 
 ## 关键指标和证据强度

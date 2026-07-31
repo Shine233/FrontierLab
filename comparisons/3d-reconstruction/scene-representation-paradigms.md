@@ -66,8 +66,7 @@ updated: 2026-07-01
 
 ## 6. 后续动作
 
-- [ ] 更新 `indices/comparisons.md`（脚本自动追加清单）
-- [ ] 视需要补 Instant-NGP / Mip-NeRF（NeRF 加速线）与 2DGS/4DGS（3DGS 扩展）
+- [ ] 视需要补 2DGS / 4DGS（3DGS 扩展线）——Instant-NGP 已建档（[2022-instant-ngp](../../papers/3d-reconstruction/2022-instant-ngp.md)），Mip-NeRF 仍缺
 
 ## Sources
 
