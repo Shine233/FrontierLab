@@ -11,6 +11,7 @@ github: "https://github.com/mega-sam/mega-sam"
 open_source: true
 license: "Apache-2.0（代码）+ CC-BY-4.0（部分素材）"
 training_open_source: "\\"  # 公开仓库主要是推理/优化/评测代码与依赖权重，未提供训练脚本
+oss_last_checked: 2026-07-29
 direction: [3d-reconstruction, video-4d, slam]
 method_family: [deep-visual-slam, differentiable-bundle-adjustment, monocular-depth-prior, consistent-video-depth, structure-from-motion]
 tasks: [camera-pose-estimation, video-depth-estimation, dense-3d-reconstruction, focal-length-estimation]

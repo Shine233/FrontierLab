@@ -11,6 +11,7 @@ github: "https://github.com/colmap/colmap"
 open_source: true
 license: "new BSD (3-clause; 版权归 ETH Zurich & UNC Chapel Hill)"
 training_open_source: "n/a"
+oss_last_checked: 2026-07-29
 direction: [3d-reconstruction, dense-vision, evaluation-benchmarks]
 method_family: [incremental-structure-from-motion, patchmatch-multi-view-stereo, classical-geometric-pipeline]
 tasks: [camera-pose-estimation, sparse-3d-reconstruction, dense-3d-reconstruction, multi-view-stereo]

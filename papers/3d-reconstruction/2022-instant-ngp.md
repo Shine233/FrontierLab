@@ -179,7 +179,4 @@ $$\mathrm{enc}(\mathbf{x};\theta) = \big[\,\mathrm{interp}_0,\ \mathrm{interp}_1
 
 ## 8. 后续动作
 
-- [ ] 更新 `indices/papers.md`
-- [ ] 更新 `indices/directions.md`（3d-reconstruction / novel-view-synthesis）
-- [ ] 更新 landmark 索引（landmarks / timeline，标 ★）
 - [ ] 在 `comparisons/3d-reconstruction/scene-representation-paradigms.md` 中补充 Instant-NGP 作为 NeRF 加速代表

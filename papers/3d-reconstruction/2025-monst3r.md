@@ -164,7 +164,5 @@ updated: 2026-07-02
 
 ## 8. 后续动作
 
-- [ ] 更新 `indices/papers.md`
-- [ ] 更新 `indices/directions.md`
 - [ ] 更新 `comparisons/3d-reconstruction/streaming-3d-reconstruction.md`（补 MonST3R 作为离线动态基线）
 - [ ] 若计划复现，创建 `reproductions/3d-reconstruction/monst3r/README.md`

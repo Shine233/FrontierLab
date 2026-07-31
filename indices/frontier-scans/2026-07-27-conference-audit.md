@@ -22,7 +22,7 @@
 | 2502.12894 | **best-paper** | 3d-reconstruction | CAST: Component-Aligned 3D Scene Reconstruction from an RGB Image | coming-soon |
 | 2512.04213 | **best-paper** | 3d-reconstruction | Look Around and Pay Attention: Multi-camera Point Tracking Reimagined with Tra | [repo](https://github.com/ostadabbas/Look-Around-and-Pay-Attention-LAPA-) |
 | 2512.08924 | **best-paper** | 3d-reconstruction | Efficiently Reconstructing Dynamic Scenes One D4RT at a Time | none-found |
-| 2412.12392 | **best-paper-honorable** ⚠ | 3d-reconstruction | MASt3R-SLAM: Real-Time Dense SLAM with 3D Reconstruction Priors | [repo](https://github.com/rmurai0610/MASt3R-SLAM) |
+| 2412.12392 | ~~best-paper-honorable~~ → **CVPR 2025 Highlight + Best Demo HM** | 3d-reconstruction | MASt3R-SLAM: Real-Time Dense SLAM with 3D Reconstruction Priors | [repo](https://github.com/rmurai0610/MASt3R-SLAM) |
 | 2505.00702 | **best-paper-honorable** | 3d-reconstruction | RayZer: A Self-supervised Large View Synthesis Model | [repo](https://github.com/hwjiang1510/RayZer) |
 | 2511.16624 | **best-paper-honorable** | 3d-reconstruction | SAM 3D: 3Dfy Anything in Images | [repo](https://github.com/facebookresearch/sam-3d-objects) |
 | 2412.03572 | **best-paper-honorable** | world-models | Navigation World Models | [repo](https://github.com/facebookresearch/nwm) |
@@ -62,12 +62,26 @@
 
 ⚠ = 奖项/会议未能独立二次确认（agent 报告 venue_confirmed=false），入库前需核。
 
-### 无 arXiv id（4 篇，未 record，需人工定位后补登）
+**2026-07-29 核实 CVPR 2026 官方 awards 页**（`cvpr.thecvf.com/Conferences/2026/News/Best_Papers`），完整名单：
 
-- **SAM 3D: 3Dfy Anything in Images** — CVPR 2026 Best Paper Honorable Mention（best-paper-honorable）
-- **Track3R: Joint Point Map and Trajectory Prior for Spatiotemporal 3D Understanding** — NeurIPS 2025 Poster（none）
-- **VGGT-Motion: Motion-Aware Calibration-Free Monocular SLAM for Long-Range Consistency** — ICML 2026 Spotlight（spotlight）
-- **UniMapping: Unified SLAM Framework for Map-Centric Embodied Perception** — ICML 2026 Spotlight（spotlight）
+| 奖项 | 论文 |
+|---|---|
+| Best Paper | Efficiently Reconstructing Dynamic Scenes One D4RT at a Time（**已入库** [2026-d4rt](../../papers/3d-reconstruction/2026-d4rt.md)）|
+| Best Student Paper | Native and Compact Structured Latents for 3D Generation |
+| Best Paper HM | NitroGen: An Open Foundation Model for Generalist Gaming Agents |
+| Best Paper HM | SAM 3D: 3Dfy Anything in Images（arXiv 2511.16624，已 record 未建档）|
+| Best Student Paper HM | ChordEdit: One-Step Low-Energy Transport for Image Editing |
+
+由此修正了本表两处：D4RT 的 Best Paper 从「项目页自述」升为**官方确认**；MASt3R-SLAM 的 `best-paper-honorable` 是**误标**——它不在 CVPR 2026 名单中，实为 CVPR 2025 Highlight + Best Demo HM（本报告第二节原本就写对了）。教训：只查 arXiv comments 字段无法确认奖项（D4RT 的 comments 只有项目页链接），必须读会议官方 awards 页；反过来 agent 报的奖项级别也要回官方名单对一遍，别直接进 frontmatter。
+
+### 无 arXiv id（原 4 篇，**2026-07-29 已全部处置**）
+
+- **SAM 3D: 3Dfy Anything in Images** — 不是真欠账：本报告**自身的重复条目**，它在上方奖项表已带 arXiv 2511.16624 并随 120 篇一起 record 过。
+- **VGGT-Motion: Motion-Aware Calibration-Free Monocular SLAM for Long-Range Consistency**（ICML 2026 Spotlight）— arXiv API 查到 **2602.05508**，已 record。
+- **Track3R: Joint Point Map and Trajectory Prior for Spatiotemporal 3D Understanding**（NeurIPS 2025 Poster）— arXiv API 按标题与全文检索**均无命中**，确认无 arXiv 版本；用占位 id `neurips2025-track3r` record。
+- **UniMapping: Unified SLAM Framework for Map-Centric Embodied Perception**（ICML 2026 Spotlight）— 同上确认无 arXiv；用占位 id `icml2026-unimapping` record。
+
+占位 id 走的是 SKILL 第 3 步既有约定（「无 arXiv 的会议论文用 venue-slug 占位」），`_norm_id` 对非 arXiv 格式字符串原样保留，差分照常生效。
 
 ## 二、谱系承重缺口（建议优先补）
 

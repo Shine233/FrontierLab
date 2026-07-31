@@ -135,7 +135,7 @@ updated: 2026-05-08
 
 ## 8. 后续动作
 
-- [x] 更新 `indices/papers.md`
-- [x] 更新 `indices/directions.md`
+> 索引（papers / directions / methods / timeline / landmarks / comparisons）由 `python3 scripts/build_indices.py` 从 frontmatter 生成，**不要在这里写「更新 indices/xxx.md」**。本节只留需要人做判断的动作。
+
 - [ ] 若有相似方法，更新或创建 `comparisons/<direction>/<topic>.md`
 - [ ] 若计划复现，创建 `reproductions/<direction>/<method>/README.md`

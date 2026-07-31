@@ -13,6 +13,8 @@
 - [LightGlue](.././papers/image-matching/2023-lightglue.md) （2023）
 - [GIM](.././papers/image-matching/2024-gim.md) （2024）
 - [MASt3R](.././papers/3d-reconstruction/2024-mast3r.md) （2024）
+- [MASt3R-SLAM](.././papers/3d-reconstruction/2024-mast3r-slam.md) （2024）
+- [MoGe](.././papers/3d-reconstruction/2024-moge.md) （2024）
 - [MV-DUSt3R+](.././papers/3d-reconstruction/2024-mv-dust3r.md) （2024）
 - [RoMa](.././papers/image-matching/2024-roma.md) （2024）
 - [Spann3R](.././papers/3d-reconstruction/2024-spann3r.md) （2024）
@@ -23,6 +25,7 @@
 - [MapAnything](.././papers/3d-reconstruction/2025-mapanything.md) （2025）
 - [MegaSaM](.././papers/3d-reconstruction/2025-megasam.md) （2025）
 - [MonST3R](.././papers/3d-reconstruction/2025-monst3r.md) （2025）
+- [MUSt3R](.././papers/3d-reconstruction/2025-must3r.md) （2025）
 - [OmniVGGT](.././papers/3d-reconstruction/2025-omnivggt.md) （2025）
 - [Reloc3r](.././papers/visual-localization/2025-reloc3r.md) （2025）
 - [RoMa v2](.././papers/image-matching/2025-romav2.md) （2025）
@@ -53,6 +56,7 @@
 - [3DGS](.././papers/3d-reconstruction/2023-3dgs.md) （2023）
 - [DUSt3R](.././papers/3d-reconstruction/2023-dust3r.md) （2023）
 - [MASt3R](.././papers/3d-reconstruction/2024-mast3r.md) （2024）
+- [MoGe](.././papers/3d-reconstruction/2024-moge.md) （2024）
 - [MV-DUSt3R+](.././papers/3d-reconstruction/2024-mv-dust3r.md) （2024）
 - [Spann3R](.././papers/3d-reconstruction/2024-spann3r.md) （2024）
 - [CUT3R](.././papers/3d-reconstruction/2025-cut3r.md) （2025）
@@ -60,6 +64,7 @@
 - [DINOv3](.././papers/vision-foundation-models/2025-dinov3.md) （2025）
 - [Fast3R](.././papers/3d-reconstruction/2025-fast3r.md) （2025）
 - [MapAnything](.././papers/3d-reconstruction/2025-mapanything.md) （2025）
+- [MUSt3R](.././papers/3d-reconstruction/2025-must3r.md) （2025）
 - [OmniVGGT](.././papers/3d-reconstruction/2025-omnivggt.md) （2025）
 - [TTT3R](.././papers/3d-reconstruction/2025-ttt3r.md) （2025）
 - [VGGT](.././papers/3d-reconstruction/2025-vggt.md) （2025）
@@ -130,6 +135,7 @@
 
 ## monocular-depth
 
+- [MoGe](.././papers/3d-reconstruction/2024-moge.md) （2024）
 - [MoGe-3](.././papers/3d-reconstruction/2026-moge3.md) （2026）
 
 ## multi-agent
@@ -151,12 +157,14 @@
 
 ## online-streaming
 
+- [MASt3R-SLAM](.././papers/3d-reconstruction/2024-mast3r-slam.md) （2024）
 - [WinT3R](.././papers/3d-reconstruction/2025-wint3r.md) （2025）
 - [MAGiSt3R](.././papers/3d-reconstruction/2026-magist3r.md) （2026）
 
 ## online-streaming-reconstruction
 
 - [Spann3R](.././papers/3d-reconstruction/2024-spann3r.md) （2024）
+- [MUSt3R](.././papers/3d-reconstruction/2025-must3r.md) （2025）
 
 ## robotics-autonomous-driving
 
@@ -184,6 +192,7 @@
 ## slam
 
 - [KinectFusion](.././papers/3d-reconstruction/2011-kinectfusion.md) （2011）
+- [MASt3R-SLAM](.././papers/3d-reconstruction/2024-mast3r-slam.md) （2024）
 - [MegaSaM](.././papers/3d-reconstruction/2025-megasam.md) （2025）
 
 ## video-4d
@@ -206,7 +215,9 @@
 - [GIM](.././papers/image-matching/2024-gim.md) （2024）
 - [MARePo](.././papers/visual-localization/2024-marepo.md) （2024）
 - [MASt3R](.././papers/3d-reconstruction/2024-mast3r.md) （2024）
+- [MASt3R-SLAM](.././papers/3d-reconstruction/2024-mast3r-slam.md) （2024）
 - [RoMa](.././papers/image-matching/2024-roma.md) （2024）
+- [MUSt3R](.././papers/3d-reconstruction/2025-must3r.md) （2025）
 - [Reloc3r](.././papers/visual-localization/2025-reloc3r.md) （2025）
 - [RoMa v2](.././papers/image-matching/2025-romav2.md) （2025）
 - [LoMa](.././papers/image-matching/2026-loma.md) （2026）

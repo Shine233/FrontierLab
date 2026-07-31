@@ -164,7 +164,5 @@ $$ \mathcal{L}_{\text{render}} = \sum_{u}\Big( \lVert \hat{I}_u - I_u \rVert_2 +
 
 ## 8. 后续动作
 
-- [ ] 更新 `indices/papers.md`
-- [ ] 更新 `indices/directions.md`
 - [ ] 更新 `comparisons/3d-reconstruction/visual-geometry-foundation-models.md`（补入 MV-DUSt3R+ 行）
 - [ ] 若计划复现，创建 `reproductions/3d-reconstruction/mv-dust3r/README.md`（先做推理验证）

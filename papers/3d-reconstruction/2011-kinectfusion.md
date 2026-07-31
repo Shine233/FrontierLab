@@ -11,6 +11,7 @@ github: "https://github.com/PointCloudLibrary/pcl"
 open_source: false
 license: "论文方法无官方开源实现；微软将算法以闭源形式并入 Kinect for Windows SDK。第三方复现 PCL KinFu 为 BSD 许可"
 training_open_source: "n/a"
+oss_last_checked: 2026-07-29
 direction: [3d-reconstruction, slam, dense-vision]
 method_family: [volumetric-tsdf-fusion, projective-icp, depth-camera-slam, gpu-real-time-reconstruction]
 tasks: [dense-3d-reconstruction, camera-pose-tracking, real-time-slam, surface-mapping]
@@ -190,7 +191,5 @@ $$ \left( \sum_{\Omega_k(u)\neq \text{null}} A^{\top} A \right) x = \sum A^{\top
 
 ## 8. 后续动作
 
-- [ ] 更新 `indices/papers.md`（新增 2011-kinectfusion，landmark ★）
-- [ ] 更新 `indices/directions.md`（3d-reconstruction 方向补入深度相机实时稠密重建代际）
-- [ ] 更新 `comparisons/3d-reconstruction/development-survey.md`，把 KinectFusion 作为「深度相机实时稠密重建」开山节点纳入脉络
+- [x] 更新 `comparisons/3d-reconstruction/development-survey.md`，把 KinectFusion 作为「深度相机实时稠密重建」开山节点纳入脉络
 - [ ] 若计划复现，创建 `reproductions/3d-reconstruction/kinectfusion/README.md`（基于 PCL KinFu + ICL-NUIM）

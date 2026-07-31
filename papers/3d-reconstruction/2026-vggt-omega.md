@@ -13,6 +13,7 @@ project_page: "https://vggt-omega.github.io/"
 open_source: true
 license: "FAIR Noncommercial Research License"
 training_open_source: "\\"
+oss_last_checked: 2026-07-29
 weights_availability: "Hugging Face facebook/VGGT-Omega gated access; README lists VGGT-Omega-1B-512 and VGGT-Omega-1B-256-Text-Alignment checkpoints."
 data_availability: "Training data is not fully public: paper uses many public datasets plus internal synthetic/real/video collections and an internal 40M-video annotation/self-supervision pipeline."
 direction: [3d-reconstruction, dense-vision, robotics-autonomous-driving, evaluation-benchmarks, vision-foundation-models]

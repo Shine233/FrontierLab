@@ -13,6 +13,7 @@ project_page: "https://JointWM.github.io"
 open_source: false
 license: "arXiv 论文文本为 CC BY-SA 4.0；代码、权重、数据的许可证论文/项目页未指定。"
 training_open_source: false
+oss_last_checked: 2026-07-29
 weights_availability: "No public weights found in the paper or project page as of 2026-07-03."
 data_availability: "Evaluation uses Waymo and nuScenes plus private data; training data and reconstructed-prior fine-tuning data are not released in the paper/project page."
 direction: [world-models, 3d-reconstruction, robotics-autonomous-driving, generation-diffusion, evaluation-benchmarks]

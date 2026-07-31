@@ -13,6 +13,7 @@ project_page: "https://depth-anything-3.github.io/"
 open_source: true
 license: "Code Apache-2.0; weights are mixed: DA3-BASE/SMALL/METRIC/MONO Apache-2.0, DA3-GIANT/LARGE/NESTED CC BY-NC 4.0"
 training_open_source: "\\"
+oss_last_checked: 2026-07-29
 direction: [3d-reconstruction, dense-vision, robotics-autonomous-driving, evaluation-benchmarks]
 method_family: [any-view-visual-geometry-foundation-model, depth-ray-representation, feed-forward-3d-reconstruction, feed-forward-3dgs, monocular-depth]
 tasks: [camera-pose-estimation, multi-view-depth-estimation, pose-conditioned-depth-estimation, monocular-depth-estimation, metric-depth-estimation, point-cloud-reconstruction, feed-forward-novel-view-synthesis, feed-forward-3d-gaussian-estimation]

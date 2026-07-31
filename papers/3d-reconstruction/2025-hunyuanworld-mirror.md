@@ -181,8 +181,6 @@ $$ \mathcal{L} = \lambda_P \mathcal{L}_{P} + \lambda_D \mathcal{L}_{D} + \lambda
 
 ## 8. 后续动作
 
-- [ ] 更新 `indices/papers.md`
-- [ ] 更新 `indices/directions.md`（3d-reconstruction 下加入本篇）
 - [ ] 更新对比：`reports/feedforward_3d_reconstruction_compare.md` 已含本方法，可补「同协议 vs 全先验」数字澄清
 - [ ] 若计划复现，创建 `reproductions/3d-reconstruction/hunyuanworld-mirror/README.md`
 - [x] 核实 ICML 2026 录用状态：官方 README 2026-05-20 公告已被 ICML 2026 接收

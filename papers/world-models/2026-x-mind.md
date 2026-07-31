@@ -9,10 +9,11 @@ paper_url: "https://arxiv.org/abs/2606.28758"
 pdf_url: "https://arxiv.org/pdf/2606.28758"
 code: ""
 github: ""
-project_page: "https://x-mind.github.io"
+project_page: "https://x-mind.github.io"  # 2026-07-29 复核返回 404，页面已下线
 open_source: false
 license: "Paper text: arXiv.org perpetual non-exclusive license. No code / model / data / asset license specified."
 training_open_source: false
+oss_last_checked: 2026-07-29
 weights_availability: "No public weights found in the paper or project page as of 2026-07-02."
 data_availability: "Uses XPeng internal data (~280,000 hours / 34M clips / 13.8T tokens; experiments use one-eighth); not released. No public benchmark (nuScenes / NAVSIM) used."
 direction: [world-models, robotics-autonomous-driving, generation-diffusion, efficient-training-inference]
@@ -265,10 +266,7 @@ $$ \mathcal{L}_{\text{WM}} = \lambda_{\text{flow}}\mathcal{L}_{\text{flow}} + \l
 ## 8. 后续动作
 
 - [x] 创建 X-Mind 单篇论文分析（深度模板 + 3 张插图）
-- [ ] 更新 `indices/papers.md`
-- [ ] 更新 `indices/directions.md`
-- [ ] 更新 `indices/methods.md`
-- [ ] 更新 `comparisons/world-models/xpeng-x-series-world-models.md`，把 X-Mind 纳入 X 系列横向对比
+- [x] 更新 `comparisons/world-models/xpeng-x-series-world-models.md`，把 X-Mind 纳入 X 系列横向对比
 - [ ] 若后续发布代码/权重，创建 `reproductions/world-models/x-mind/README.md`
 
 ## Sources

@@ -13,6 +13,7 @@ project_page: "https://x-world-1.github.io"
 open_source: false
 license: "Unknown; paper/project page do not specify code, model, data, or asset license."
 training_open_source: false
+oss_last_checked: 2026-07-29
 weights_availability: "No public weights found in the paper or project page as of 2026-06-08."
 data_availability: "Uses large-scale internal XPeng driving data plus perception/VLM auto labels; training data is not released."
 direction: [world-models, robotics-autonomous-driving, generation-diffusion, evaluation-benchmarks]

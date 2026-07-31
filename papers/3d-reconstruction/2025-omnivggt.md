@@ -11,6 +11,7 @@ github: "https://github.com/Livioni/OmniVGGT-official"
 open_source: true
 license: "代码 MIT；论文 CC BY 4.0；权重发布于 HuggingFace（Livioni/OmniVGGT）"
 training_open_source: "partial（仓库含 train_omnivggt.py 等训练脚本，但 README To-Do 列表标注训练代码/权重发布仍在进行中）"
+oss_last_checked: 2026-07-29
 direction: [3d-reconstruction, dense-vision, robotics-autonomous-driving]
 method_family: [feed-forward-3d-reconstruction, geometric-prior-adapter, visual-geometry-foundation-model, multimodal-fusion, alternating-attention-transformer]
 tasks: [monocular-depth-estimation, multi-view-depth-estimation, camera-pose-estimation, dense-3d-reconstruction, robot-manipulation-vla]
@@ -155,7 +156,5 @@ $$ Q \sim \mathcal{U}\{0,\dots,S\},\quad O \sim \mathcal{U}\{0,\dots,S\},\quad P
 - 是否值得复现：值得做推理级验证——尤其在「手头有部分先验」的机器人/室内场景，直接测「加先验涨多少」；从头训练非必要，除非改适配器结构或换先验模态。
 
 ## 8. 后续动作
-- [ ] 更新 `indices/papers.md`
-- [ ] 更新 `indices/directions.md`
 - [ ] 更新对比：`comparisons/3d-reconstruction/visual-geometry-foundation-models.md` 与 `reports/feedforward_3d_reconstruction_compare.md`（OmniVGGT 已列入，可补入本文核实的数值）
 - [ ] 若计划复现，创建 `reproductions/3d-reconstruction/omnivggt/README.md`

@@ -12,6 +12,7 @@
 用法：python3 scripts/scan_open_source.py [repo_root]   (默认当前目录)
      python3 scripts/scan_open_source.py --stale [repo_root]   只打印待重审清单
 """
+import datetime
 import os
 import sys
 
@@ -67,7 +68,8 @@ def build_report(papers):
         buckets[classify(r)].append(r)
     lines = ["# 开源状态跟踪", "",
              "> 由 `scripts/scan_open_source.py` 从 frontmatter 生成。",
-             "> 重新核实某篇后：更新其 `open_source`/`training_open_source`，回填 `oss_last_checked: YYYY-MM-DD`，重跑本脚本。", ""]
+             "> 重新核实某篇后：更新其 `open_source`/`training_open_source`，回填 `oss_last_checked: YYYY-MM-DD`，重跑本脚本。",
+             "> 该复审哪些：`python3 scripts/scan_open_source.py --stale`（默认 90 天阈值，`--max-age=all` 看全部非训练开源论文）。", ""]
     for k in ORDER:
         rows = sorted(buckets[k], key=lambda x: x.get("_slug", ""))
         lines.append("## {}（{}）".format(k, len(rows)))
@@ -87,22 +89,46 @@ def build_report(papers):
     return "\n".join(lines).rstrip() + "\n"
 
 
-def stale_list(papers):
-    """待重审：未开源 / 仅推理开源 / partial，按 oss_last_checked 升序（缺失最前）。"""
+def _age_days(checked, today=None):
+    """oss_last_checked 距今天数；缺失或不可解析当作无穷久（返回 None）。"""
+    s = str(checked or "").strip()
+    try:
+        d = datetime.date.fromisoformat(s)
+    except ValueError:
+        return None
+    return ((today or datetime.date.today()) - d).days
+
+
+def stale_list(papers, max_age_days=90, today=None):
+    """待重审：未开源 / 仅推理开源 / partial，且 oss_last_checked 超过 max_age_days（或缺失）。
+
+    加阈值前这个清单等于「全部非训练开源论文」，刚核实过的也在列，起不到筛选作用。
+    """
     flagged = [r for r in papers if classify(r) != "训练(部分)开源"
                or _norm(r.get("training_open_source")) == "partial"]
+    if max_age_days is not None:
+        def _stale(r):
+            age = _age_days(r.get("oss_last_checked"), today)
+            return age is None or age > max_age_days  # 注意 age 可能为 0，不能用 `or` 兜底
+        flagged = [r for r in flagged if _stale(r)]
     return sorted(flagged, key=lambda r: (str(r.get("oss_last_checked") or ""), r.get("_slug", "")))
 
 
 def main(argv):
     stale_only = "--stale" in argv
+    max_age = 90
+    for a in argv:
+        if a.startswith("--max-age="):
+            max_age = None if a.split("=", 1)[1] == "all" else int(a.split("=", 1)[1])
     rest = [a for a in argv[1:] if not a.startswith("--")]
     repo_root = rest[0] if rest else "."
     papers = fm.load_papers(os.path.join(repo_root, "papers"))
 
     if stale_only:
-        print("待重新 review（按陈旧度）：")
-        for r in stale_list(papers):
+        rows = stale_list(papers, max_age)
+        scope = "全部" if max_age is None else "超过 {} 天未核实".format(max_age)
+        print("待重新 review（{}，按陈旧度）：{} 篇".format(scope, len(rows)))
+        for r in rows:
             print("  {:12} {:22} 上次核实={} github={}".format(
                 classify(r), r.get("_slug", ""),
                 r.get("oss_last_checked", "never"),

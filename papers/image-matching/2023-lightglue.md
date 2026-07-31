@@ -12,6 +12,7 @@ github: "https://github.com/cvg/LightGlue"
 open_source: true
 license: "Apache-2.0（主仓库代码与 LightGlue 预训练权重）；组件许可混合：SuperPoint 权重/推理受限制性许可，DISK Apache-2.0，ALIKED BSD-3-Clause"
 training_open_source: "\\"
+oss_last_checked: 2026-07-29
 weights_availability: "预训练 matcher 配套 SuperPoint / DISK / ALIKED / SIFT（示例另含 DoGHardNet）。"
 data_availability: "训练数据为合成 homography（Oxford-Paris 1M distractors 预训练）+ MegaDepth 微调；仓库不托管数据集，训练/评测在 glue-factory。"
 direction: [image-matching, visual-localization, 3d-reconstruction, evaluation-benchmarks]

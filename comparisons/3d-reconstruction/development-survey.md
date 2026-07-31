@@ -76,6 +76,9 @@ timeline
 | ✅ | 2024 | Spann3R | DUSt3R + 空间记忆，在线增量重建、去全局对齐 | [2024-spann3r](../../papers/3d-reconstruction/2024-spann3r.md) |
 | ✅ | 2025 | Fast3R | 一次前向重建 1000+ 图，多视图并行 | [2025-fast3r](../../papers/3d-reconstruction/2025-fast3r.md) |
 | ✅ | 2024 | MV-DUSt3R+ | 稀疏多视图单阶段重建（2 秒级） | [2024-mv-dust3r](../../papers/3d-reconstruction/2024-mv-dust3r.md) |
+| ✅ | 2024 | MoGe | 单目仿射不变点图 + ROE 对齐配方，MoGe 线的根 | [2024-moge](../../papers/3d-reconstruction/2024-moge.md) |
+| ✅ | 2024 | MASt3R-SLAM | 把 MASt3R 两视图先验包成完整实时 SLAM 系统（前端+回环+后端） | [2024-mast3r-slam](../../papers/3d-reconstruction/2024-mast3r-slam.md) |
+| ✅ | 2025 | MUSt3R | DUSt3R 对称化 + 解码器逐层记忆，memory-based streaming 分支源头 | [2025-must3r](../../papers/3d-reconstruction/2025-must3r.md) |
 | ✅ | 2025 | VGGT | 前馈视觉几何基础模型核心（CVPR 2025 Best Paper） | [2025-vggt](../../papers/3d-reconstruction/2025-vggt.md) |
 | ✅ | 2025 | Depth Anything 3 | 任意视角 depth-ray 几何统一输出 | [2025-depth-anything-3](../../papers/3d-reconstruction/2025-depth-anything-3.md) |
 | ✅ | 2025 | MapAnything | metric promptable 几何，自动驾驶主候选 | [2025-mapanything](../../papers/3d-reconstruction/2025-mapanything.md) |
@@ -104,7 +107,7 @@ timeline
 
 ## 3. 已分析 vs 待补充 小结
 
-- **已独立分析（3d-recon 主目录，29 篇）：** 历史里程碑 SIFT(2004)、KinectFusion(2011)、COLMAP(2016)、NeRF(2020)、Instant-NGP(2022)、3DGS(2023) 已补齐；前馈谱系 DUSt3R(2023)→MASt3R(2024)→{Spann3R、Fast3R、MV-DUSt3R}→VGGT(2025)→{Depth Anything 3、MapAnything、CUT3R、OmniVGGT、HunyuanWorld-Mirror}→{VGGT-Ω、Pi3、LingBot-Map}(2026) 全部入库；动态/流式分支 MonST3R、MegaSaM、Stream3R、Wint3R、TTT3R 亦已补齐；2026-07 新增单目几何 MoGe-3（2D→3D 体素细化）、FoundationGeo（单目 metric 标定场）、多智能体 MAGiSt3R，以及 D4RT——它把"稠密逐帧输出"这条主线之外的另一个轴打开：编码一次得固定场景表示，之后任意时空查询独立解码，任务差异只体现在查询模式而非 decoder head。
+- **已独立分析（3d-recon 主目录，32 篇）：** 历史里程碑 SIFT(2004)、KinectFusion(2011)、COLMAP(2016)、NeRF(2020)、Instant-NGP(2022)、3DGS(2023) 已补齐；前馈谱系 DUSt3R(2023)→MASt3R(2024)→{Spann3R、Fast3R、MV-DUSt3R、MASt3R-SLAM、MUSt3R}→VGGT(2025)→{Depth Anything 3、MapAnything、CUT3R、OmniVGGT、HunyuanWorld-Mirror}→{VGGT-Ω、Pi3、LingBot-Map}(2026) 全部入库；动态/流式分支 MonST3R、MegaSaM、Stream3R、Wint3R、TTT3R 亦已补齐；2026-07 新增单目几何 MoGe-3（2D→3D 体素细化）、FoundationGeo（单目 metric 标定场）、多智能体 MAGiSt3R，以及 D4RT——它把"稠密逐帧输出"这条主线之外的另一个轴打开：编码一次得固定场景表示，之后任意时空查询独立解码，任务差异只体现在查询模式而非 decoder head。2026-07-29 补齐三个**谱系承重节点**：MoGe(2024，MoGe-3 线的根)、MUSt3R(2025，Spann3R/CUT3R/STream3R 这条 memory-based streaming 分支的技术源头)、MASt3R-SLAM(2024，前馈先验 + 显式 SLAM 后端这条路的代表)。
 - **本方向 survey 已全部落地为独立分析文件**，🟡/⬜ 清零。后续新论文按 paper-read SOP 增量补入并同步本表。
 
 ## 4. 补全路线（优先级）

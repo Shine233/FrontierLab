@@ -13,6 +13,7 @@ project_page: "https://technology.robbyant.com/lingbot-map"
 open_source: true
 license: "Apache-2.0"
 training_open_source: "\\"
+oss_last_checked: 2026-07-29
 direction: [3d-reconstruction, robotics-autonomous-driving]
 method_family: [streaming-3d-reconstruction, feed-forward-3d-foundation-model, geometric-context-attention]
 tasks: [streaming-3d-reconstruction, camera-pose-estimation, dense-depth-estimation, point-cloud-reconstruction]

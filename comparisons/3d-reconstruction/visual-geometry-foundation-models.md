@@ -2,10 +2,10 @@
 type: method-comparison
 title: "Any-view Visual Geometry Foundation Models"
 direction: [3d-reconstruction, dense-vision, robotics-autonomous-driving]
-methods: [Depth-Anything-3, VGGT-Omega, VGGT, Pi3, MapAnything, LingBot-Map, Depth-Anything-2, DUSt3R, MASt3R, CUT3R, MoGe-3, FoundationGeo, D4RT]
+methods: [Depth-Anything-3, VGGT-Omega, VGGT, Pi3, MapAnything, LingBot-Map, Depth-Anything-2, DUSt3R, MASt3R, CUT3R, MoGe, MoGe-3, FoundationGeo, D4RT]
 status: initial-completed
 confidence: medium
-updated: 2026-07-27
+updated: 2026-07-29
 ---
 
 # Any-view Visual Geometry Foundation Models 横向对比
@@ -24,7 +24,7 @@ updated: 2026-07-27
 | **online visual mapping 主候选** | **LingBot-Map** | causal streaming、长视频、实时 pose/depth/point cloud 明确；与 DA3 的离线 any-view 范式互补 | 训练代码未开源；没有显式 loop closure；不是多先验 prompt 模型 |
 | **单目 depth baseline** | **Depth Anything 2** | 轻量、成熟、单图相对/metric depth 仍实用 | 不输出多视图一致 pose/ray/point cloud；不能替代 DA3 的 any-view geometry |
 | **单目细节保真主候选** | **MoGe-3** | 把细化从 2D 图像空间搬到 3D 稀疏体素空间（voxel shell + sparse conv），9 个 zero-shot benchmark 上细节指标（局部 point F1/boundary F1/严格 δ）明显领先 MoGe-2/Depth Pro/UniK3D 等，同时保持 metric 输出 | **代码/权重截至 2026-07-23 未发布**（仅公告 coming soon），当前不可复现；数值来自论文/项目页，未本地核实 |
-| **动态 4D + 统一查询接口主候选** | **D4RT** | 编码一次得固定 Global Scene Representation，之后任意时空查询 `q=(u,v,t_src,t_tgt,t_cam)` 独立 cross-attend 解码；同一 decoder 覆盖 3D 跟踪/点云/深度/内外参；Fig. 3 位姿精度与 200+ FPS 同时占据右上角，60 FPS 下可维持 550 条 track（STv2 的约 19 倍） | **无官方代码/权重**（项目页与 arXiv 均无仓库入口），当前完全不可复现；"CVPR 2026 Best Paper" 仅项目页自述、待核验；训练需 64 TPU + DeepMind 内部 Kauldron + 未公开 internal 数据 |
+| **动态 4D + 统一查询接口主候选** | **D4RT** | 编码一次得固定 Global Scene Representation，之后任意时空查询 `q=(u,v,t_src,t_tgt,t_cam)` 独立 cross-attend 解码；同一 decoder 覆盖 3D 跟踪/点云/深度/内外参；Fig. 3 位姿精度与 200+ FPS 同时占据右上角，60 FPS 下可维持 550 条 track（STv2 的约 19 倍） | **无官方代码/权重**（项目页与 arXiv 均无仓库入口），当前完全不可复现；CVPR 2026 Best Paper（2026-07-29 经官方 awards 页核实）；训练需 64 TPU + DeepMind 内部 Kauldron + 未公开 internal 数据 |
 | **单目 metric 主候选（开源）** | **FoundationGeo** | 两阶段 relative→metric 显式桥接（逐像素 scale field + ray 修正场），7 个零样本基准 metric 平均 AbsRel 14.8/δ₁ 80.8，优于 MoGe-2/UniDepth V2/DepthPro，且不需真值内参；代码 MIT、训练/权重/评测全开源 | 内参分布外（极端长焦/鱼眼）泛化仍是瓶颈；「平均超基线 5.2%」聚合口径存疑 |
 
 ## 1. 方法分工
@@ -55,9 +55,9 @@ updated: 2026-07-27
 | 是否 metric 主线 | 部分：DA3Metric/DA3Nested | 部分 | 不是 prompt-first metric 主线；更适合作强 RGB geometry backbone | 原始 Pi3 偏 scale-invariant；Pi3X 支持近似 metric scale | 是 | 可估计轨迹/深度但更偏 VO/relative mapping |
 | 是否 3DGS/NVS | 是，GS-DPT / DA3-Giant/Nested | 可作 backbone | 可作为几何初始化/point cloud backbone，论文不以 3DGS 为主线 | 可作 backbone | 可导出衔接 | 不是主线 |
 | 是否 streaming | repo 有 DA3-Streaming 推理管线 | 需要长视频改造 | batch feed-forward；论文/README 显示长帧数推理能力强，但不是 causal online state | 需要长视频改造 | 非主线 | 是，核心目标 |
-| 代码许可证 | Apache-2.0 | 待按具体仓库核验 | FAIR Noncommercial Research License | main BSD 3-Clause；evaluation branch 写 academic BSD-2/commercial contact，需按分支核验 | 已有报告记录 | Apache-2.0 |
-| 权重许可证 | Base/Small/Metric/Mono Apache-2.0；Giant/Large/Nested CC BY-NC 4.0 | 待按模型卡核验 | Gated HF；FAIR Noncommercial Research License；公开 README 只列 1B checkpoints | Pi3 / Pi3X weights CC BY-NC 4.0 | 已有报告记录 | 仓库 Apache-2.0；权重许可证需按模型卡核验 |
-| 训练代码 | 未开源 | 待补充 | `\`；公开仓库主要是 inference/demo/model code | 是，training branch；完整训练数据/算力不可完整复刻 | 是 | `\` |
+| 代码许可证 | Apache-2.0 | 商用友好（2025-07-29 起，排除军事用途） | FAIR Noncommercial Research License | main BSD 3-Clause；evaluation branch 写 academic BSD-2/commercial contact，需按分支核验 | 已有报告记录 | Apache-2.0 |
+| 权重许可证 | Base/Small/Metric/Mono Apache-2.0；Giant/Large/Nested CC BY-NC 4.0 | VGGT-1B 非商用；商用需申请 VGGT-1B-Commercial（官方称性能相当，CO3D AUC@30 90.37 vs 89.98） | Gated HF；FAIR Noncommercial Research License；公开 README 只列 1B checkpoints | Pi3 / Pi3X weights CC BY-NC 4.0 | 已有报告记录 | 仓库 Apache-2.0；权重许可证需按模型卡核验 |
+| 训练代码 | 未开源 | **是**——2025-07-06 起 `training/` 含训练代码与自定义数据集微调示例 | `\`；公开仓库主要是 inference/demo/model code | 是，training branch；完整训练数据/算力不可完整复刻 | 是 | `\` |
 | 当前复现建议 | inference + DA3-BENCH 子集 | baseline 对照 | 申请 HF 权重后做 inference + 动态视频小评测；测 register tokens downstream probe | inference + evaluation branch；重点测输入顺序鲁棒性与 Pi3/Pi3X 差异 | metric prompt 对照 | streaming 对照 |
 
 ## 3. 关键差异
@@ -119,6 +119,8 @@ updated: 2026-07-27
 ## 3.7 单目几何分支：MoGe-3 / FoundationGeo
 
 上表主体是 any-view（多视图/任意视角）几何模型；MoGe-3 与 FoundationGeo 是**单目（单张图输入）**几何模型，解决的是不同但相关的问题——细节保真 vs. metric 尺度桥接。两者与上表主体的关系是互补而非替代：任意视角模型也能退化处理单图输入，但单目专用模型在细节/尺度上有针对性设计。
+
+这条线的根是 **MoGe（2024，CVPR 2025 Oral，已建档：[2024-moge](../../papers/3d-reconstruction/2024-moge.md)）**：它确立了「仿射不变点图 + ROE（Robust, Optimal, Efficient）对齐求解 + 多尺度局部损失」这套配方，MoGe-3 的架构增量（3D 稀疏体素细化）是加在这套配方之上而非替换它，FoundationGeo 的 Stage-1 也与 MoGe 的仿射不变表示同源。**MoGe-1 已开源且训练代码齐全（`docs/train.md`）、权重 `Ruicheng/moge-vitl` 可直接下载**，这一点与 MoGe-3 权重未发布形成对照：如果现在就要落地单目几何而不想等 MoGe-3，MoGe-1 是本仓已核实可跑的那一档。
 
 | 维度 | MoGe-3 | FoundationGeo |
 |---|---|---|
@@ -185,7 +187,7 @@ updated: 2026-07-27
 - MoGe-3 代码/权重截至 2026-07-23 未发布，所有数值来自论文/项目页，未经本地复现；与 FoundationGeo 无共同 baseline 表，跨论文对照仅为粗略三角推断，不可视为严格可比。
 - FoundationGeo 摘要中「平均超更重 baseline 5.2%」的聚合口径与权重许可证逐仓核实情况仍待补充（见 papers 分析文件的存疑标注）。
 - D4RT 无官方代码/权重，全部数值来自论文转述；Fig. 3 的 FPS 对比基于"移除 baseline 无关解码头"的处理，非各 baseline 官方默认配置；且 D4RT 未与 VGGT-Ω / DA3 直接对照，两者强弱无论文级证据。
-- D4RT 项目页自述的「CVPR 2026 Best Paper」尚未独立核验（WebSearch 持续 500），frontmatter 与正文均保留"待核验"标注。
+- D4RT 的「CVPR 2026 Best Paper」已于 2026-07-29 经 CVPR 官方 awards 页（`cvpr.thecvf.com/Conferences/2026/News/Best_Papers`）独立核实，"待核验"标注已移除。
 
 ## Sources
 
@@ -204,6 +206,7 @@ updated: 2026-07-27
 - MoGe-3 analysis note: [`../../papers/3d-reconstruction/2026-moge3.md`](../../papers/3d-reconstruction/2026-moge3.md)
 - MoGe-3 paper: <https://arxiv.org/abs/2607.17967>
 - MoGe-3 GitHub (仓库暂未发布 MoGe-3 权重): <https://github.com/microsoft/MoGe>
+- MoGe (2024, MoGe 线的根) analysis note: [`../../papers/3d-reconstruction/2024-moge.md`](../../papers/3d-reconstruction/2024-moge.md)；paper: <https://arxiv.org/abs/2410.19115>
 - FoundationGeo analysis note: [`../../papers/3d-reconstruction/2026-foundationgeo.md`](../../papers/3d-reconstruction/2026-foundationgeo.md)
 - FoundationGeo paper: <https://arxiv.org/abs/2607.11588>
 - FoundationGeo GitHub: <https://github.com/mx-liu6/FoundationGeo>

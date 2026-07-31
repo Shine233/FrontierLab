@@ -30,6 +30,7 @@
 - [MapAnything](.././papers/3d-reconstruction/2025-mapanything.md) — 一个统一前馈 Transformer 接收任意数量图像及可选先验（内参/位姿/深度/部分重建），用「射线方向 + 逐像素深度 + 相机位姿 + 单一度量尺度因子」的因子化表示，单次前馈直接回归全局一致的度量 3D 几何与相机。
 - [MegaSaM](.././papers/3d-reconstruction/2025-megasam.md) — 把 DROID-SLAM 式深度视觉 SLAM 用单目深度先验初始化、加不确定性感知的可微 BA 与运动概率图，做成能处理随手拍动态视频的快速鲁棒 SfM+一致视频深度系统，无需已知焦距。
 - [MonST3R](.././papers/3d-reconstruction/2025-monst3r.md) — 把 DUSt3R 的成对点图表示直接搬到动态场景——每帧输出一张 per-timestep 点图，用极少量以合成动态数据为主的微调唤醒模型对运动物体的几何先验，再配一个含光流/平滑约束的全局对齐求解相机位姿与视频深度，无需显式运动建模。
+- [MUSt3R](.././papers/3d-reconstruction/2025-must3r.md) — 把 DUSt3R 的非对称孪生架构改成对称共享解码器 + 每层都有的多层记忆（逐层缓存已处理帧的解码特征，类似因果 Transformer 的 KV-cache）+ 末层到浅层的全局 3D 反馈，让多视图 pointmap 预测从 DUSt3R 的 O(N²) 成对 + 全局对齐，变成 O(N) 序贯前馈，同时天然支持离线批处理与在线因果流式两种模式。
 - [OmniVGGT](.././papers/3d-reconstruction/2025-omnivggt.md) — 在冻结的 VGGT 主干上挂一个零初始化的几何先验适配器（GeoAdapter），随机丢弃/组合任意数量的深度、相机内外参先验，让同一模型在纯 RGB 与「任意先验组合」下都能前馈重建，并按先验多寡单调涨点。
 - [Reloc3r](.././papers/visual-localization/2025-reloc3r.md) — 
 - [RoMa v2](.././papers/image-matching/2025-romav2.md) — 
@@ -38,18 +39,20 @@
 - ★ [VGGT](.././papers/3d-reconstruction/2025-vggt.md) — 用一个纯前馈大型 Transformer 直接从 1~数百张图像回归相机参数、深度图、点图与 3D 点轨迹，在 1 秒内完成重建且无需后处理几何优化。
 - [WinT3R](.././papers/3d-reconstruction/2025-wint3r.md) — 用「大小为 4、步长 2、50% 重叠」的滑动窗口做局部帧间交互，配一个只存紧凑相机 token 的可扩展 camera token pool 做全局位姿，把流式前馈重建的质量-速度权衡推到 17 FPS 下的在线 SOTA。
 
-方向分布：3d-reconstruction: 14, dense-vision: 9, depth-estimation: 2, dynamic-scene: 1, evaluation-benchmarks: 4, image-matching: 1, novel-view-synthesis: 2, online-streaming: 1, robotics-autonomous-driving: 3, self-supervised-learning: 1, slam: 1, video-4d: 4, vision-foundation-models: 1, visual-localization: 2
+方向分布：3d-reconstruction: 15, dense-vision: 10, depth-estimation: 2, dynamic-scene: 1, evaluation-benchmarks: 4, image-matching: 1, novel-view-synthesis: 2, online-streaming: 1, online-streaming-reconstruction: 1, robotics-autonomous-driving: 3, self-supervised-learning: 1, slam: 1, video-4d: 4, vision-foundation-models: 1, visual-localization: 3
 
 ## 2024
 
 - [GIM](.././papers/image-matching/2024-gim.md) — 
 - [MARePo](.././papers/visual-localization/2024-marepo.md) — 
 - ★ [MASt3R](.././papers/3d-reconstruction/2024-mast3r.md) — 在 DUSt3R 的 pointmap 前馈基座上加一个稠密局部特征匹配头与匹配损失，并用快速互易匹配（FRM）加速，把图像匹配当作 3D 问题来解，大幅提升匹配精度与视觉定位。
+- [MASt3R-SLAM](.././papers/3d-reconstruction/2024-mast3r-slam.md) — 把 MASt3R 的两视图 pointmap 前馈先验接入经典 SLAM 骨架（前端跟踪 + 关键帧融合 + 回环检索 + 后端位姿图优化），用射线误差（而非点误差）与迭代投影匹配把「重建」升级为约 15 FPS 的实时、无需固定相机模型的稠密 SLAM。
+- [MoGe](.././papers/3d-reconstruction/2024-moge.md) — 单目几何的核心矛盾是训练监督里混进了『相机内参/距离歧义』和『相对距离歧义』两种不该由几何模型背的歧义；MoGe 把预测目标定义为仿射不变点图（丢弃尺度 s 与偏移 t），用可并行求解的鲁棒最优 ROE 对齐求解器补上这两个自由度，再叠加多尺度局部几何 loss 专门管高频细节，从而把『表示定义』和『训练监督』同时修正到位。
 - [MV-DUSt3R+](.././papers/3d-reconstruction/2024-mv-dust3r.md) — 把 DUSt3R 的两视图 pointmap 回归扩展成单阶段多视图前馈网络：多视图解码块在任意视图间交换信息、统一到一个参考视坐标系，再用 cross-reference 块融合多个参考视选择，2 秒内重建 24 视图场景，彻底去掉两两配对 + 全局优化。
 - [RoMa](.././papers/image-matching/2024-roma.md) — 
 - [Spann3R](.././papers/3d-reconstruction/2024-spann3r.md) — 给 DUSt3R 外挂一份可读写的空间记忆（spatial memory），逐帧查询已观测的 3D 信息，把成对点图直接预测到统一全局坐标系，从而去掉离线全局对齐、实现在线增量重建。
 
-方向分布：3d-reconstruction: 5, dense-vision: 3, evaluation-benchmarks: 3, image-matching: 2, novel-view-synthesis: 1, online-streaming-reconstruction: 1, robotics-autonomous-driving: 1, visual-localization: 4
+方向分布：3d-reconstruction: 7, dense-vision: 4, evaluation-benchmarks: 3, image-matching: 2, monocular-depth: 1, novel-view-synthesis: 1, online-streaming: 1, online-streaming-reconstruction: 1, robotics-autonomous-driving: 1, slam: 1, visual-localization: 5
 
 ## 2023
 

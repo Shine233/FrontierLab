@@ -2,10 +2,10 @@
 type: method-comparison
 title: "Streaming 3D Reconstruction Methods"
 direction: [3d-reconstruction, robotics-autonomous-driving]
-methods: [LingBot-Map, Stream3R, Wint3R, TTT3R, CUT3R, InfiniteVGGT, SLAM3R, Spann3R, StreamVGGT, MAGiSt3R]
+methods: [LingBot-Map, Stream3R, Wint3R, TTT3R, CUT3R, InfiniteVGGT, SLAM3R, Spann3R, StreamVGGT, MAGiSt3R, MUSt3R, MASt3R-SLAM]
 status: initial-completed
 confidence: medium
-updated: 2026-07-23
+updated: 2026-07-29
 ---
 
 # Streaming 3D Reconstruction 方法横向对比
@@ -43,11 +43,11 @@ Streaming 3D reconstruction 的核心目标是：在视频帧持续到达时，�
 | 是否多智能体协作 | 否（单智能体流式） | 否 | 否 | 否 | 否 | **是**——本表唯一原生支持，intra-agent 增量合并 + inter-agent 回环融合共用同一 MAGMA 模块 |
 | 漂移抑制手段 | Windowed VO + Sim(3) overlap alignment（隐式对齐，无显式 PGO） | 因果注意力/上下文，无显式全局优化 | 滑窗 + 相机 token pool，无显式全局优化 | Test-time training 更新权重，无显式位姿图 | Recurrent 状态压缩或历史缓存，无显式全局优化 | **显式**：学习式 MAGMA 合并 + $SE(3)$ 位姿图 LM 优化(PGO)；消融显示 PGO 比骨干选择更关键（去 PGO 后 RMSE 3.87→5.65） |
 | 是否回环检测(loop closure) | 否 | 否 | 否 | 否 | 否 | **是**——跨智能体描述子相关度触发回环，融合进全局图 |
-| 长序列策略 | Direct mode 到约 3,000 帧；超长用 windowed VO + Sim(3) overlap alignment | 顺序处理，长程漂移较明显 | Window-based | TTT 缓解但有开销 | 状态遗忘或历史冗余问题 | 逐 submap（$m$=10 帧、步长 5）前馈 + 增量合并进统一坐标系，长程一致性交给后端 PGO |
-| Git 地址 | <https://github.com/robbyant/lingbot-map> | 待补充 | 待补充 | 待补充 | 待补充 | 无仓库；项目页 <https://zorangong.github.io/magist3r_page/> 标注 "Code (coming soon)" |
-| 是否开源 | 是，Apache-2.0 | 待补充 | 待补充 | 待补充 | 待补充 | **否**（截至 2026-07 核实） |
-| 是否开源训练 | `\`：公开 repo 当前主要是 inference/demo/model source | 待补充 | 待补充 | 待补充 | 待补充 | 未知（代码/训练脚本均未发布） |
-| 预训练权重 | HuggingFace / ModelScope | 待补充 | 待补充 | 待补充 | 待补充 | 不可用 |
+| 长序列策略 | Direct mode 到约 3,000 帧；超长用 windowed VO + Sim(3) overlap alignment | 顺序处理，长程漂移较明显 | Window-based | TTT 缓解但有开销 | 状态遗忘或历史冗余问题 | 逐 submap（ $m$=10 帧、步长 5）前馈 + 增量合并进统一坐标系，长程一致性交给后端 PGO |
+| Git 地址 | <https://github.com/robbyant/lingbot-map> | <https://github.com/NIRVANALAN/STream3R> | <https://github.com/LiZizun/WinT3R> | <https://github.com/Inception3D/TTT3R> | CUT3R <https://github.com/CUT3R/CUT3R>；InfiniteVGGT 未建档 | 无仓库；项目页 <https://zorangong.github.io/magist3r_page/> 标注 "Code (coming soon)" |
+| 是否开源 | 是，Apache-2.0 | 是，NTU S-Lab License 1.0（非商用） | 是，BSD 2-Clause 模板但 LICENSE 头部限定 non-commercial | 是，MIT（新增代码）+ CC BY-NC-SA 4.0（继承 CUT3R 基座，非商用） | CUT3R 是，CC BY-NC-SA 4.0（非商用） | **否**（截至 2026-07 核实） |
+| 是否开源训练 | `\`：公开 repo 当前主要是 inference/demo/model source | **是**——README 有完整 Training 章节（数据准备/配置/`stream3r/train.py`） | `\`：推理 `recon.py` 齐全，训练代码在 README TODO 标注待发布 | `\`：核心是免训练干预，无训练代码也无需重训 | CUT3R **是**，仓库含 `train.md` 与训练代码 | 未知（代码/训练脚本均未发布） |
+| 预训练权重 | HuggingFace / ModelScope | HuggingFace `yslan/STream3R`，自动下载 | HuggingFace checkpoint（放入 `checkpoints/pytorch_model.bin`） | 复用 CUT3R 基座 `cut3r_512_dpt_4_64.pth`（gdown/Google Drive） | CUT3R 官方 checkpoint | 不可用 |
 | 推理成本 | 论文报告 518×378、20 FPS 级别；FlashInfer paged KV cache 推荐 | Oxford dense 表中 Stream3R-w 13.66 FPS | Oxford dense 表中 3.88 FPS | Oxford dense 表中 28.97 FPS，但含 TTT 成本需看设置 | CUT3R 29.21 FPS；InfiniteVGGT 7.78 FPS | 约 10 FPS（两智能体，ReplicaMultiagent，论文 Tab.8）；**未在 Oxford Spires/ETH3D 等本表统一 benchmark 上跑过，不可直接与左侧数值并列比较** |
 | 主要风险 | 训练未开源；无显式 loop closure；无 raw LiDAR/IMU | 长序列漂移 | 慢且长序列漂移 | TTT overhead 和工程复杂度 | 状态遗忘或显存/上下文膨胀 | 未开源、无权重；评测仅限室内合成/自采多智能体数据，多智能体基线为作者自建(RANSAC+ICP 拼接)，非原生实现；>3 智能体未验证 |
 
@@ -96,6 +96,25 @@ Streaming 3D reconstruction 的核心目标是：在视频帧持续到达时，�
 | OmniVGGT | VGGT geometry-prior adapter | 更适合作为轻量几何先验 baseline | 用于验证 camera/depth prior adapter；不适合作为长视频主模型 |
 | LingBot-Map | Streaming 3D reconstruction / online visual mapping | 补上“长视频、实时、causal、稳定状态管理”这条主线 | 自动驾驶/机器人连续视频建图的新主候选 |
 
+## 4.5 同任务、不同评测协议：MUSt3R 与 MASt3R-SLAM
+
+这两篇是 streaming/在线重建这条线上的**谱系承重节点**，任务设定与上表一致（因果地边采集边估计轨迹与稠密几何），但都**没有被 LingBot-Map 那套统一脚本重跑过**，自报数值来自各自论文的 TUM RGB-D / EuRoC / ETH3D-SLAM 协议。因此单列一节，不并入 §3 的 Oxford Spires / ETH3D-dense 表——理由与 §2 里 MAGiSt3R 的处置相同：**协议不同源，绝对数值不可跨表比较**。
+
+| 维度 | MUSt3R (CVPR 2025) | MASt3R-SLAM (CVPR 2025 Highlight) |
+|---|---|---|
+| 谱系位置 | DUSt3R 的多视图化：对称共享解码器 + 解码器**每层**一份记忆（近似 KV-cache）+ 末层→浅层 3D 反馈；是 Spann3R/CUT3R/STream3R 这条 memory-based streaming 分支的技术源头 | MASt3R 的**系统化**：不改网络，把两视图先验包进完整 SLAM 系统（前端跟踪 + 关键帧图 + 回环 + 后端二阶优化） |
+| 范式 | 纯前馈序贯网络，无显式优化后端 | 前馈先验 + **显式** SLAM 后端（这是它与本表所有纯网络方法的根本分界） |
+| 免全局对齐方式 | 记忆读写权重在训练时学到一致性，推理时直接输出共享坐标系 pointmap | 不回避优化：显式做位姿图/二阶优化，但把「匹配」从 MASt3R 的 coarse-to-fine 换成迭代投影（2000ms → 2ms） |
+| 是否支持回环 | 否（记忆无重访修正机制） | **是**，且消融显示 EuRoC 上有/无回环 ATE 0.029 vs 0.233m（约 8×） |
+| 自报 ATE（**非本表协议**） | TUM RGB-D VO 均值 5.5cm、8.4 FPS（对照 Spann3R 47.9cm/4.8 FPS）；无标定设定 | TUM RGB-D 标定 0.030m / 未标定 0.060m；EuRoC 标定 0.041m（DROID-SLAM 0.022m，此项略逊） |
+| 效率 | MUSt3R-224 显存 4.1GB、40.4 FPS（对照 DUSt3R-224 38.1GB / 0.74 FPS，近 10× 显存优势） | 整体约 14.6 FPS（i9-12900K + RTX 4090，单线程）；瓶颈在网络前向与回环候选解码，SLAM 工程部分已优化到毫秒级 |
+| 开源/训练 | 是 / **是**（含 `train.py`、`slam.py` 在线 VO demo）；NAVER 自定义 Non-Commercial License（非标准 CC，条款更细） | 是 / `\`（仅推理）；CC BY-NC-SA 4.0 |
+| 何时选它 | 需要「不压缩的完整历史 + 免后端」的流式重建基线，或研究记忆机制本身 | 需要真正可用的 SLAM 能力（重访修正、全局一致轨迹）——这是本表纯前馈方法都不具备的增量 |
+
+两者共同点是都**无需相机标定**，这是 DUSt3R 系相对 ORB-SLAM3/DSO 这类传统方法的结构性优势；MUSt3R 论文也未与 CUT3R 做直接量化对比，这个缺口尚存。
+
+分析笔记：[MUSt3R](../../papers/3d-reconstruction/2025-must3r.md) · [MASt3R-SLAM](../../papers/3d-reconstruction/2024-mast3r-slam.md)
+
 ## 5. 复现优先级
 
 1. **LingBot-Map inference sanity check**：下载 `lingbot-map-long`，跑官方 demo scenes 和一个自有长视频；记录 FPS、显存、pose collapse 阈值、windowed mode 对齐质量。
@@ -118,3 +137,5 @@ Streaming 3D reconstruction 的核心目标是：在视频帧持续到达时，�
 - MAGiSt3R paper: <https://arxiv.org/abs/2607.15211>
 - MAGiSt3R project page: <https://zorangong.github.io/magist3r_page/>
 - MAGiSt3R analysis note: [`../../papers/3d-reconstruction/2026-magist3r.md`](../../papers/3d-reconstruction/2026-magist3r.md)
+- MUSt3R paper: <https://arxiv.org/abs/2503.01661>；analysis note: [`../../papers/3d-reconstruction/2025-must3r.md`](../../papers/3d-reconstruction/2025-must3r.md)
+- MASt3R-SLAM paper: <https://arxiv.org/abs/2412.12392>；analysis note: [`../../papers/3d-reconstruction/2024-mast3r-slam.md`](../../papers/3d-reconstruction/2024-mast3r-slam.md)

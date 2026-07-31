@@ -15,6 +15,7 @@
 
 ## affine-invariant-geometry
 
+- [MoGe](.././papers/3d-reconstruction/2024-moge.md) （2024）
 - [FoundationGeo](.././papers/3d-reconstruction/2026-foundationgeo.md) （2026）
 
 ## alternating-attention-transformer
@@ -62,6 +63,7 @@
 
 ## calibration-field
 
+- [MoGe](.././papers/3d-reconstruction/2024-moge.md) （2024）
 - [FoundationGeo](.././papers/3d-reconstruction/2026-foundationgeo.md) （2026）
 
 ## camera-token-pool
@@ -138,6 +140,10 @@
 - [RoMa](.././papers/image-matching/2024-roma.md) （2024）
 - [RoMa v2](.././papers/image-matching/2025-romav2.md) （2025）
 
+## dense-visual-slam
+
+- [MASt3R-SLAM](.././papers/3d-reconstruction/2024-mast3r-slam.md) （2024）
+
 ## depth-camera-slam
 
 - [KinectFusion](.././papers/3d-reconstruction/2011-kinectfusion.md) （2011）
@@ -190,6 +196,7 @@
 
 ## dust3r-lineage
 
+- [MASt3R-SLAM](.././papers/3d-reconstruction/2024-mast3r-slam.md) （2024）
 - [STream3R](.././papers/3d-reconstruction/2025-stream3r.md) （2025）
 
 ## dynamic-3d-reconstruction
@@ -213,6 +220,7 @@
 
 - [DUSt3R](.././papers/3d-reconstruction/2023-dust3r.md) （2023）
 - [MASt3R](.././papers/3d-reconstruction/2024-mast3r.md) （2024）
+- [MASt3R-SLAM](.././papers/3d-reconstruction/2024-mast3r-slam.md) （2024）
 - [MV-DUSt3R+](.././papers/3d-reconstruction/2024-mv-dust3r.md) （2024）
 
 ## feed-forward-3d-foundation-model
@@ -228,6 +236,7 @@
 - [HunyuanWorld-Mirror](.././papers/3d-reconstruction/2025-hunyuanworld-mirror.md) （2025）
 - [MapAnything](.././papers/3d-reconstruction/2025-mapanything.md) （2025）
 - [MonST3R](.././papers/3d-reconstruction/2025-monst3r.md) （2025）
+- [MUSt3R](.././papers/3d-reconstruction/2025-must3r.md) （2025）
 - [OmniVGGT](.././papers/3d-reconstruction/2025-omnivggt.md) （2025）
 - [TTT3R](.././papers/3d-reconstruction/2025-ttt3r.md) （2025）
 - [VGGT](.././papers/3d-reconstruction/2025-vggt.md) （2025）
@@ -368,6 +377,7 @@
 
 ## monocular-metric-depth
 
+- [MoGe](.././papers/3d-reconstruction/2024-moge.md) （2024）
 - [FoundationGeo](.././papers/3d-reconstruction/2026-foundationgeo.md) （2026）
 
 ## motion-averaging
@@ -377,6 +387,10 @@
 ## multi-agent-slam
 
 - [MAGiSt3R](.././papers/3d-reconstruction/2026-magist3r.md) （2026）
+
+## multi-layer-memory
+
+- [MUSt3R](.././papers/3d-reconstruction/2025-must3r.md) （2025）
 
 ## multi-task-geometry
 
@@ -404,6 +418,7 @@
 
 - [Spann3R](.././papers/3d-reconstruction/2024-spann3r.md) （2024）
 - [CUT3R](.././papers/3d-reconstruction/2025-cut3r.md) （2025）
+- [MUSt3R](.././papers/3d-reconstruction/2025-must3r.md) （2025）
 - [TTT3R](.././papers/3d-reconstruction/2025-ttt3r.md) （2025）
 - [WinT3R](.././papers/3d-reconstruction/2025-wint3r.md) （2025）
 - [MAGiSt3R](.././papers/3d-reconstruction/2026-magist3r.md) （2026）
@@ -422,12 +437,14 @@
 
 ## point-map-estimation
 
+- [MoGe](.././papers/3d-reconstruction/2024-moge.md) （2024）
 - [MoGe-3](.././papers/3d-reconstruction/2026-moge3.md) （2026）
 
 ## pointmap-regression
 
 - [DUSt3R](.././papers/3d-reconstruction/2023-dust3r.md) （2023）
 - [MASt3R](.././papers/3d-reconstruction/2024-mast3r.md) （2024）
+- [MASt3R-SLAM](.././papers/3d-reconstruction/2024-mast3r-slam.md) （2024）
 - [MV-DUSt3R+](.././papers/3d-reconstruction/2024-mv-dust3r.md) （2024）
 - [Spann3R](.././papers/3d-reconstruction/2024-spann3r.md) （2024）
 - [CUT3R](.././papers/3d-reconstruction/2025-cut3r.md) （2025）
@@ -435,6 +452,7 @@
 - [HunyuanWorld-Mirror](.././papers/3d-reconstruction/2025-hunyuanworld-mirror.md) （2025）
 - [MapAnything](.././papers/3d-reconstruction/2025-mapanything.md) （2025）
 - [MonST3R](.././papers/3d-reconstruction/2025-monst3r.md) （2025）
+- [MUSt3R](.././papers/3d-reconstruction/2025-must3r.md) （2025）
 - [STream3R](.././papers/3d-reconstruction/2025-stream3r.md) （2025）
 - [VGGT](.././papers/3d-reconstruction/2025-vggt.md) （2025）
 - [WinT3R](.././papers/3d-reconstruction/2025-wint3r.md) （2025）
@@ -443,6 +461,7 @@
 
 ## pose-graph-optimization
 
+- [MASt3R-SLAM](.././papers/3d-reconstruction/2024-mast3r-slam.md) （2024）
 - [MAGiSt3R](.././papers/3d-reconstruction/2026-magist3r.md) （2026）
 
 ## predicted-covariance
@@ -579,6 +598,10 @@
 
 - [LightGlue](.././papers/image-matching/2023-lightglue.md) （2023）
 
+## symmetric-siamese-architecture
+
+- [MUSt3R](.././papers/3d-reconstruction/2025-must3r.md) （2025）
+
 ## test-time-training
 
 - [TTT3R](.././papers/3d-reconstruction/2025-ttt3r.md) （2025）
@@ -587,6 +610,7 @@
 
 - [DUSt3R](.././papers/3d-reconstruction/2023-dust3r.md) （2023）
 - [MASt3R](.././papers/3d-reconstruction/2024-mast3r.md) （2024）
+- [MUSt3R](.././papers/3d-reconstruction/2025-must3r.md) （2025）
 
 ## two-stage-matching-then-refinement
 
@@ -647,7 +671,7 @@
 | Depth Anything 3 | any-view visual geometry backbone / feed-forward reconstruction 候选 | [ByteDance-Seed/Depth-Anything-3](https://github.com/ByteDance-Seed/Depth-Anything-3) | 是（代码 Apache-2.0；权重许可证混合） | `\` | depth-ray representation 统一 pose/depth/ray/point cloud；公开 CLI/API/benchmark/权重；DA3-Large 性价比高 | 训练代码未开源；Giant/Large/Nested 权重 CC BY-NC 4.0；完整训练成本极高；动态场景需额外处理 | [paper](../papers/3d-reconstruction/2025-depth-anything-3.md), [visual geometry 对比](../comparisons/3d-reconstruction/visual-geometry-foundation-models.md) |
 | VGGT-Ω | dynamic/RGB-only feed-forward geometry backbone | [facebookresearch/vggt-omega](https://github.com/facebookresearch/vggt-omega) | 是（FAIR Noncommercial Research License；HF 权重 gated） | `\` | 静态+动态 camera/depth benchmark 强；DINOv3 + register attention 可扩展；scene/register tokens 可用于 VLA/语言对齐；长帧数推理显存表公开 | 公开仓库没有训练/eval/data pipeline；10B 论文上限未见公开权重；非商用许可；不是 metric prompt-first 框架 | [paper](../papers/3d-reconstruction/2026-vggt-omega.md), [visual geometry 对比](../comparisons/3d-reconstruction/visual-geometry-foundation-models.md) |
 | MapAnything | 主 backbone 候选 | [facebookresearch/map-anything](https://github.com/facebookresearch/map-anything) | 是 | 是 | metric scale、混合几何先验、长序列、多数据训练生态 | 动态物体需额外处理；非 raw LiDAR/Radar 输入 | [对比](../reports/feedforward_3d_reconstruction_compare.md) |
-| OmniVGGT | VGGT 几何先验增强 baseline | [Livioni/OmniVGGT-official](https://github.com/Livioni/OmniVGGT-official) | 是 | 待核验 | 轻量、易做 RGB+depth/camera prior 对照 | 生态较薄，长序列/大场景不是核心卖点；训练完整性需核验 | [对比](../reports/feedforward_3d_reconstruction_compare.md) |
+| OmniVGGT | VGGT 几何先验增强 baseline | [Livioni/OmniVGGT-official](https://github.com/Livioni/OmniVGGT-official) | 是（代码 MIT） | partial（含 `train_omnivggt.py` 等脚本，但 README To-Do 仍把训练代码/权重发布标为进行中） | 轻量、易做 RGB+depth/camera prior 对照；主干冻结只训 26.8M 适配器，小规模微调成本可控 | 生态较薄，长序列/大场景不是核心卖点；官方训练为 32×A100×~10 天 | [paper](../papers/3d-reconstruction/2025-omnivggt.md), [对比](../reports/feedforward_3d_reconstruction_compare.md) |
 | HunyuanWorld-Mirror | any-prior 世界重建与 3DGS/NVS 分支 | [Tencent-Hunyuan/HunyuanWorld-Mirror](https://github.com/Tencent-Hunyuan/HunyuanWorld-Mirror) | 是（非商用/受限许可） | 是 | 多先验、输出丰富、适合渲染/资产生成 | 工程重，许可证需审查 | [对比](../reports/feedforward_3d_reconstruction_compare.md) |
 | LingBot-Map | streaming visual mapping 补充分支 | [robbyant/lingbot-map](https://github.com/robbyant/lingbot-map) | 是（Apache-2.0） | `\` | 长视频因果推理、实时 pose/depth、trajectory memory 降漂移 | 不是多先验模型；训练/eval benchmark 未开源；无显式 loop closure | [paper](../papers/3d-reconstruction/2026-lingbot-map.md), [streaming 对比](../comparisons/3d-reconstruction/streaming-3d-reconstruction.md) |
 
@@ -661,10 +685,12 @@
 |---|---|---|---|---|---|---|
 | DA3-Streaming | Chunk streaming + overlap / loop closure；基于 VGGT-Long 与 DA3 的长视频推理管线 | [ByteDance-Seed/Depth-Anything-3](https://github.com/ByteDance-Seed/Depth-Anything-3/tree/main/da3_streaming) | 是（代码 Apache-2.0） | `\` | DA3 仓库内的长视频 memory-efficient inference 候选；需单独 sanity check | [paper](../papers/3d-reconstruction/2025-depth-anything-3.md), [visual geometry 对比](../comparisons/3d-reconstruction/visual-geometry-foundation-models.md) |
 | LingBot-Map | Anchor context + local pose-reference window + trajectory memory；FlashInfer paged KV cache | [robbyant/lingbot-map](https://github.com/robbyant/lingbot-map) | 是（Apache-2.0） | `\` | 长视频 streaming 3D reconstruction 主候选；优先做 inference sanity check | [paper](../papers/3d-reconstruction/2026-lingbot-map.md), [对比](../comparisons/3d-reconstruction/streaming-3d-reconstruction.md) |
-| Stream3R / Stream3R-w | Causal/sequential transformer 类 streaming | 待补充 | 待补充 | 待补充 | 重要 baseline；Tanks and Temples 指标较强 | [对比](../comparisons/3d-reconstruction/streaming-3d-reconstruction.md) |
-| Wint3R | Window-based streaming reconstruction | 待补充 | 待补充 | 待补充 | 重要 baseline；ETH3D reconstruction 较强 | [对比](../comparisons/3d-reconstruction/streaming-3d-reconstruction.md) |
-| TTT3R | Test-time-training 3D reconstruction | 待补充 | 待补充 | 待补充 | TTT baseline；短序列表现接近但有额外开销 | [对比](../comparisons/3d-reconstruction/streaming-3d-reconstruction.md) |
-| CUT3R / InfiniteVGGT / SLAM3R / Spann3R / StreamVGGT | Recurrent state、cache 或早期 streaming adaptation | 待补充 | 待补充 | 待补充 | 历史/消融 baseline | [对比](../comparisons/3d-reconstruction/streaming-3d-reconstruction.md) |
+| STream3R / STream3R-w | Causal/sequential transformer 类 streaming | [NIRVANALAN/STream3R](https://github.com/NIRVANALAN/STream3R) | 是（NTU S-Lab License 1.0，非商用） | 是（README 有完整 Training 章节） | 重要 baseline；Tanks and Temples 指标较强，且是本组唯一训练全开的 streaming baseline | [paper](../papers/3d-reconstruction/2025-stream3r.md), [对比](../comparisons/3d-reconstruction/streaming-3d-reconstruction.md) |
+| WinT3R | Window-based streaming reconstruction | [LiZizun/WinT3R](https://github.com/LiZizun/WinT3R) | 是（BSD 2-Clause 模板但限定非商用） | `\`（训练代码 README TODO 标注待发布） | 重要 baseline；ETH3D reconstruction 较强 | [paper](../papers/3d-reconstruction/2025-wint3r.md), [对比](../comparisons/3d-reconstruction/streaming-3d-reconstruction.md) |
+| TTT3R | Test-time-training 3D reconstruction | [Inception3D/TTT3R](https://github.com/Inception3D/TTT3R) | 是（MIT 新增代码 + 继承 CUT3R 的 CC BY-NC-SA 4.0） | `\`（免训练干预，无需重训） | TTT baseline；短序列表现接近但有额外开销；复用 CUT3R 权重 | [paper](../papers/3d-reconstruction/2025-ttt3r.md), [对比](../comparisons/3d-reconstruction/streaming-3d-reconstruction.md) |
+| CUT3R | Recurrent persistent state | [CUT3R/CUT3R](https://github.com/CUT3R/CUT3R) | 是（CC BY-NC-SA 4.0） | 是（含 `train.md` 与训练代码） | 历史/消融 baseline，同时是 TTT3R 的基座 | [paper](../papers/3d-reconstruction/2025-cut3r.md), [对比](../comparisons/3d-reconstruction/streaming-3d-reconstruction.md) |
+| Spann3R | 空间记忆式早期 streaming adaptation | [HengyiWang/spann3r](https://github.com/HengyiWang/spann3r) | 是（CC BY-NC-SA 4.0） | 是 | 历史 baseline，流式记忆这条线的早期节点 | [paper](../papers/3d-reconstruction/2024-spann3r.md), [对比](../comparisons/3d-reconstruction/streaming-3d-reconstruction.md) |
+| InfiniteVGGT / SLAM3R / StreamVGGT | cache 或 SLAM 化的 streaming 变体 | 未建档 | 未建档 | 未建档 | 只在对比报告中作数值参照；建档欠账见 [frontier-scans](frontier-scans/README.md) | [对比](../comparisons/3d-reconstruction/streaming-3d-reconstruction.md) |
 
 ## Geometry-prior prompting / adapter
 
@@ -732,7 +758,7 @@
 |---|---|---|---|---|---|---|---|
 | Depth Anything 3 | depth-ray any-view geometry 主候选 | [ByteDance-Seed/Depth-Anything-3](https://github.com/ByteDance-Seed/Depth-Anything-3) | 是（代码 Apache-2.0；权重许可证混合） | `\` | pose/depth/ray/point cloud/3DGS 统一；benchmark/evaluator/weights 完整 | 训练未开源；大模型权重非商用；动态和 metric scale 仍需外部约束 | [paper](../papers/3d-reconstruction/2025-depth-anything-3.md), [对比](../comparisons/3d-reconstruction/visual-geometry-foundation-models.md) |
 | VGGT-Ω | VGGT scaling / dynamic feed-forward reconstruction 强 baseline | [facebookresearch/vggt-omega](https://github.com/facebookresearch/vggt-omega) | 是（FAIR Noncommercial Research License；HF 权重 gated） | `\` | DINOv3 初始化、register attention、动态视频数据和自监督训练；论文在 3 个静态+3 个动态 benchmark 上强于 VGGT/Pi3/DA3/MegaSaM；scene tokens 可作为空间表征 | 公开仓库主要是 inference/demo/model code；训练数据和 10B 结果不可复刻；非商用许可；缺少几何先验 prompt 接口 | [paper](../papers/3d-reconstruction/2026-vggt-omega.md), [对比](../comparisons/3d-reconstruction/visual-geometry-foundation-models.md) |
-| VGGT | 经典强视觉几何 baseline | 待补充 | 待补充 | 待补充 | 任意视角 pose/depth/3D points 强 baseline | DA3 论文中多项指标落后；许可证/训练开源需单独核验 | [对比](../comparisons/3d-reconstruction/visual-geometry-foundation-models.md) |
+| VGGT | 经典强视觉几何 baseline | [facebookresearch/vggt](https://github.com/facebookresearch/vggt) | 是（代码 2025-07-29 起商用友好，排除军事用途） | 是（2025-07-06 起 `training/` 含训练与微调示例） | 任意视角 pose/depth/3D points 强 baseline，整条前馈线的奠基 | DA3 论文中多项指标落后；VGGT-1B 权重非商用，商用需申请 VGGT-1B-Commercial | [paper](../papers/3d-reconstruction/2025-vggt.md), [对比](../comparisons/3d-reconstruction/visual-geometry-foundation-models.md) |
 | Pi3 / π³ | unordered / reference-free geometry baseline | [yyfz/Pi3](https://github.com/yyfz/Pi3) | 是（代码 BSD 3-Clause；权重 CC BY-NC 4.0） | 是（training branch；完整训练数据/算力不可完整复刻） | permutation-equivariant、affine-invariant camera pose、scale-invariant local pointmap；对输入顺序和 reference view 选择鲁棒；Pi3X 支持条件注入和近似 metric scale | 原始 Pi3 不是 metric 主线；权重非商用；训练含 internal dataset；Pi3X 与论文主结果需分开验证 | [paper](../papers/3d-reconstruction/2026-pi3.md), [对比](../comparisons/3d-reconstruction/visual-geometry-foundation-models.md) |
 | MapAnything | metric promptable visual geometry | [facebookresearch/map-anything](https://github.com/facebookresearch/map-anything) | 是 | 是 | camera/pose/depth prompts 更适合真实尺度和车载先验 | NVS/3DGS 不是主线；需处理动态物体 | [对比](../reports/feedforward_3d_reconstruction_compare.md) |
 

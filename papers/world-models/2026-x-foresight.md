@@ -13,6 +13,7 @@ project_page: "https://x-foresight-1.github.io/en/"
 open_source: false
 license: "Paper text CC BY 4.0 (arXiv). No code / model / data / asset license specified."
 training_open_source: false
+oss_last_checked: 2026-07-29
 weights_availability: "No public weights found in the paper or project page as of 2026-07-02."
 data_availability: "Uses approximately 280,000 hours / 34M clips / 13.8T tokens of internal XPeng driving data; not released."
 direction: [world-models, robotics-autonomous-driving, generation-diffusion, evaluation-benchmarks]

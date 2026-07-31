@@ -9,7 +9,7 @@ paper_url: "https://arxiv.org/abs/2607.11588"
 code: "https://github.com/mx-liu6/FoundationGeo"
 github: "https://github.com/mx-liu6/FoundationGeo"
 open_source: true
-license: "MIT（代码）；权重 CC/自定义，见 HuggingFace mxliu-hku 各仓库"
+license: "MIT（代码与权重同为 MIT，2026-07-29 逐仓核实 HuggingFace mxliu-hku/FoundationGeo-Base-1.1 与 FoundationGeo-1.1 的 model card license 字段）"
 training_open_source: "true"   # 提供 Stage-I / Stage-II 训练 config 与 accelerate 分布式启动脚本
 direction: [3d-reconstruction, depth-estimation, dense-vision]
 method_family: [feed-forward-3d-reconstruction, monocular-metric-depth, pointmap-regression, metric-3d, calibration-field, affine-invariant-geometry]
@@ -120,14 +120,14 @@ updated: 2026-07-23
 | 指标 | AbsRel↓, δ₁↑, 边界 F1 |
 | 主要结果 | metric 平均 AbsRel 14.8 / δ₁ 80.8（rank 2.32）；relative-Base AbsRel 4.87 / δ₁ 96.0（rank 2.56）；边界 F1 平均 rank 1.67（iBims-1/HAMMER/Sintel，6000 tokens 设置） |
 | 消融 | 焦距覆盖分析：测试内参落在训练分布外时性能急剧下降 → 合成焦距数据缓解 |
-| 失败案例 | 论文未在获取到的片段中明确列举（**存疑**：需查正文局限节） |
+| 失败案例 | 附录 0.E「Limitations and Future Work」列三条：① 相机模型覆盖有限（只处理焦距分布，未覆盖主点/宽高比/传感器尺寸/畸变）；② 标定容量受限（轻量空间场在极端分布漂移、剧烈相机变化、异常几何或外观退化下会失效）；③ 合成数据规模与多样性不足（7 个手工场景渲出 23,700 张，布局/物体/材质/运动模式的真实复杂度不够）|
 
 ![主要结果对比](../../assets/3d-reconstruction/2026-foundationgeo/results.png)
 
 ### 4.1 效果与性能解析
 
 - **主要结果解读**：metric depth 上同时压过「无内参 metric」阵营（UniDepth V2 / DepthPro / MoGe-2）与「需真值内参」的 Metric3D V2——后者一项尤其说明：把内参歧义交给学习的空间场，比强依赖真值内参更鲁棒。relative 分支 δ₁ 96.0 也说明 Stage-1 结构底子够硬，metric 化没牺牲结构精度。
-- **性能与效率**：314M 参数、单次前馈、无迭代优化，属"轻量落地档"；相对论文所称「更重 baseline」的平均 5.2% 提升，价值在于**更小模型 + 更好泛化**（证据：摘要；**存疑**：baseline 参数量对比需核正文）。
+- **性能与效率**：314M 参数、单次前馈、无迭代优化，属"轻量落地档"。**5.2% 的确切口径已核准**（2026-07-29 查 arXiv HTML 正文）：原句为「improves the averaged results from 15.7 to 14.8 in AbsRel (5.7%) and from 76.8 to 80.8 in δ₁ (5.2%)」——即 5.2% 专指 **δ₁ 相对 MoGe-2 的相对提升**（(80.8−76.8)/76.8），在 7 个零样本基准上先取平均再算相对差，不是跨异质指标混合平均；AbsRel 那一项是 5.7%。
 - **消融揭示的关键因素**：焦距分布覆盖是跨域泛化的主导变量之一——这解释了为何单纯堆真实数据不够，必须合成补洞。
 - **可比性**：均在公开零样本评测集（Ruicheng/monocular-geometry-evaluation）上按 AbsRel/δ₁ 标准协议评，协议一致性较好；边界 F1 用了 6000 tokens 设置，跨方法比较时需注意 token 预算一致。
 
@@ -137,9 +137,8 @@ updated: 2026-07-23
 - **我推断的风险**：
   - 逐像素尺度场在**大范围无纹理 / 反光 / 天空**区域可能不稳定，degrade 到 mask 剔除；
   - 单目 metric 的绝对尺度上限受训练焦距覆盖约束，极端长焦/鱼眼可能仍失效；
-  - 「5.2% 平均提升」的聚合口径若跨异质指标平均，解释力有限。
 - **工程落地风险**：metric 精度对相机与训练分布的接近程度敏感，部署新相机建议做小样本校验。
-- **许可证 / 数据风险**：代码 MIT 友好；权重许可与部分训练数据（含合成/第三方数据集）需逐项确认商用条款（**存疑**：权重 license 未逐仓核实）。
+- **许可证 / 数据风险**：代码 MIT。**权重 license 已逐仓核实**（2026-07-29）：HuggingFace `mxliu-hku/FoundationGeo-Base-1.1` 与 `mxliu-hku/FoundationGeo-1.1` 的 model card license 字段均为 `mit`，即代码与权重同为 MIT，商用友好——这是本方向少见的宽松组合（对照 VGGT-1B 非商用、DA3 Giant/Nested CC BY-NC 4.0）。剩余风险在**训练数据**：含合成场景与第三方数据集，各源条款需按用途单独确认。
 
 ## 方法谱系
 
@@ -176,4 +175,4 @@ updated: 2026-07-23
 - [x] 更新 `indices/directions.md`（3d-reconstruction / depth-estimation）
 - [x] 纳入 `comparisons/3d-reconstruction/visual-geometry-foundation-models.md`（§3.7 单目 metric 行）与 `development-survey.md`
 - [ ] 若计划复现：跑官方 eval 复现 metric AbsRel/δ₁，记录到 `reproductions/3d-reconstruction/foundationgeo/README.md`（已开源，可执行）
-- [ ] 核实存疑点：5.2% 聚合口径、权重 license 逐仓、失败案例
+- [x] 核实存疑点（2026-07-29 全部完成）：5.2% 口径 = δ₁ 相对 MoGe-2 的相对提升；权重 license 逐仓核实为 MIT；失败案例见附录 0.E 三条
