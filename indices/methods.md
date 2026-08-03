@@ -49,6 +49,10 @@
 
 - [Xiaomi Auto World Model / JointWM](.././papers/world-models/2026-xiaomi-auto-world-model.md) （2026）
 
+## autoregressive-geometry-prediction
+
+- [VGGT-World](.././papers/3d-reconstruction/2026-vggt-world.md) （2026）
+
 ## autoregressive-video-diffusion
 
 - [X-World](.././papers/world-models/2026-x-world.md) （2026）
@@ -56,6 +60,10 @@
 ## autoregressive-video-diffusion-acceleration
 
 - [X-Cache](.././papers/efficient-training-inference/2026-x-cache.md) （2026）
+
+## benchmark
+
+- [E3D-Bench](.././papers/3d-reconstruction/2025-e3d-bench.md) （2025）
 
 ## bev-sketch-representation
 
@@ -69,6 +77,10 @@
 ## camera-token-pool
 
 - [WinT3R](.././papers/3d-reconstruction/2025-wint3r.md) （2025）
+
+## causal-attention
+
+- [StreamVGGT](.././papers/3d-reconstruction/2025-streamvggt.md) （2025）
 
 ## causal-transformer
 
@@ -205,12 +217,22 @@
 
 ## dynamic-4d-reconstruction
 
+- [4D-LRM](.././papers/3d-reconstruction/2025-4d-lrm.md) （2025）
 - [MonST3R](.././papers/3d-reconstruction/2025-monst3r.md) （2025）
 - [D4RT](.././papers/3d-reconstruction/2026-d4rt.md) （2026）
+- [IGGT4D](.././papers/3d-reconstruction/2026-iggt4d.md) （2026）
 
 ## early-multiview-fusion
 
 - [Reloc-VGGT](.././papers/visual-localization/2026-reloc-vggt.md) （2026）
+
+## evaluation-protocol
+
+- [E3D-Bench](.././papers/3d-reconstruction/2025-e3d-bench.md) （2025）
+
+## evidential-deep-learning
+
+- [Trust3R](.././papers/3d-reconstruction/2026-trust3r.md) （2026）
 
 ## factored-scene-representation
 
@@ -230,7 +252,9 @@
 ## feed-forward-3d-reconstruction
 
 - [Spann3R](.././papers/3d-reconstruction/2024-spann3r.md) （2024）
+- [AMB3R](.././papers/3d-reconstruction/2025-amb3r.md) （2025）
 - [CUT3R](.././papers/3d-reconstruction/2025-cut3r.md) （2025）
+- [Dens3R](.././papers/3d-reconstruction/2025-dens3r.md) （2025）
 - [Depth Anything 3](.././papers/3d-reconstruction/2025-depth-anything-3.md) （2025）
 - [Fast3R](.././papers/3d-reconstruction/2025-fast3r.md) （2025）
 - [HunyuanWorld-Mirror](.././papers/3d-reconstruction/2025-hunyuanworld-mirror.md) （2025）
@@ -238,14 +262,20 @@
 - [MonST3R](.././papers/3d-reconstruction/2025-monst3r.md) （2025）
 - [MUSt3R](.././papers/3d-reconstruction/2025-must3r.md) （2025）
 - [OmniVGGT](.././papers/3d-reconstruction/2025-omnivggt.md) （2025）
+- [StreamVGGT](.././papers/3d-reconstruction/2025-streamvggt.md) （2025）
 - [TTT3R](.././papers/3d-reconstruction/2025-ttt3r.md) （2025）
 - [VGGT](.././papers/3d-reconstruction/2025-vggt.md) （2025）
 - [WinT3R](.././papers/3d-reconstruction/2025-wint3r.md) （2025）
 - [D4RT](.././papers/3d-reconstruction/2026-d4rt.md) （2026）
 - [FoundationGeo](.././papers/3d-reconstruction/2026-foundationgeo.md) （2026）
+- [Glob3R](.././papers/3d-reconstruction/2026-glob3r.md) （2026）
+- [HD-VGGT](.././papers/3d-reconstruction/2026-hd-vggt.md) （2026）
 - [MAGiSt3R](.././papers/3d-reconstruction/2026-magist3r.md) （2026）
 - [Pi3](.././papers/3d-reconstruction/2026-pi3.md) （2026）
+- [R3](.././papers/3d-reconstruction/2026-r3.md) （2026）
+- [Trust3R](.././papers/3d-reconstruction/2026-trust3r.md) （2026）
 - [VGGT-Omega](.././papers/3d-reconstruction/2026-vggt-omega.md) （2026）
+- [VGGT-World](.././papers/3d-reconstruction/2026-vggt-world.md) （2026）
 
 ## feed-forward-3dgs
 
@@ -264,6 +294,10 @@
 - [Reloc3r](.././papers/visual-localization/2025-reloc3r.md) （2025）
 - [Reloc-VGGT](.././papers/visual-localization/2026-reloc-vggt.md) （2026）
 
+## frozen-backbone-adapter
+
+- [AMB3R](.././papers/3d-reconstruction/2025-amb3r.md) （2025）
+
 ## gaussian-process-match-decoder
 
 - [RoMa](.././papers/image-matching/2024-roma.md) （2024）
@@ -273,6 +307,10 @@
 - [3DGS](.././papers/3d-reconstruction/2023-3dgs.md) （2023）
 - [MV-DUSt3R+](.././papers/3d-reconstruction/2024-mv-dust3r.md) （2024）
 - [HunyuanWorld-Mirror](.././papers/3d-reconstruction/2025-hunyuanworld-mirror.md) （2025）
+
+## gaussian-splatting-feedforward
+
+- [4D-LRM](.././papers/3d-reconstruction/2025-4d-lrm.md) （2025）
 
 ## generalizable-matching
 
@@ -286,6 +324,14 @@
 
 - [OmniVGGT](.././papers/3d-reconstruction/2025-omnivggt.md) （2025）
 
+## geometry-foundation-model
+
+- [Dens3R](.././papers/3d-reconstruction/2025-dens3r.md) （2025）
+
+## geometry-world-model
+
+- [VGGT-World](.././papers/3d-reconstruction/2026-vggt-world.md) （2026）
+
 ## global-alignment-optimization
 
 - [MonST3R](.././papers/3d-reconstruction/2025-monst3r.md) （2025）
@@ -293,6 +339,10 @@
 ## global-fusion-transformer
 
 - [Fast3R](.././papers/3d-reconstruction/2025-fast3r.md) （2025）
+
+## global-structure-from-motion
+
+- [Glob3R](.././papers/3d-reconstruction/2026-glob3r.md) （2026）
 
 ## gpu-real-time-reconstruction
 
@@ -314,21 +364,49 @@
 
 - [Instant-NGP](.././papers/3d-reconstruction/2022-instant-ngp.md) （2022）
 
+## high-resolution-geometry
+
+- [HD-VGGT](.././papers/3d-reconstruction/2026-hd-vggt.md) （2026）
+
+## hybrid-feedforward-backend
+
+- [Glob3R](.././papers/3d-reconstruction/2026-glob3r.md) （2026）
+
 ## incremental-structure-from-motion
 
 - [COLMAP](.././papers/3d-reconstruction/2016-colmap.md) （2016）
+
+## instance-grounded-geometry
+
+- [IGGT4D](.././papers/3d-reconstruction/2026-iggt4d.md) （2026）
 
 ## joint-world-model
 
 - [Xiaomi Auto World Model / JointWM](.././papers/world-models/2026-xiaomi-auto-world-model.md) （2026）
 
+## keyframe-bank
+
+- [R3](.././papers/3d-reconstruction/2026-r3.md) （2026）
+
+## kv-cache
+
+- [StreamVGGT](.././papers/3d-reconstruction/2025-streamvggt.md) （2025）
+
 ## label-propagation-from-videos
 
 - [GIM](.././papers/image-matching/2024-gim.md) （2024）
 
+## large-reconstruction-model
+
+- [4D-LRM](.././papers/3d-reconstruction/2025-4d-lrm.md) （2025）
+
 ## layer-flow-matching
 
 - [X-Mind](.././papers/world-models/2026-x-mind.md) （2026）
+
+## learned-confidence-weighting
+
+- [R3](.././papers/3d-reconstruction/2026-r3.md) （2026）
 
 ## lightglue-style-matcher
 
@@ -363,6 +441,10 @@
 
 - [MoGe-3](.././papers/3d-reconstruction/2026-moge3.md) （2026）
 
+## metric-scale-reconstruction
+
+- [AMB3R](.././papers/3d-reconstruction/2025-amb3r.md) （2025）
+
 ## model-distillation
 
 - [DINOv3](.././papers/vision-foundation-models/2025-dinov3.md) （2025）
@@ -395,6 +477,10 @@
 ## multi-task-geometry
 
 - [HunyuanWorld-Mirror](.././papers/3d-reconstruction/2025-hunyuanworld-mirror.md) （2025）
+
+## multi-task-geometry-prediction
+
+- [Dens3R](.././papers/3d-reconstruction/2025-dens3r.md) （2025）
 
 ## multi-view-transformer
 
@@ -447,6 +533,7 @@
 - [MASt3R-SLAM](.././papers/3d-reconstruction/2024-mast3r-slam.md) （2024）
 - [MV-DUSt3R+](.././papers/3d-reconstruction/2024-mv-dust3r.md) （2024）
 - [Spann3R](.././papers/3d-reconstruction/2024-spann3r.md) （2024）
+- [AMB3R](.././papers/3d-reconstruction/2025-amb3r.md) （2025）
 - [CUT3R](.././papers/3d-reconstruction/2025-cut3r.md) （2025）
 - [Fast3R](.././papers/3d-reconstruction/2025-fast3r.md) （2025）
 - [HunyuanWorld-Mirror](.././papers/3d-reconstruction/2025-hunyuanworld-mirror.md) （2025）
@@ -458,6 +545,7 @@
 - [WinT3R](.././papers/3d-reconstruction/2025-wint3r.md) （2025）
 - [FoundationGeo](.././papers/3d-reconstruction/2026-foundationgeo.md) （2026）
 - [MAGiSt3R](.././papers/3d-reconstruction/2026-magist3r.md) （2026）
+- [Trust3R](.././papers/3d-reconstruction/2026-trust3r.md) （2026）
 
 ## pose-graph-optimization
 
@@ -517,6 +605,7 @@
 ## relative-pose-regression
 
 - [Reloc3r](.././papers/visual-localization/2025-reloc3r.md) （2025）
+- [R3](.././papers/3d-reconstruction/2026-r3.md) （2026）
 - [Reloc-VGGT](.././papers/visual-localization/2026-reloc-vggt.md) （2026）
 
 ## robot-foundation-model
@@ -569,6 +658,10 @@
 
 - [Xiaomi Auto World Model / JointWM](.././papers/world-models/2026-xiaomi-auto-world-model.md) （2026）
 
+## sparse-volumetric-backend
+
+- [AMB3R](.././papers/3d-reconstruction/2025-amb3r.md) （2025）
+
 ## sparse-voxel-refinement
 
 - [MoGe-3](.././papers/3d-reconstruction/2026-moge3.md) （2026）
@@ -584,7 +677,10 @@
 
 ## streaming-3d-reconstruction
 
+- [StreamVGGT](.././papers/3d-reconstruction/2025-streamvggt.md) （2025）
+- [IGGT4D](.././papers/3d-reconstruction/2026-iggt4d.md) （2026）
 - [LingBot-Map](.././papers/3d-reconstruction/2026-lingbot-map.md) （2026）
+- [R3](.././papers/3d-reconstruction/2026-r3.md) （2026）
 
 ## streaming-reconstruction
 
@@ -597,6 +693,10 @@
 ## superglue-successor
 
 - [LightGlue](.././papers/image-matching/2023-lightglue.md) （2023）
+
+## survey
+
+- [Feed-Forward 3D Survey](.././papers/3d-reconstruction/2025-feedforward-3d-survey.md) （2025）
 
 ## symmetric-siamese-architecture
 
@@ -615,6 +715,10 @@
 ## two-stage-matching-then-refinement
 
 - [RoMa v2](.././papers/image-matching/2025-romav2.md) （2025）
+
+## uncertainty-quantification
+
+- [Trust3R](.././papers/3d-reconstruction/2026-trust3r.md) （2026）
 
 ## vggt-based-geometry-transformer
 
@@ -640,6 +744,10 @@
 
 - [OmniVGGT](.././papers/3d-reconstruction/2025-omnivggt.md) （2025）
 - [VGGT](.././papers/3d-reconstruction/2025-vggt.md) （2025）
+
+## visual-geometry-transformer
+
+- [HD-VGGT](.././papers/3d-reconstruction/2026-hd-vggt.md) （2026）
 
 ## volume-rendering
 

@@ -4,29 +4,36 @@
 > 重新核实某篇后：更新其 `open_source`/`training_open_source`，回填 `oss_last_checked: YYYY-MM-DD`，重跑本脚本。
 > 该复审哪些：`python3 scripts/scan_open_source.py --stale`（默认 90 天阈值，`--max-age=all` 看全部非训练开源论文）。
 
-## 未开源（11）
+## 未开源（17）
 
 | Paper | Year | open_source | training | 上次核实 | Repo |
 |---|---:|---|---|---|---|
 | [SIFT](.././papers/3d-reconstruction/2004-sift.md) | 2004 | closed | n/a | 2026-07-29 | [repo](https://www.cs.ubc.ca/~lowe/keypoints/) |
 | [KinectFusion](.././papers/3d-reconstruction/2011-kinectfusion.md) | 2011 | closed | n/a | 2026-07-29 | [repo](https://github.com/PointCloudLibrary/pcl) |
-| [D4RT](.././papers/3d-reconstruction/2026-d4rt.md) | 2026 | closed | unknown | 2026-07-27 | — |
-| [MAGiSt3R](.././papers/3d-reconstruction/2026-magist3r.md) | 2026 | closed | unknown | 2026-07-27 | [repo](https://zorangong.github.io/magist3r_page/) |
-| [MoGe-3](.././papers/3d-reconstruction/2026-moge3.md) | 2026 | closed | unknown | 2026-07-27 | [repo](https://github.com/microsoft/MoGe) |
-| [Reloc-VGGT](.././papers/visual-localization/2026-reloc-vggt.md) | 2026 | closed | closed | 2026-07-27 | [repo](https://github.com/dtc111111/Reloc-VGGT) |
-| [X-Cache](.././papers/efficient-training-inference/2026-x-cache.md) | 2026 | closed | closed | 2026-07-29 | — |
-| [X-Foresight](.././papers/world-models/2026-x-foresight.md) | 2026 | closed | closed | 2026-07-29 | — |
-| [X-Mind](.././papers/world-models/2026-x-mind.md) | 2026 | closed | closed | 2026-07-29 | — |
-| [X-World](.././papers/world-models/2026-x-world.md) | 2026 | closed | closed | 2026-07-29 | — |
-| [Xiaomi Auto World Model / JointWM](.././papers/world-models/2026-xiaomi-auto-world-model.md) | 2026 | closed | closed | 2026-07-29 | — |
+| [4D-LRM](.././papers/3d-reconstruction/2025-4d-lrm.md) | 2025 | closed | closed | 2026-07-31 | — |
+| [E3D-Bench](.././papers/3d-reconstruction/2025-e3d-bench.md) | 2025 | closed | n/a | 2026-07-31 | [repo](https://github.com/VITA-Group/E3D-Bench) |
+| [Feed-Forward 3D Survey](.././papers/3d-reconstruction/2025-feedforward-3d-survey.md) | 2025 | closed | n/a | 2026-07-31 | — |
+| [D4RT](.././papers/3d-reconstruction/2026-d4rt.md) | 2026 | closed | unknown | 2026-07-31 | — |
+| [Glob3R](.././papers/3d-reconstruction/2026-glob3r.md) | 2026 | closed | closed | 2026-07-31 | [repo](https://github.com/aigc3d/Glob3R) |
+| [HD-VGGT](.././papers/3d-reconstruction/2026-hd-vggt.md) | 2026 | closed | closed | 2026-07-31 | — |
+| [IGGT4D](.././papers/3d-reconstruction/2026-iggt4d.md) | 2026 | closed | closed | 2026-07-31 | [repo](https://github.com/HorizonRobotics/IGGT4D) |
+| [MAGiSt3R](.././papers/3d-reconstruction/2026-magist3r.md) | 2026 | closed | unknown | 2026-07-31 | [repo](https://zorangong.github.io/magist3r_page/) |
+| [MoGe-3](.././papers/3d-reconstruction/2026-moge3.md) | 2026 | closed | unknown | 2026-07-31 | [repo](https://github.com/microsoft/MoGe) |
+| [Reloc-VGGT](.././papers/visual-localization/2026-reloc-vggt.md) | 2026 | closed | closed | 2026-07-31 | [repo](https://github.com/dtc111111/Reloc-VGGT) |
+| [X-Cache](.././papers/efficient-training-inference/2026-x-cache.md) | 2026 | closed | closed | 2026-07-31 | — |
+| [X-Foresight](.././papers/world-models/2026-x-foresight.md) | 2026 | closed | closed | 2026-07-31 | — |
+| [X-Mind](.././papers/world-models/2026-x-mind.md) | 2026 | closed | closed | 2026-07-31 | — |
+| [X-World](.././papers/world-models/2026-x-world.md) | 2026 | closed | closed | 2026-07-31 | — |
+| [Xiaomi Auto World Model / JointWM](.././papers/world-models/2026-xiaomi-auto-world-model.md) | 2026 | closed | closed | 2026-07-31 | — |
 
-## 仅推理开源（11）
+## 仅推理开源（12）
 
 | Paper | Year | open_source | training | 上次核实 | Repo |
 |---|---:|---|---|---|---|
 | [COLMAP](.././papers/3d-reconstruction/2016-colmap.md) | 2016 | open | n/a | 2026-07-29 | [repo](https://github.com/colmap/colmap) |
 | [LightGlue](.././papers/image-matching/2023-lightglue.md) | 2023 | open | closed | 2026-07-29 | [repo](https://github.com/cvg/LightGlue) |
 | [MASt3R-SLAM](.././papers/3d-reconstruction/2024-mast3r-slam.md) | 2024 | open | closed | 2026-07-29 | [repo](https://github.com/rmurai0610/MASt3R-SLAM) |
+| [Dens3R](.././papers/3d-reconstruction/2025-dens3r.md) | 2025 | open | closed | 2026-07-31 | [repo](https://github.com/G-1nOnly/Dens3R) |
 | [Depth Anything 3](.././papers/3d-reconstruction/2025-depth-anything-3.md) | 2025 | open | closed | 2026-07-29 | [repo](https://github.com/ByteDance-Seed/Depth-Anything-3) |
 | [MegaSaM](.././papers/3d-reconstruction/2025-megasam.md) | 2025 | open | closed | 2026-07-29 | [repo](https://github.com/mega-sam/mega-sam) |
 | [RoMa v2](.././papers/image-matching/2025-romav2.md) | 2025 | open | closed | 2026-07-29 | [repo](https://github.com/Parskatt/romav2) |
@@ -36,7 +43,7 @@
 | [LoMa](.././papers/image-matching/2026-loma.md) | 2026 | open | closed | 2026-07-29 | [repo](https://github.com/davnords/LoMa) |
 | [VGGT-Omega](.././papers/3d-reconstruction/2026-vggt-omega.md) | 2026 | open | closed | 2026-07-29 | [repo](https://github.com/facebookresearch/vggt-omega) |
 
-## 训练(部分)开源（27）
+## 训练(部分)开源（32）
 
 | Paper | Year | open_source | training | 上次核实 | Repo |
 |---|---:|---|---|---|---|
@@ -53,6 +60,7 @@
 | [MV-DUSt3R+](.././papers/3d-reconstruction/2024-mv-dust3r.md) | 2024 | open | open | — | [repo](https://github.com/facebookresearch/mvdust3r) |
 | [RoMa](.././papers/image-matching/2024-roma.md) | 2024 | open | open | — | [repo](https://github.com/Parskatt/RoMa) |
 | [Spann3R](.././papers/3d-reconstruction/2024-spann3r.md) | 2024 | open | open | — | [repo](https://github.com/HengyiWang/spann3r) |
+| [AMB3R](.././papers/3d-reconstruction/2025-amb3r.md) | 2025 | open | open | 2026-07-31 | [repo](https://github.com/HengyiWang/amb3r) |
 | [CUT3R](.././papers/3d-reconstruction/2025-cut3r.md) | 2025 | open | open | — | [repo](https://github.com/CUT3R/CUT3R) |
 | [DINOv3](.././papers/vision-foundation-models/2025-dinov3.md) | 2025 | open | open | — | [repo](https://github.com/facebookresearch/dinov3) |
 | [Fast3R](.././papers/3d-reconstruction/2025-fast3r.md) | 2025 | open | open | — | [repo](https://github.com/facebookresearch/fast3r) |
@@ -63,7 +71,11 @@
 | [OmniVGGT](.././papers/3d-reconstruction/2025-omnivggt.md) | 2025 | open | partial | 2026-07-29 | [repo](https://github.com/Livioni/OmniVGGT-official) |
 | [Reloc3r](.././papers/visual-localization/2025-reloc3r.md) | 2025 | open | open | — | [repo](https://github.com/ffrivera0/reloc3r) |
 | [STream3R](.././papers/3d-reconstruction/2025-stream3r.md) | 2025 | open | open | — | [repo](https://github.com/NIRVANALAN/STream3R) |
+| [StreamVGGT](.././papers/3d-reconstruction/2025-streamvggt.md) | 2025 | open | open | 2026-07-31 | [repo](https://github.com/wzzheng/StreamVGGT) |
 | [VGGT](.././papers/3d-reconstruction/2025-vggt.md) | 2025 | open | open | — | [repo](https://github.com/facebookresearch/vggt) |
 | [DreamZero](.././papers/world-models/2026-dreamzero.md) | 2026 | open | open | — | [repo](https://github.com/dreamzero0/dreamzero) |
 | [FoundationGeo](.././papers/3d-reconstruction/2026-foundationgeo.md) | 2026 | open | open | — | [repo](https://github.com/mx-liu6/FoundationGeo) |
 | [Pi3](.././papers/3d-reconstruction/2026-pi3.md) | 2026 | open | open | — | [repo](https://github.com/yyfz/Pi3) |
+| [R3](.././papers/3d-reconstruction/2026-r3.md) | 2026 | open | open | 2026-07-31 | [repo](https://github.com/KevinXu02/R3) |
+| [Trust3R](.././papers/3d-reconstruction/2026-trust3r.md) | 2026 | open | open | 2026-07-31 | [repo](https://github.com/phai-lab/Trust3R) |
+| [VGGT-World](.././papers/3d-reconstruction/2026-vggt-world.md) | 2026 | open | open | 2026-07-31 | [repo](https://github.com/SimonSun0810/VGGT-World) |

@@ -2,10 +2,10 @@
 type: method-comparison
 title: "场景表示范式对比：经典几何 / 神经渲染 / 显式高斯"
 direction: [3d-reconstruction, novel-view-synthesis, dense-vision]
-methods: [COLMAP, NeRF, 3DGS]
+methods: [COLMAP, NeRF, 3DGS, 4D-LRM]
 status: initial-completed
 confidence: medium
-updated: 2026-07-01
+updated: 2026-08-03
 ---
 
 # 场景表示范式对比：COLMAP / NeRF / 3D Gaussian Splatting
@@ -19,6 +19,7 @@ updated: 2026-07-01
 | **几何/位姿事实标准** | **COLMAP** | 无序图像 → 相机位姿 + 稀疏/稠密点云的经典 SfM+MVS 管线；至今是 NeRF/3DGS 的输入与 benchmark 真值来源 | 迭代优化慢、对弱纹理/重复纹理敏感、无学习先验 |
 | **神经隐式表示分水岭** | **NeRF** | 坐标 MLP + 体渲染，连续隐式场，新视角合成质量里程碑；催生整条 neural rendering 谱系 | 训练/渲染慢（原版每场景数小时、渲染非实时）；需已知相机（通常来自 COLMAP） |
 | **实时显式表示主流** | **3DGS** | 各向异性 3D 高斯 + 可微分光栅化，1080p 实时（论文实测 130-200 FPS）高质量 NVS；训练分钟级 | 显存/存储大、几何非表面精确、动态/稀疏视图需扩展；权重许可非商用 |
+| **前馈式可渲染表示（跳过每场景优化）** | **4D-LRM** | 一次前馈直接回归 4D 高斯（可渲染表示），把 3DGS 的每场景优化换成跨场景学习；纯渲染损失监督，位姿是**输入**而非输出 | **无官方仓库**——项目页 Code 链接与 `Mars-tin/4D-LRM` 都 301 跳到 `Mars-tin/fast-spatial-mem`，而该仓库 README 与 HF 模型卡**自述为第三方复现/自训版本**（实为作者后续工作 FSM 的官方仓库）；其评测集是 Stereo4D/NVIDIA/DL3DV 而非论文的 Objaverse4D/Consistent4D，**指标不可互换**；`LICENSE.md` 声明无单一许可证适用、LRM 路径含 Adobe Research License 等非商用上游 |
 
 ## 1. 三者定位（不是替代，是链条）
 
@@ -48,6 +49,33 @@ updated: 2026-07-01
 - **优化 vs 学习先验**：COLMAP 是纯几何优化、无数据先验，泛化靠工程鲁棒性；NeRF/3DGS 是每场景过拟合式优化（不是跨场景学习模型），仍依赖 COLMAP 提供初值。
 - **与前馈重建的关系**：本表三者都是**每场景优化**范式；而 [visual-geometry-foundation-models 对比](visual-geometry-foundation-models.md) 里的 DUSt3R/VGGT/DA3 等是**前馈**范式（一次推理、跨场景泛化），近年正试图用前馈模型替代 COLMAP 的位姿估计、并直接前馈输出 3DGS（如 DA3 的 feed-forward 3DGS）。两张表合起来才是完整图景。
 
+## 3.5 第四种范式：前馈式**可渲染表示**回归（4D-LRM）
+
+前三个范式（COLMAP / NeRF / 3DGS）都是**每场景优化**。[VGFM 对比](visual-geometry-foundation-models.md) 里的 DUSt3R/VGGT/DA3 是前馈的，但回归的是**几何量**（点图、深度、位姿）。4D-LRM 占的是第四格：**前馈 + 回归可渲染表示**——一次前向直接吐出 4D 高斯。
+
+| 维度 | 几何量回归派（VGGT / DUSt3R / DA3） | 可渲染表示回归派（4D-LRM） |
+|---|---|---|
+| 回归目标 | 点图 / 深度 / 位姿（几何量） | 4D 高斯参数（可渲染表示） |
+| 位姿的角色 | **输出** | **输入** |
+| 监督信号 | 几何 GT（深度图、位姿真值） | **纯渲染损失**（无几何 GT） |
+| 报告什么指标 | Acc / Comp / ATE | PSNR / SSIM / LPIPS |
+| 怎么失效 | 几何漂移 | 渲染伪影 |
+| 与 3DGS 的关系 | 常作为 3DGS 的位姿/初始化上游 | **替代** 3DGS 的每场景优化本身 |
+
+**为什么两派的精度不可比**：渲染损失不惩罚几何误差。一组高斯可以渲得很像却在空间中摆错位置（PSNR 高、几何全错），反之几何精确也不保证渲得好看。所以两派的数字**不存在换算关系**，选型要先回答一个更前面的问题：**要测量，还是要看**。要测量（机器人抓取、碰撞检测、里程计）走几何量回归派；要看（新视角、内容生成、可视化）走可渲染表示派。
+
+**与 VGGT-World 的分界（同为「前馈 + 4D」但性质不同）**：4D-LRM 做的是**插值已观测**——时空区间内有观测，是拟合问题，答案唯一。VGGT-World 做的是**外推未观测**——预测下一帧，是生成问题，答案多模态。4D-LRM 结构上**无法外推**：时间边缘密度趋零，超出观测区间就没有可依据的信号。两者不能视为同一任务的不同方法。
+
+**可比性说明**：
+
+- 4D-LRM 与 3DGS/NeRF **不同评测集也不同协议**（前者 Objaverse4D/Consistent4D 物体级，后者场景级 NVS benchmark），不存在直接对照数字。
+- 那个第三方仓库的 4 个 checkpoint（HF，约 17.8 GB）**评测集是 Stereo4D/NVIDIA/DL3DV**，与论文表格不是同一批数据，**拿它的输出对论文数字不成立**；其数据处理脚本仍是未勾选的 TODO。
+- 论文的 Eq. (2)(3) 三种读法（交叉项即速度、条件化收缩不确定性、外推失效机制）是本仓分析的推导，**非原文**。原始 patch size、 $SO(4)$ 双四元数左右乘约定、FLOPs/显存、与 IGT-4D / HunyuanWorld-Mirror 的逐项差异、官方许可证均**未核到**。
+
+**本仓谱系断裂**：4D-LRM 的**直接前身 GS-LRM 未建档**，导致这条线在本仓没有根。同批的前馈 3D 综述分析也独立指出同一问题（Splatt3R / NoPoSplat 这道 pointmap↔3DGS 的缝完全缺失），两处诊断一致——见 [development-survey](development-survey.md) 的补齐清单。
+
+详见分析：[4D-LRM](../../papers/3d-reconstruction/2025-4d-lrm.md)
+
 ## 4. 场景化选择
 
 | 场景 | 推荐 | 原因 |
@@ -56,6 +84,8 @@ updated: 2026-07-01
 | 高保真离线 NVS、研究隐式表示 | NeRF（或其后继 Instant-NGP/Mip-NeRF） | 隐式场质量高；加速版解决慢的问题 |
 | 实时 NVS、可编辑场景、3D 资产 | 3DGS | 实时 + 高质量 + 显式可操作 |
 | 想跳过每场景优化、直接前馈 | 见前馈几何模型对比 | DUSt3R/VGGT/DA3 前馈估位姿甚至直接出 3DGS |
+| 动态物体、已有位姿、要一次前馈出可渲染 4D | 4D-LRM 的路线（无官方实现） | 前馈回归 4D 高斯，跳过每场景优化；但无官方代码，第三方仓库自述为非官方复现且评测集不同 |
+| 拿不准该走几何量还是可渲染表示 | 先问「要测量还是要看」 | 渲染损失不惩罚几何误差，两派数字无换算关系（见 §3.5） |
 
 ## 5. 证据与不确定性
 
@@ -67,6 +97,10 @@ updated: 2026-07-01
 ## 6. 后续动作
 
 - [ ] 视需要补 2DGS / 4DGS（3DGS 扩展线）——Instant-NGP 已建档（[2022-instant-ngp](../../papers/3d-reconstruction/2022-instant-ngp.md)），Mip-NeRF 仍缺
+- [ ] **P0：补 GS-LRM**——4D-LRM 的直接前身，缺它这条前馈可渲染表示线在本仓没有根
+- [ ] **P0：补 Splatt3R / NoPoSplat**——pointmap 线与 3DGS 线之间的缝，缺它已入库的 HunyuanWorld-Mirror 也挂不上根（前馈 3D 综述分析独立指出同一缺口）
+- [ ] 补 4D-GS 作为「canonical + 形变场」对照——与 4D-LRM 的「直接回归 4D 高斯」是同任务的两条路
+- [ ] 跟踪 4D-LRM 官方发布（目前只有作者后续工作 FSM 的仓库，自述非官方复现）
 
 ## Sources
 
@@ -75,3 +109,4 @@ updated: 2026-07-01
 - 3DGS 分析：[`../../papers/3d-reconstruction/2023-3dgs.md`](../../papers/3d-reconstruction/2023-3dgs.md)
 - 前馈几何模型对比：[`visual-geometry-foundation-models.md`](visual-geometry-foundation-models.md)
 - 发展全景：[`development-survey.md`](development-survey.md)
+- 4D-LRM 分析：[`../../papers/3d-reconstruction/2025-4d-lrm.md`](../../papers/3d-reconstruction/2025-4d-lrm.md)；paper: <https://arxiv.org/abs/2506.18890>（NeurIPS 2025，无官方仓库）

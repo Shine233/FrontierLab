@@ -18,9 +18,14 @@
 - [MV-DUSt3R+](.././papers/3d-reconstruction/2024-mv-dust3r.md) （2024）
 - [RoMa](.././papers/image-matching/2024-roma.md) （2024）
 - [Spann3R](.././papers/3d-reconstruction/2024-spann3r.md) （2024）
+- [4D-LRM](.././papers/3d-reconstruction/2025-4d-lrm.md) （2025）
+- [AMB3R](.././papers/3d-reconstruction/2025-amb3r.md) （2025）
 - [CUT3R](.././papers/3d-reconstruction/2025-cut3r.md) （2025）
+- [Dens3R](.././papers/3d-reconstruction/2025-dens3r.md) （2025）
 - [Depth Anything 3](.././papers/3d-reconstruction/2025-depth-anything-3.md) （2025）
+- [E3D-Bench](.././papers/3d-reconstruction/2025-e3d-bench.md) （2025）
 - [Fast3R](.././papers/3d-reconstruction/2025-fast3r.md) （2025）
+- [Feed-Forward 3D Survey](.././papers/3d-reconstruction/2025-feedforward-3d-survey.md) （2025）
 - [HunyuanWorld-Mirror](.././papers/3d-reconstruction/2025-hunyuanworld-mirror.md) （2025）
 - [MapAnything](.././papers/3d-reconstruction/2025-mapanything.md) （2025）
 - [MegaSaM](.././papers/3d-reconstruction/2025-megasam.md) （2025）
@@ -30,18 +35,25 @@
 - [Reloc3r](.././papers/visual-localization/2025-reloc3r.md) （2025）
 - [RoMa v2](.././papers/image-matching/2025-romav2.md) （2025）
 - [STream3R](.././papers/3d-reconstruction/2025-stream3r.md) （2025）
+- [StreamVGGT](.././papers/3d-reconstruction/2025-streamvggt.md) （2025）
 - [TTT3R](.././papers/3d-reconstruction/2025-ttt3r.md) （2025）
 - [VGGT](.././papers/3d-reconstruction/2025-vggt.md) （2025）
 - [WinT3R](.././papers/3d-reconstruction/2025-wint3r.md) （2025）
 - [D4RT](.././papers/3d-reconstruction/2026-d4rt.md) （2026）
 - [FoundationGeo](.././papers/3d-reconstruction/2026-foundationgeo.md) （2026）
+- [Glob3R](.././papers/3d-reconstruction/2026-glob3r.md) （2026）
+- [HD-VGGT](.././papers/3d-reconstruction/2026-hd-vggt.md) （2026）
+- [IGGT4D](.././papers/3d-reconstruction/2026-iggt4d.md) （2026）
 - [LingBot-Map](.././papers/3d-reconstruction/2026-lingbot-map.md) （2026）
 - [LoMa](.././papers/image-matching/2026-loma.md) （2026）
 - [MAGiSt3R](.././papers/3d-reconstruction/2026-magist3r.md) （2026）
 - [MoGe-3](.././papers/3d-reconstruction/2026-moge3.md) （2026）
 - [Pi3](.././papers/3d-reconstruction/2026-pi3.md) （2026）
+- [R3](.././papers/3d-reconstruction/2026-r3.md) （2026）
 - [Reloc-VGGT](.././papers/visual-localization/2026-reloc-vggt.md) （2026）
+- [Trust3R](.././papers/3d-reconstruction/2026-trust3r.md) （2026）
 - [VGGT-Omega](.././papers/3d-reconstruction/2026-vggt-omega.md) （2026）
+- [VGGT-World](.././papers/3d-reconstruction/2026-vggt-world.md) （2026）
 - [Xiaomi Auto World Model / JointWM](.././papers/world-models/2026-xiaomi-auto-world-model.md) （2026）
 
 ## classical-computer-vision
@@ -59,6 +71,7 @@
 - [MoGe](.././papers/3d-reconstruction/2024-moge.md) （2024）
 - [MV-DUSt3R+](.././papers/3d-reconstruction/2024-mv-dust3r.md) （2024）
 - [Spann3R](.././papers/3d-reconstruction/2024-spann3r.md) （2024）
+- [AMB3R](.././papers/3d-reconstruction/2025-amb3r.md) （2025）
 - [CUT3R](.././papers/3d-reconstruction/2025-cut3r.md) （2025）
 - [Depth Anything 3](.././papers/3d-reconstruction/2025-depth-anything-3.md) （2025）
 - [DINOv3](.././papers/vision-foundation-models/2025-dinov3.md) （2025）
@@ -78,6 +91,7 @@
 
 ## depth-estimation
 
+- [AMB3R](.././papers/3d-reconstruction/2025-amb3r.md) （2025）
 - [HunyuanWorld-Mirror](.././papers/3d-reconstruction/2025-hunyuanworld-mirror.md) （2025）
 - [MapAnything](.././papers/3d-reconstruction/2025-mapanything.md) （2025）
 - [FoundationGeo](.././papers/3d-reconstruction/2026-foundationgeo.md) （2026）
@@ -175,6 +189,7 @@
 - [DreamZero](.././papers/world-models/2026-dreamzero.md) （2026）
 - [LingBot-Map](.././papers/3d-reconstruction/2026-lingbot-map.md) （2026）
 - [Pi3](.././papers/3d-reconstruction/2026-pi3.md) （2026）
+- [R3](.././papers/3d-reconstruction/2026-r3.md) （2026）
 - [Reloc-VGGT](.././papers/visual-localization/2026-reloc-vggt.md) （2026）
 - [VGGT-Omega](.././papers/3d-reconstruction/2026-vggt-omega.md) （2026）
 - [X-Cache](.././papers/efficient-training-inference/2026-x-cache.md) （2026）
@@ -193,6 +208,7 @@
 
 - [KinectFusion](.././papers/3d-reconstruction/2011-kinectfusion.md) （2011）
 - [MASt3R-SLAM](.././papers/3d-reconstruction/2024-mast3r-slam.md) （2024）
+- [AMB3R](.././papers/3d-reconstruction/2025-amb3r.md) （2025）
 - [MegaSaM](.././papers/3d-reconstruction/2025-megasam.md) （2025）
 
 ## video-4d
@@ -226,6 +242,7 @@
 ## world-models
 
 - [DreamZero](.././papers/world-models/2026-dreamzero.md) （2026）
+- [VGGT-World](.././papers/3d-reconstruction/2026-vggt-world.md) （2026）
 - [X-Cache](.././papers/efficient-training-inference/2026-x-cache.md) （2026）
 - [X-Foresight](.././papers/world-models/2026-x-foresight.md) （2026）
 - [X-Mind](.././papers/world-models/2026-x-mind.md) （2026）

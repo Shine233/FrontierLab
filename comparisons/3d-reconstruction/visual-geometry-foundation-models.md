@@ -2,10 +2,10 @@
 type: method-comparison
 title: "Any-view Visual Geometry Foundation Models"
 direction: [3d-reconstruction, dense-vision, robotics-autonomous-driving]
-methods: [Depth-Anything-3, VGGT-Omega, VGGT, Pi3, MapAnything, LingBot-Map, Depth-Anything-2, DUSt3R, MASt3R, CUT3R, MoGe, MoGe-3, FoundationGeo, D4RT]
+methods: [Depth-Anything-3, VGGT-Omega, VGGT, Pi3, MapAnything, LingBot-Map, Depth-Anything-2, DUSt3R, MASt3R, CUT3R, MoGe, MoGe-3, FoundationGeo, D4RT, R3, AMB3R, Glob3R, Dens3R, HD-VGGT, Trust3R]
 status: initial-completed
 confidence: medium
-updated: 2026-07-29
+updated: 2026-08-03
 ---
 
 # Any-view Visual Geometry Foundation Models 横向对比
@@ -26,6 +26,12 @@ updated: 2026-07-29
 | **单目细节保真主候选** | **MoGe-3** | 把细化从 2D 图像空间搬到 3D 稀疏体素空间（voxel shell + sparse conv），9 个 zero-shot benchmark 上细节指标（局部 point F1/boundary F1/严格 δ）明显领先 MoGe-2/Depth Pro/UniK3D 等，同时保持 metric 输出 | **代码/权重截至 2026-07-23 未发布**（仅公告 coming soon），当前不可复现；数值来自论文/项目页，未本地核实 |
 | **动态 4D + 统一查询接口主候选** | **D4RT** | 编码一次得固定 Global Scene Representation，之后任意时空查询 `q=(u,v,t_src,t_tgt,t_cam)` 独立 cross-attend 解码；同一 decoder 覆盖 3D 跟踪/点云/深度/内外参；Fig. 3 位姿精度与 200+ FPS 同时占据右上角，60 FPS 下可维持 550 条 track（STv2 的约 19 倍） | **无官方代码/权重**（项目页与 arXiv 均无仓库入口），当前完全不可复现；CVPR 2026 Best Paper（2026-07-29 经官方 awards 页核实）；训练需 64 TPU + DeepMind 内部 Kauldron + 未公开 internal 数据 |
 | **单目 metric 主候选（开源）** | **FoundationGeo** | 两阶段 relative→metric 显式桥接（逐像素 scale field + ray 修正场），7 个零样本基准 metric 平均 AbsRel 14.8/δ₁ 80.8，优于 MoGe-2/UniDepth V2/DepthPro，且不需真值内参；代码 MIT、训练/权重/评测全开源 | 内参分布外（极端长焦/鱼眼）泛化仍是瓶颈；「平均超基线 5.2%」聚合口径存疑 |
+| **长序列位姿参数化主候选（低成本可复现）** | **R³** | 把位姿的**输出形式**从绝对改成成对相对边 + 旋转/平移解耦置信度，绝对轨迹降级为下游加权装配；7-Scenes 200→1000 帧 Acc/Comp 几乎不退化（0.021/0.018→0.022/0.017），DL3DV 304–439 帧 ATE-norm 1.16% vs InfiniteVGGT 2.85% 且 25 场景赢 24；置信度门控使 ETH3D distractor ATE 0.998→0.244（单趟因果，无需多趟离线检测）；372M 参数、6×48GB 训练、数据全公开、backbone 冻结——**本表训练门槛最低的一档** | 短片段（50–90 帧）与 VGGT/DA3-Large 互有胜负，几何能力受冻结 DA3 backbone 上限约束，收益专在长序列与鲁棒性；附录 J 自承很长流仍需周期性 reset（无回环、无 BA）；**评测代码未发布**，主表数字不可独立复核；代码 Apache-2.0 但训练目录 NOTICE 与 HF 权重均限非商用，整链不可商用 |
+| **表示层一致性 + 一权重多任务主候选（训练开源）** | **AMB3R** | 指出 pointmap 假设的「像素↔3D 点双射」实为多对一，在冻结 VGGT 前端后接**稀疏体素 Transformer 后端**，同体素像素特征强制平均——把多视图一致性从优化目标降级为**表示层硬约束**（空间紧致性）；Zero Conv 注入回冻结 decoder，一套权重零微调覆盖 metric 重建 / 在线 VO / 大规模 SfM；`train.py`+`train_metric.py`+`docs/train.md` 完整，训练成本自述低一个数量级 | **LICENSE/NOTICE 全部 404**，按默认版权作者保留全部权利，且 `thirdparty/` 继承 dust3r/croco 多为 CC BY-NC，商用无授权依据；主权重需手动从 Google Drive 下；已发布权重的 KNN 插值存在体素/点坐标系轻微错位（网络训练时已内部补偿），修正实现须加 `--interp_v2` 且**两者不可混用**；后端参数量与「12 vs 11 数据集」口径不明；无体素分辨率敏感性消融 |
+| **优化层一致性主候选（经典 BA 回归）** | **Glob3R** | 把后端做在**优化层**：前馈匹配头出稠密对应，交给经典 BA 求全局一致位姿；ETH3D RTA@1 73.27 vs AMB3R 35.55（2× 以上），验证细尺度精度目前只有优化层能给 | **仓库是空壳**（仅一个 2399 B README，LICENSE/requirements/setup/demo/train 全 404），README TODO 里 `Inference Code Release` 与 `Evaluation Script` 均未勾选，**训练代码甚至不在承诺范围内**→匹配头大概率永远要自己实现；BibTeX 作者仍写 `Anonymous Authors`；训练数据/超参/阈值/求解器库全部未核到 |
+| **单模型内在一致性主候选（多输出几何量）** | **Dens3R** | 在同一 backbone 上联合出点图 + 法向 + 匹配，把「尺度不变」升级为「内在不变」：法向 = 点图偏导的归一化叉积，约束点图的**一阶微分结构**，与位置损失作用在不同「频段」 | **许可证冲突**：仓库 LICENSE 正文写 CC BY-NC-SA 4.0（继承 croco/dust3r/mast3r），但 ModelScope 模型页标 Apache-2.0——按更严一侧处理，且有 ShareAlike 传染；**权重分叉论文未提**：`unify.pth`(2.38 GB) 是无内部数据版、`normal.pth`(1.75 GB) 才对应论文法向指标，**用 unify.pth 复现 Tab. 1/6 不会对上**；训练不可复现（1177 条文件树无 `train.py`、无训练 config、31 个数据集无 loader）；venue 三方冲突（arXiv 无 Comments / README BibTeX 写 ICLR 2026 / ar5iv 渲染 ACM 模板） |
+| **高分辨率增益上界参考（不可复现）** | **HD-VGGT** | 把「提分辨率能换到什么」量化成三档：薄结构完整性是**质变**（NRGBD Comp. −61%）、边界锐度是量变、**位姿增益≈0**（RRA@30 99.97→99.99 已饱和，位姿是全局量而全局推理仍跑在 518） | **零开源**（arXiv v1/v2 Comments 空、正文含脚注致谢结论均无 GitHub/项目页、无 release 承诺，GitHub 搜索 `HD-VGGT` total_count 0，5 个猜测仓库全 404）；**高分支实际分辨率论文全文从未给出**，与 VGGT 的对比混杂了分辨率/新增 9 个数据集/参数量/架构四个变量；全文无 FLOPs/显存/延迟/参数量；两处内部不一致（声明的 w/o-FM 消融在五张表中都不存在；ETH3D-HR 声明了但无结果） |
+| **不确定性量化主候选（近零开销）** | **Trust3R** | 冻结 MASt3R + NIW 证据头出 $(\kappa,\nu,\mathbf{L})$ → 闭式多元 Student-t，**零采样**分离 aleatoric/epistemic；ScanNet++ AURC −25%、AUSE −41%、Spearman ρ 0.2837→0.4930；49.35→80.92 ms/pair vs MC dropout 1225.77 / deep ensembles 316.88；只重训两个轻头 ≈10.5 GPU·h | **无任何官方 Trust3R 权重**（README 明说 checkpoints 不入 git，只给上游 MASt3R backbone 的 wget）；CC BY-NC-SA 4.0 非商用；不确定性质量仅在 MASt3R 这一 backbone 上验证，能否迁到 VGGT/DA3 无证据 |
 
 ## 1. 方法分工
 
@@ -42,7 +48,15 @@ updated: 2026-07-29
 | 只有单张图、场景含大量细结构（栏杆/树枝/物体边界），要精细几何保真 | MoGe-3（watch，待权重发布） | SSR 把细化搬进 3D 稀疏体素空间，避免 2D 解码器跨深度断层的特征混合，细节指标（Point F1/boundary F1）明显领先同类单目模型；但代码权重未发布，当前只能规划不能立即用 |
 | 动态视频要稠密 3D 点轨迹（含遮挡后重现），且要极高吞吐 | D4RT（watch，无代码） | 查询独立解码使 track 数与编码成本脱钩，60 FPS 下 550 条 / 1 FPS 下 40k 条 track；但无官方实现，只能作为设计参考与指标上界 |
 | 想在同一权重上按需切换稀疏点跟踪 / 稠密点云 / 深度图 / 位姿 | D4RT（watch，无代码） | 任务差异只体现在查询模式（固定或扫描哪几个坐标分量），不需要 task-specific head |
-| 研究架构机制 | DA3 vs VGGT vs Pi3 vs D4RT | DA3 的“plain transformer + depth-ray”与 VGGT/Pi3 是清晰对照 |
+| 上千帧长序列要位姿不漂移且显存有界，算力预算有限 | R³ | 相对参数化治漂移、显式 keyframe bank 治显存，两个失效模式分别被处理；6×48GB 即可训练，backbone 冻结使实验周期短 |
+| 想低成本做「换监督目标」类对照实验（而非训练新 backbone） | R³ | 只在冻结 DA3 上加约 110M 可训练的薄控制层；消融已证明增益来自参数化本身而非 backbone/数据 |
+| 需要可解释、可干预的流式记忆（而非隐状态） | R³ | keyframe bank 的准入（token 新颖度）与淘汰（效用 $u=d\,c$ ）是显式公式，哪帧被拒、为何被逐出都可读出 |
+| 要 metric 重建 / 在线 VO / 大规模 SfM 三件事共用一套权重，且能自己训 | AMB3R | 冻结 VGGT + 体素后端，零微调切三个任务；训练码与 `docs/train.md` 齐全，是本表少数「训练可跑」的一档（但许可证缺失，商用不可） |
+| 要**亚度级/亚像素级**位姿精度，愿意付经典优化的时间成本 | Glob3R 的路线（自己实现）或直接接 GLOMAP/Instant-SfM | 体素聚合的精度地板是体素边长，粗尺度不一致能消、亚度误差消不掉；细尺度目前只有优化层给得出（ETH3D RTA@1 73.27 vs 35.55） |
+| 单模型要同时出点图 + 法向 + 匹配且要求彼此自洽 | Dens3R（注意权重分叉） | 深度—点图是硬约束（无独立深度头），法向/匹配是软耦合；复现法向指标必须用 `normal.pth` 而非 `unify.pth` |
+| 要下游可用的**不确定性**（主动重建、加权融合、失败检测） | Trust3R | 闭式证据分布，单次前向出 aleatoric/epistemic，开销约 +30 ms/pair，比 MC dropout 快 25× |
+| 想知道「继续堆分辨率还有多少空间」 | HD-VGGT（只读结论，不可复现） | 薄结构完整性还有质变空间，位姿已饱和——分辨率投入应指向**几何完整性指标**而非位姿榜 |
+| 研究架构机制 | DA3 vs VGGT vs Pi3 vs D4RT vs R³ vs AMB3R vs Glob3R | DA3 的“plain transformer + depth-ray”与 VGGT/Pi3 是清晰对照；R³ 加一个正交轴（位姿输出形式）；AMB3R/Glob3R 再加一个——**一致性在哪一层保证**（表示层 vs 优化层） |
 
 ## 2. 一页总表
 
@@ -163,6 +177,112 @@ updated: 2026-07-29
 - D4RT **未与 VGGT-Ω / DA3 直接对照**（时间线与 baseline 选择所限），"D4RT vs VGGT-Ω 谁更强"目前无论文级证据，只能定性说两者优化的是不同轴：VGGT-Ω 是规模化稠密派的上限，D4RT 是接口灵活性与吞吐的上限。
 - 所有 D4RT 数值均为论文转述，**无代码无权重、未本地复现**；且"CVPR 2026 Best Paper" 目前只有项目页自述，WebSearch 核验时工具持续 500，未完成独立交叉验证。
 
+## 3.9 位姿参数化分支：R³
+
+§3.8 的 D4RT 改的是「解码什么」，R³ 改的是**「位姿以什么形式输出」**——这是又一个与规模化正交的轴。上表主体（VGGT/DA3/MapAnything/VGGT-Ω）都输出**每视图一个绝对位姿**，π³ 已用全对相对损失松开参考帧假设但**输出仍是绝对位姿**；R³ 把输出也换成成对相对边 + 逐边置信度，绝对轨迹降级为推理时的加权装配步骤。
+
+| 维度 | R³ | 绝对位姿派（VGGT / DA3 / MapAnything / VGGT-Ω） | π³ |
+|---|---|---|---|
+| 位姿输出形式 | 成对相对边 $(\hat{\mathbf{q}}\_{i\to j},\hat{\mathbf{t}}\_{i\to j})$ + 旋转/平移**双置信度** | 每视图一个绝对位姿 | 每视图一个绝对位姿 |
+| 世界帧从哪来 | **不存在**；推理时装配（帧 1 定原点，可换策略） | VGGT 首帧硬锚定；DA3/MapAnything 序列级世界帧 | 模型自选 canonical 帧 |
+| 「相对性」落在哪 | **预测本身** | 不体现 | **仅损失**（全对相对损失、等权） |
+| 监督密度 | $O(N^2)$ 条有向边，共享一个轻量 MLP | VGGT 仅 anchor→其余的 $N$ 条 | $O(N^2)$ 但每对等权 |
+| 回归目标随序列变长 | 尺度只取决于两帧基线，**不随轨迹总长增长** | 平移幅度无界增长，越跑越 out-of-distribution | 同绝对派（输出仍是绝对） |
+| 长上下文机制 | 显式 keyframe bank（token 新颖度准入 + 效用 $u=d\,c$ 淘汰）+ KV cache | 无（离线；VGGT 约 150 视角 OOM） | 无（离线全上下文） |
+| 置信度的角色 | **一信号四用**：损失权重 / 聚合 softmax 权重 / bank 效用 / 离群帧门控 | 多为损失加权副产物 | 同 |
+| 可训练规模 | 372M 中约 110M（backbone 冻结）；6×48GB | VGGT 1.26B；VGGT-Ω 走到 10B / 128 H100 | — |
+| 训练数据 | 15 个**全公开**学术数据集，无内部数据 | VGGT-Ω 含未公开 internal data | 含 internal dataset |
+| 开源 | 代码 Apache-2.0、**训练码已发布**、HF 权重非 gated；**评测码未发布** | DA3 训练未开源；VGGT-Ω 仅推理 + gated | 含 training branch |
+
+**可比性说明**：
+
+- **论文内直接可比**：R³ 与 VGGT / DA3-Large / π³ 在 Sintel / TUM-dynamics / ScanNet / 7-Scenes 上同表对照（同协议同帧数同 48 GiB 预算），是论文级直接证据，不是跨论文三角推断。
+- **但离线 vs 流式不可互换引用**：VGGT / DA3-Large / π³ 是离线全上下文（能看全片段），R³-Stream 是因果的，**输入信息量本身不同**；`R³-Full` 与 `R³-Stream` 的数字也不可混用。另外 `r3`（4–32 视角）与 `r3_long`（32–100 视角）是两个 checkpoint，混用会得到不可复现的数字。
+- **短片段不要读成「超越」**：50–90 帧档 R³ 与 VGGT/DA3-Large 互有胜负（ScanNet ATE 0.037 vs VGGT 0.035，RPE-R 反而更差；Sintel ATE 0.130 优于 VGGT 0.172）。backbone 是冻结的 DA3，短片段本是其舒适区——**正确解读是「相对参数化不牺牲短程精度」**。
+- **最关键的一条消融**：同 backbone 同数据只换回归目标（相对 vs π³ 式绝对），全上下文 Sintel ATE 0.1370 vs 0.1583、流式 ScanNet 0.052 vs 0.063。这把增益归因到**参数化本身**而非 DA3 backbone 或数据，也顺带回答了「π³ 的相对损失够不够」——不够，输出形式也得改。
+- **未与 VGGT-Ω / D4RT 直接对照**，三者优化的是不同轴（VGGT-Ω 规模化、D4RT 解码接口、R³ 位姿输出形式），强弱无论文级证据。
+- **R³ 自承与 LingBot-Map 不可公平对比**（对方上百 GPU + 内部数据），故「流式 SOTA」的有效口径是**可比算力下**。
+- 三项消融的具体数值（置信度加权 vs 等权、bank vs 滑窗、位姿图精化增益）与 FPS/显存逐方法对照**本记录未核到**（附录 B/E，HTML 抓取截断），且评测代码未发布使其暂不可独立复核。
+
+详见分析：[R³](../../papers/3d-reconstruction/2026-r3.md)
+
+## 3.10 混合后端分支：一致性在哪一层保证（AMB3R vs Glob3R）
+
+§3.9 之前的所有条目都在改**网络本身**。AMB3R 与 Glob3R 是同一年出现的两篇「给前馈模型加后端」的工作，摘要读起来几乎是同一件事，但**加的位置完全不同**——这个分歧是本批分析里最有价值的一条结论，也直接决定选型。
+
+| 维度 | AMB3R | Glob3R |
+|---|---|---|
+| 后端加在哪一层 | **表示层**：稀疏体素离散化 + 同体素特征强制平均 | **优化层**：前馈稠密匹配 → 经典 Bundle Adjustment |
+| 一致性以什么形式存在 | **硬约束**（空间紧致性）——同一体素的像素在表示上就是同一个点，不一致无处安放 | **优化目标**——重投影残差被显式最小化到亚像素 |
+| 是否可微 / 是否端到端 | 是，Zero Conv 注入回冻结 decoder，整体仍是一次前馈 | 否，BA 是独立的经典求解步骤 |
+| 精度地板由什么决定 | **体素边长**——比体素更细的误差看不见 | 求解器收敛精度，可到亚像素 |
+| ETH3D RTA@1 | 35.55 | **73.27**（2× 以上） |
+| TUM ATE | 3.2 cm | 3.2 cm（**完全相同**） |
+| 开源现状 | 训练码齐全可跑（但 LICENSE 缺失） | **空壳仓库**，连训练码都不在承诺范围内 |
+
+**「一致性是分尺度的」——把两组数字放在一起读才成立**：
+
+- ETH3D RTA@1 差 2× 以上，说明**细尺度**（亚度级旋转精度）上体素聚合完全追不上 BA。原因是机制性的：体素聚合把同体素像素特征求平均，能抹掉「同一个点被两帧放到差半米远」这类粗不一致，但**半个体素以内的误差它根本不表达**，精度地板就是体素边长。
+- 而 TUM ATE 两者 3.2 cm 完全相同，说明**粗尺度**（米级/厘米级轨迹一致性）上两条路等效——这一档的误差来源是粗糙的多视图矛盾，表示层的硬约束足以消掉，而且代价小得多（一次前馈，无迭代）。
+- 因此结论不是「谁更强」，而是：**粗尺度一致性在表示层最便宜，细尺度一致性目前只有优化层给得出**。选型按需要的精度档位决定，不按论文摘要的措辞。
+
+**由此指出的公开空白（无人做过）**：把两者**级联**——用体素约束提供粗一致的初值，再上一层轻量 BA 精化。表示层负责快速消掉粗矛盾（避免 BA 从坏初值出发陷局部极小），优化层只需在小残差区间收敛，理论上能同时拿到 AMB3R 的成本与 Glob3R 的精度。两篇论文互不引用，也都没有做这个实验。
+
+**可比性说明**：
+
+- ETH3D RTA@1 与 TUM ATE 两组数字是从两篇论文各自主表转录的，**不是同一次实验**；两篇未互为 baseline，评测协议（帧数、分辨率、对齐方式）是否一致**未核实**。上面的「分尺度」解读是基于机制的推断，不是论文级对照证据——若要作为决策依据，需在同一协议下重跑。
+- Glob3R 的所有数字都**无法独立核**（仓库空壳）。
+- **本仓 GLOMAP 条目缺失**，导致 §6 讨论「经典全局 SfM 后端到底能给到什么」时无处可指——已列入补齐清单。
+
+详见分析：[AMB3R](../../papers/3d-reconstruction/2025-amb3r.md) · [Glob3R](../../papers/3d-reconstruction/2026-glob3r.md)
+
+## 3.11 三个正交增量：内在一致性 / 分辨率 / 不确定性
+
+这三篇各自动的是与「规模化」「后端」都不重叠的轴，放在一起看能看清各自的边界。
+
+| 维度 | Dens3R（内在一致性） | HD-VGGT（分辨率） | Trust3R（不确定性） |
+|---|---|---|---|
+| 改的是什么 | 多个几何输出量之间的**互相自洽** | 输入/输出的**空间分辨率** | 输出附带的**可信度分布** |
+| 关键机制 | 法向 = 点图偏导归一化叉积，约束一阶微分结构；深度直接取点图 z 通道（无独立深度头） | 高分支处理高分辨率局部、全局推理仍在 518；Feature Modulation | 冻结 backbone + NIW 证据头 → 闭式多元 Student-t |
+| 是否需要重训 backbone | 是（两阶段） | 是 | **否**，只训两个轻头 ≈10.5 GPU·h |
+| 收益落在哪 | 法向/匹配与点图不再各说各话；「尺度不变」升级为「内在不变」 | **薄结构完整性是质变**（NRGBD Comp. −61%）；边界锐度量变 | 下游可做加权融合、失败检测、主动重建 |
+| 收益**没有**落在哪 | 无量化消融证明 RoPE 位置插值的贡献（只有 Fig. 8(a)/22 定性） | **位姿增益≈0**（RRA@30 99.97→99.99 已饱和；π³ 不提分辨率也到 AUC@30 85.90） | 不提升几何精度本身（MAE 0.2164→0.1959 是副产物，非主张） |
+| 复现现状 | 推理可跑但**权重分叉**（`normal.pth` 才对应论文法向指标）；训练不可复现 | **完全不可复现**（零开源） | 代码开源但**无官方权重**，须自行重训两个头 |
+
+三条可迁移的判断：
+
+- **「一致性」这个词要拆开看**。Dens3R 声称的内在一致性拆成四条通路后，只有**深度—点图是硬约束**（结构上没有独立深度头，`pre_depth = points_3d[..., -1]`）；法向—点图靠一个权重仅 0.1 的损失项、法向头—点图靠特征拼接、点图—匹配靠联合训练——三条都是软耦合。声称硬度与实现硬度的差距，是读这类论文时该默认检查的地方。
+- **分辨率的边际收益按输量的「局部性」分层**。局部量（薄结构、边界）吃分辨率，全局量（位姿）不吃——因为全局推理仍跑在低分辨率，且位姿榜已饱和。推论：分辨率投入应用**几何完整性指标**衡量，拿位姿榜看不出来。另一条佐证：ScanNet 只涨 13% 而 NYUv2 涨 44%，说明**GT 质量本身就是可测增益的上界**。
+- **不确定性可以是近零成本的后加模块**。Trust3R 冻结 backbone 只训两个轻头，就把 AURC 降 25%、AUSE 降 41%，代价约 +30 ms/pair（对比 MC dropout 1225.77 ms）。这意味着「要不确定性就得付采样成本」不成立——但它只在 MASt3R 上验证过，迁到 VGGT/DA3 是本仓可自己做的低成本实验。
+
+详见分析：[Dens3R](../../papers/3d-reconstruction/2025-dens3r.md) · [HD-VGGT](../../papers/3d-reconstruction/2026-hd-vggt.md) · [Trust3R](../../papers/3d-reconstruction/2026-trust3r.md)
+
+## 3.12 评测口径警告：本表数字的来源必须分开记
+
+E3D-Bench（[分析](../../papers/3d-reconstruction/2025-e3d-bench.md)）在统一协议下重跑了本表多个方法，其结论对本表有直接影响：**统一 benchmark 的数字与各方法自报数字不可混用**。
+
+硬证据来自该 benchmark 仓库的 issue #2——由 Video Depth Anything 的作者本人提出，指出 benchmark 中 VDA 的数字与原论文不符并主动提供官方评测脚本，**至今无人回复**；同时 VDA 的 TUM-Dyn 行 AbsRel 1.101 却 δ<1.25 = 89.0，这两个数在数学上很难共存。
+
+三条使用规则：
+
+1. 本表引用的每个数字都必须标明来源是**论文自报**还是**统一 benchmark**，两者不能同表并列。
+2. E3D-Bench 三种对齐约定（详见其 §2.4）会显著改变绝对值，跨表引用前先核对对齐方式。
+3. 该 benchmark 仓库是**确认的空壳**（`git/trees/main?recursive=1` 返回 `truncated: false`，**仅 1 条 `README.md`**，1354 B；论文两次承诺 "All code, evaluation scripts, and processed data will be publicly released"），所以它的口径**无法被独立复核**——这使规则 1、2 更重要，不是更不重要。
+
+**待办**：本仓已有的 VGGT / CUT3R / Fast3R 分析里的数字需回查来源出处（论文自报 vs 引自 benchmark），确认无混用。
+
+## 3.13 本表的边界：VGGT-World 为什么不并入
+
+[VGGT-World](../../papers/3d-reconstruction/2026-vggt-world.md) 用的是 VGGT backbone，却**不属于本表**——本表所有方法都在**消费观测**（把已有图像变成几何），VGGT-World 在**生成观测**（预测还没拍到的帧的几何）。两者指标不同、失效模式不同，同表并列会误导，故在此声明为边界而非硬塞进总表。
+
+三条值得从它带回本表的判断：
+
+- **它没有改 VGGT 的双向注意力**——因果性被外置到一个 flow transformer 里。这与 StreamVGGT / STream3R **重写 backbone** 的做法正好相反，而这恰是「预测反哺当下」能成立的原因（Table 4 CD 0.9705 < 1.0416）：双向注意力保留了完整的互看能力，预测出的未来帧可以像真观测一样参与全局推理。想给现成模型加能力而不想动 backbone 时，这是一个可复用的架构范式。
+- **在几何空间预测，误差会直接暴露在几何指标上**——Cosmos-12B 输给 Copy-Last 是「像素目标与几何目标不对齐」的实测证据。代价是**完全没有动作维度**：有前瞻，无可控性。
+- **误差累积形态不同**：不是逐渐模糊，而是隐状态漂离流形却**没有视觉预警**，约 7 帧后退化。这提醒本表方法在做长序列外推类扩展时，「看起来还正常」不能当作没漂。
+
+**开源现状（与骨架初判相反）**：论文正文/脚注/摘要页均无代码链接，但 GitHub 搜索定位到官方仓库 `SimonSun0810/VGGT-World`（创建于论文提交同日，README 作者与 BibTeX 吻合），含完整两阶段 `training_fm/`、4 个 yaml、`eval/` 4 个脚本、`demo/`、核心 `vggt/models/fm.py` 与 OneDrive 权重。但**两处硬缺口**：yaml 引用的 `data` 包（`data.datasets.kitti`、`data.dynamic_dataloader`）在仓库中不存在（已 404 核实，上游 vggt 也没有 KITTI/Cityscapes loader）→ **训练开箱不可跑**；TartanAir 实验无 eval 脚本。许可证是 Meta 的 VGGT License（非 OSI，"Research Materials" + Acceptable Use Policy）。另：论文 Eq. 9 与 Eq. 12 关于损失是否带 $1/(1-\tau)$ 加权**自相矛盾**（仓库实现偏向 Eq. 9），Table 3 的 1-view 与 2-views 数字完全相同的原因未核到。
+
 ## 4. 复现优先级
 
 1. **VGGT-Ω gated checkpoint sanity check**：申请 `facebook/VGGT-Omega` 权重，先跑 3-10 张图和一个短视频，导出 depth / cameras / GLB，记录 1B-512 显存和速度。
@@ -176,6 +296,11 @@ updated: 2026-07-29
 9. **FoundationGeo inference sanity check**：拉 `mxliu-hku/FoundationGeo-1.1` 权重，跑官方 eval 脚本在公开评测集（Ruicheng/monocular-geometry-evaluation）复现 metric AbsRel/δ₁，记录与论文数字的差异。
 10. **MoGe-3 watch**：持续跟踪 `microsoft/MoGe` 仓库，待 `moge-3-vitl`/`moge-3-vitg` 权重上线后立即做 NYUv2/iBims-1 zero-shot 推理，比对 Point F1/boundary F1；发布前不建议投入复现资源。
 11. **D4RT watch + Algorithm 1 独立验证**：官方无代码，主体不可复现；但 Algorithm 1（占用网格稠密跟踪）与具体模型解耦，可先在任意已有前馈点跟踪模型上单独实现，验证其加速比是否成立——这是本篇成本最低且可立即执行的部分。同时跟踪 DeepMind 是否在 CVPR 2026 前后放出代码/权重。
+12. **接一个经典全局 SfM 后端到现成前馈模型上**（本批优先级最高的自建实验）：给 VGGT / DA3 之类现成模型接 GLOMAP 或 Instant-SfM，测位姿精度提升多少、代价多少。**无需训练**，且结论跨论文通用——同时填上 Glob3R 空壳仓库留下的空白，以及 §3.10 提出的「体素初值 + 轻量 BA 精化」级联假设的前半段。
+13. **FM 模块单插开源 VGGT**（HD-VGGT 留下的缺失实验）：论文声明的 w/o-FM 消融在五张表中都不存在，而 Feature Modulation 是 training-free、近零成本的；直接插到开源 VGGT 上测「平面更平」是否真来自 FM 而非分辨率。
+14. **Trust3R 证据头迁移到 VGGT/DA3**：只训两个轻头（约 10.5 GPU·h），验证闭式不确定性是否与 backbone 无关。若成立，本仓所有前馈模型都能低成本获得可信度输出。
+15. **Dens3R 一致性自测**（这篇讲一致性却没报一致性指标）：拉 `normal.pth`（**不是** `unify.pth`）跑 NYUv2 法向表，并测「法向头输出」与「点图微分法向」之间的角度差——直接量化它声称的内在一致性到底有多硬。
+16. **AMB3R 一权重三任务 sanity check**：拉 Google Drive 主权重 + `checkpoints/VGGT.pt`，同一权重分别跑 metric 重建 / 在线 VO / 大规模 SfM，确认零微调切换成立。**注意加 `--interp_v2`**（已发布权重的 KNN 插值有体素/点坐标系错位，两种实现不可混用）。
 
 ## 5. 不确定性
 
@@ -188,6 +313,13 @@ updated: 2026-07-29
 - FoundationGeo 摘要中「平均超更重 baseline 5.2%」的聚合口径与权重许可证逐仓核实情况仍待补充（见 papers 分析文件的存疑标注）。
 - D4RT 无官方代码/权重，全部数值来自论文转述；Fig. 3 的 FPS 对比基于"移除 baseline 无关解码头"的处理，非各 baseline 官方默认配置；且 D4RT 未与 VGGT-Ω / DA3 直接对照，两者强弱无论文级证据。
 - D4RT 的「CVPR 2026 Best Paper」已于 2026-07-29 经 CVPR 官方 awards 页（`cvpr.thecvf.com/Conferences/2026/News/Best_Papers`）独立核实，"待核验"标注已移除。
+- **§3.10 的分尺度结论是机制推断，非论文级对照**：AMB3R 与 Glob3R 互不为 baseline，ETH3D RTA@1（35.55 vs 73.27）与 TUM ATE（3.2 vs 3.2 cm）取自各自主表，帧数/分辨率/对齐方式是否一致未核实。要作为决策依据需同协议重跑。
+- **AMB3R 许可证是缺失而非宽松**：`LICENSE`/`LICENSE.md`/`LICENSE.txt`/`NOTICE` 全部 404，按默认版权规则作者保留全部权利，且 `thirdparty/` 继承 dust3r/croco 多为 CC BY-NC——商用无授权依据。后端参数量、论文「12 数据集」与仓库 11 个的口径差、「训练成本低一个数量级」的换算依据均未核到。
+- **Glob3R 全部数值不可独立核**：仓库仅一个 2399 B README，训练数据/GPU-hours/阈值（ $\tau\_c$、 $\tau\_{proj}$、 $K$、 $\lambda\_{1,2,3}$ ）/鲁棒核形式/BA 求解器库/匹配头参数量/大窗口（ $N$=120/200）显存与耗时全部未核到；Pi3X 与 π³ 的确切关系及其权重发布状态亦未核到。
+- **Dens3R 有两处影响复现的冲突**：(a) 许可证冲突（仓库 LICENSE 正文 CC BY-NC-SA 4.0 vs ModelScope 页标 Apache-2.0），本表按更严一侧处理；(b) 权重分叉论文未提，`unify.pth` 是无内部数据版、`normal.pth` 才对应论文法向指标。另：arXiv 官方 HTML 全版本 404（用 ar5iv）；RoPE 位置插值无量化消融；无 FPS/吞吐/高分辨率显存曲线；venue 三方冲突未定。
+- **HD-VGGT 零开源已四路核实**（arXiv v1/v2 Comments 空；HTML 全文含脚注致谢结论无 GitHub/项目页/release 承诺；GitHub 搜索 `HD-VGGT` total_count 0；5 个猜测仓库 raw README 全 404）。高分支实际分辨率论文从未给出，全文无 FLOPs/显存/延迟/参数量，两处内部不一致（w/o-FM 消融声明了但五表皆无；ETH3D-HR 声明了但无结果）。
+- **Trust3R 无官方权重**（README 明说 checkpoints 不入 git），其不确定性质量仅在 MASt3R 这一 backbone 上验证，跨 backbone 迁移性无证据。
+- **E3D-Bench 的统一口径无法被独立复核**（仓库确认为空壳，仅 1 条 README.md），且已有第三方（VDA 作者本人）在 issue #2 指出其数字与原论文不符且未获回复。本表引用的每个数字必须区分「论文自报」与「统一 benchmark」两种来源，不得同表并列。
 
 ## Sources
 
@@ -213,3 +345,9 @@ updated: 2026-07-29
 - D4RT analysis note: [`../../papers/3d-reconstruction/2026-d4rt.md`](../../papers/3d-reconstruction/2026-d4rt.md)
 - D4RT paper: <https://arxiv.org/abs/2512.08924>
 - D4RT project page（无代码入口）: <https://d4rt-paper.github.io/>
+- AMB3R analysis note: [`../../papers/3d-reconstruction/2025-amb3r.md`](../../papers/3d-reconstruction/2025-amb3r.md)；paper: <https://arxiv.org/abs/2511.20343>
+- Glob3R analysis note: [`../../papers/3d-reconstruction/2026-glob3r.md`](../../papers/3d-reconstruction/2026-glob3r.md)；paper: <https://arxiv.org/abs/2607.09225>；GitHub（空壳，仅 README）: <https://github.com/aigc3d/Glob3R>
+- Dens3R analysis note: [`../../papers/3d-reconstruction/2025-dens3r.md`](../../papers/3d-reconstruction/2025-dens3r.md)；paper: <https://arxiv.org/abs/2507.16290>
+- HD-VGGT analysis note: [`../../papers/3d-reconstruction/2026-hd-vggt.md`](../../papers/3d-reconstruction/2026-hd-vggt.md)；paper（无代码/无项目页）: <https://arxiv.org/abs/2603.27222>
+- Trust3R analysis note: [`../../papers/3d-reconstruction/2026-trust3r.md`](../../papers/3d-reconstruction/2026-trust3r.md)；paper: <https://arxiv.org/abs/2605.19539>
+- E3D-Bench analysis note（评测口径警告来源）: [`../../papers/3d-reconstruction/2025-e3d-bench.md`](../../papers/3d-reconstruction/2025-e3d-bench.md)

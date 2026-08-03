@@ -2,10 +2,10 @@
 type: method-comparison
 title: "Streaming 3D Reconstruction Methods"
 direction: [3d-reconstruction, robotics-autonomous-driving]
-methods: [LingBot-Map, Stream3R, Wint3R, TTT3R, CUT3R, InfiniteVGGT, SLAM3R, Spann3R, StreamVGGT, MAGiSt3R, MUSt3R, MASt3R-SLAM]
+methods: [LingBot-Map, Stream3R, Wint3R, TTT3R, CUT3R, InfiniteVGGT, SLAM3R, Spann3R, StreamVGGT, MAGiSt3R, MUSt3R, MASt3R-SLAM, IGGT4D, R3]
 status: initial-completed
 confidence: medium
-updated: 2026-07-29
+updated: 2026-08-03
 ---
 
 # Streaming 3D Reconstruction 方法横向对比
@@ -19,7 +19,10 @@ updated: 2026-07-29
 | 1 | **LingBot-Map** | 长视频、机器人/自动驾驶在线视觉建图、实时或接近实时 streaming pose + depth | GCA 同时保留 anchor、local window、trajectory memory；Oxford Spires dense 3,840 帧 ATE 7.11、20.29 FPS；GitHub Apache-2.0 且有 demo/weights | 训练代码和 evaluation benchmark 尚未开源；没有显式 loop closure；未融合 LiDAR/IMU；超长 VO mode 有窗口对齐漂移 |
 | 2 | **Stream3R / Stream3R-w** | streaming 3D reconstruction baseline，尤其是需要 causal transformer 对照 | 论文表中在 Tanks and Temples 上是最强 baseline 之一，且 7-Scenes ATE 接近 LingBot-Map | 长序列 Oxford Spires drift 大；F1/ATE 多数指标落后 |
 | 3 | **Wint3R / TTT3R** | windowed streaming 或 test-time-training baseline | Wint3R 在 ETH3D reconstruction baseline 中较强；TTT3R 在若干短序列指标接近 | Wint3R 速度低于 LingBot-Map；TTT 类方法有额外 test-time overhead；长序列稳定性不足 |
-| 4 | **CUT3R / InfiniteVGGT / SLAM3R / Spann3R / StreamVGGT** | 消融/历史 baseline | 覆盖 recurrent state、causal attention/cache、early streaming adaptations 等设计点 | Oxford Spires 和复杂长序列下显著漂移；部分方法显存/速度/状态遗忘问题明显 |
+| 4 | **CUT3R / InfiniteVGGT / SLAM3R / Spann3R** | 消融/历史 baseline | 覆盖 recurrent state、causal attention/cache、early streaming adaptations 等设计点 | Oxford Spires 和复杂长序列下显著漂移；部分方法显存/速度/状态遗忘问题明显 |
+| 5 | **StreamVGGT** | 想把**已有双向 VGGT 直接改成因果流式**、且要完整可训练链路时的首选 | 路线是**双向教师蒸馏**而非改架构：用双向 VGGT 当教师，学生走因果 KV-cache，靠 `DistillLoss` 追回精度；训练侧最齐全的一档——`src/train.py` + `src/finetune.py` + 两份 config + 约 30 个预处理脚本 + **四套 eval suite**（monodepth/video_depth/mv_recon/pose_evaluation）全公开，权重 HF `lch01/StreamVGGT` 非 gated | 整链非商用（LICENSE.txt 正文 CC BY-NC-SA 4.0，HF 权重 `cc-by-nc-4.0`），代码侧带 ShareAlike 传染；**只支持单一 backbone**（绑定 VGGT，换 backbone 要重新蒸馏）；教师权重需另下 `facebook/VGGT-1B`，其许可证如何传导到蒸馏产物**未核**（直接影响整链可商用性）；ETH3D 上**学生 0.577 反超教师 0.686 是未能解释的异常**；论文正文 lr 1e-6 与 config 1e-5 相差 10× |
+| 6 | **IGGT4D** | 需要流式几何**同时带实例分割**（开放词表物体级 4D）时的唯一原生候选 | geometry-aware attention 把深度+射线注入实例分支，消融验证有效（去掉后 match rate 0.3098→0.2970、mIoU 0.6271→0.6074）；聚类模块显存恒定 | **README-only 空壳**（LICENSE/requirements/setup/demo/inference/train/pyproject/.gitignore 全 404，项目页 Code/Checkpoint/Dataset 按钮无 URL），自建 InsScene4D-147K 亦未发布；「实例与几何协同」实为**几何单向支撑实例**——论文没有做去掉实例损失看几何的消融，且训练用 6 epoch 纯几何 → 9 epoch 联合、实例分支 lr 是几何的 20×，语义上在保护几何不被扰动；「显存恒定」只对聚类模块成立，backbone KV cache 不在此列；HiRoom 是否自建 benchmark 未核（直接影响 Avg AUC@3 0.4464 的可比性）；全文无 λ/δ/τ 数值、无端到端 FPS 与参数量 |
+| 7 | **R³** | 上千帧长序列要位姿不漂移 + 显存有界，且算力预算有限 | 相对边参数化治漂移、显式 keyframe bank 治显存；6×48GB 可训练、数据全公开、backbone 冻结；详见 [VGFM 对比 §3.9](visual-geometry-foundation-models.md) | 短片段与 VGGT/DA3-Large 互有胜负；无回环、无 BA，附录 J 自承很长流仍需周期性 reset；评测码未发布 |
 | 5 | **MAGiSt3R** | **多机器人/多设备协作建图**（多个智能体各自采集视频、需融合成一张全局一致图）；本表中唯一原生支持多智能体的方法 | 首个明确"多智能体协作"的前馈式分支：MAGMA 学习式合并 + 显式 SE(3) 位姿图优化(PGO) + 跨智能体回环检测；ReplicaMultiagent 上 Acc 5.37/Comp 3.36/ATE-RMSE 3.87，全面优于 RANSAC+ICP 拼接的多智能体基线 | 未开源（code coming soon）；数值来自论文自建的 ReplicaMultiagent/AriaMultiagent，评测协议与本表其余单智能体方法（Oxford Spires/ETH3D/7-Scenes/T&T）不同，**不可直接跨表比较绝对数值**；本表其余方法均为单智能体，若只需单机流式建图不需要它 |
 
 ## 1. 对比目标
@@ -115,6 +118,40 @@ Streaming 3D reconstruction 的核心目标是：在视频帧持续到达时，�
 
 分析笔记：[MUSt3R](../../papers/3d-reconstruction/2025-must3r.md) · [MASt3R-SLAM](../../papers/3d-reconstruction/2024-mast3r-slam.md)
 
+## 4.6 易混淆：StreamVGGT 与 STream3R 不是同一条路
+
+> **命名警告**：两者名字几乎相同、同年、都做「VGGT 系的因果流式化」，但机制完全不同，引用时极易串。
+
+| 维度 | StreamVGGT | STream3R |
+|---|---|---|
+| 怎么获得因果性 | **不改架构**：直接把双向 VGGT 改成因果 KV-cache 推理 | **架构级重写**：引入 register tokens、改注意力结构 |
+| 精度靠什么追回 | **双向教师蒸馏**（`DistillLoss`，双向 VGGT 当教师） | 无蒸馏，靠架构设计本身 |
+| backbone 灵活性 | 只支持单一 backbone（绑定 VGGT） | 有 α/β 变体 |
+| 许可证 | CC BY-NC-SA 4.0（代码带 ShareAlike 传染）+ HF 权重 `cc-by-nc-4.0` | NTU S-Lab License 1.0（非商用） |
+| 训练开源 | **是**，且最齐全（train+finetune+2 config+~30 预处理+4 套 eval suite） | 是（README 有完整 Training 章节） |
+
+**为什么这个区别重要**：如果目标是「我已经有一个双向模型，想低成本改成流式」，StreamVGGT 的蒸馏路线可直接照搬——不需要重新设计架构，代价是绑定 backbone。如果目标是「设计一个原生因果的架构」，STream3R 才是参照。两者不能互相当作对方的消融。
+
+**未核到的关键项**：`facebook/VGGT-1B` 的许可证如何传导到蒸馏产物——教师权重非商用，蒸馏出的学生权重是否继承该限制，本记录未能确认。这直接决定 StreamVGGT 整链能否商用。另外 ETH3D 上学生 ATE 0.577 **优于**教师 0.686 是反直觉的，评测协议未核实，暂不能解释。
+
+## 4.7 流式的三个正交维度
+
+把本表方法按「靠什么维持长程一致性」重排，会看到三个互不重叠的机制轴——这比按 FPS/ATE 排名更能指导选型：
+
+| 机制轴 | 代表方法 | 状态形式 | 可解释性 | 主要失效模式 |
+|---|---|---|---|---|
+| **隐式压缩状态** | CUT3R、Spann3R、MUSt3R | recurrent hidden state / 逐层记忆 | 低（状态不可读） | 状态遗忘——旧信息被新帧挤掉，无法诊断 |
+| **显式缓存 + 准入淘汰** | R³（keyframe bank）、LingBot-Map（GCA） | 可枚举的关键帧/anchor 集合 | **高**——R³ 的准入（token 新颖度）与淘汰（效用 $u=d\,c$ ）都是显式公式，哪帧被拒、为何被逐出都可读出 | 淘汰策略选错帧；无回环则重访不修正 |
+| **因果注意力 / KV-cache** | StreamVGGT、STream3R、InfiniteVGGT | KV 张量 | 中（可看但语义不明） | 上下文膨胀（显存）或窗口截断（漂移） |
+| **显式优化后端** | MASt3R-SLAM、MAGiSt3R、Glob3R | 位姿图 / BA 残差 | 高 | 慢；依赖初值 |
+
+两条判断：
+
+- **「显存恒定」这个说法要问清是哪个模块**。IGGT4D 的恒定显存只覆盖聚类模块，backbone KV cache 不在其内；本表多数因果方法的显存增长都在 KV cache 上。选型时按 backbone 的上下文策略看，别看论文摘要。
+- **纯前馈方法都没有回环修正**——这是本表所有网络方法（含 R³、StreamVGGT、IGGT4D）共同的结构性缺口，只有引入显式后端的 MASt3R-SLAM / MAGiSt3R 具备。R³ 附录 J 自承很长流仍需周期性 reset。要真正可用的重访修正能力，目前必须付优化层的代价（参见 [VGFM 对比 §3.10](visual-geometry-foundation-models.md) 的表示层 vs 优化层分析）。
+
+分析笔记：[StreamVGGT](../../papers/3d-reconstruction/2025-streamvggt.md) · [IGGT4D](../../papers/3d-reconstruction/2026-iggt4d.md) · [R³](../../papers/3d-reconstruction/2026-r3.md)
+
 ## 5. 复现优先级
 
 1. **LingBot-Map inference sanity check**：下载 `lingbot-map-long`，跑官方 demo scenes 和一个自有长视频；记录 FPS、显存、pose collapse 阈值、windowed mode 对齐质量。
@@ -126,6 +163,10 @@ Streaming 3D reconstruction 的核心目标是：在视频帧持续到达时，�
 
 - 本报告未独立复跑论文表；数值来自 LingBot-Map 论文。
 - 其他 streaming baseline 的 Git 地址、许可证、训练开源状态待后续逐个补齐。
+- **StreamVGGT / IGGT4D / R³ 均未参与 §3 的统一 benchmark 表**（LingBot-Map 那套脚本未涵盖），其数值来自各自论文协议，与 §3 各表**绝对数值不可跨表比较**——处置口径同 §2 的 MAGiSt3R 与 §4.5 的 MUSt3R/MASt3R-SLAM。
+- **StreamVGGT 三项未核**：ETH3D 上学生 0.577 优于教师 0.686 的异常无法解释（评测协议未核）；论文正文 lr 1e-6 与 config 1e-5 相差 10×（倾向以 config 为准，未证实）；`facebook/VGGT-1B` 许可证如何传导到蒸馏权重未核，整链商用性因此悬置。
+- **IGGT4D 的「实例与几何协同」应读作「几何单向支撑实例」**：论文只有去掉 geometry-aware attention 看实例掉多少的消融，**没有**去掉实例损失看几何的消融，因此双向协同的主张无证据支撑；且训练是 6 epoch 纯几何 → 9 epoch 联合、实例分支 lr 为几何的 20×，实为保护几何。实例真正帮到几何是在离线数据管线（动态掩膜剔除后 TSDF），不在网络里。HiRoom 是否为自建 benchmark 未核，直接影响 Avg AUC@3 0.4464 的可比性。
+- **§4.7 的机制轴划分是本仓归纳**，非任一论文的分类；用于选型思路，不作为论文级结论引用。
 - LingBot-Map 的 training/eval benchmark release 可能之后更新；需要定期检查 GitHub README / file tree。
 
 ## Sources
@@ -139,3 +180,6 @@ Streaming 3D reconstruction 的核心目标是：在视频帧持续到达时，�
 - MAGiSt3R analysis note: [`../../papers/3d-reconstruction/2026-magist3r.md`](../../papers/3d-reconstruction/2026-magist3r.md)
 - MUSt3R paper: <https://arxiv.org/abs/2503.01661>；analysis note: [`../../papers/3d-reconstruction/2025-must3r.md`](../../papers/3d-reconstruction/2025-must3r.md)
 - MASt3R-SLAM paper: <https://arxiv.org/abs/2412.12392>；analysis note: [`../../papers/3d-reconstruction/2024-mast3r-slam.md`](../../papers/3d-reconstruction/2024-mast3r-slam.md)
+- StreamVGGT paper: <https://arxiv.org/abs/2507.11539>；analysis note: [`../../papers/3d-reconstruction/2025-streamvggt.md`](../../papers/3d-reconstruction/2025-streamvggt.md)；weights: <https://huggingface.co/lch01/StreamVGGT>
+- IGGT4D paper: <https://arxiv.org/abs/2607.19228>；analysis note: [`../../papers/3d-reconstruction/2026-iggt4d.md`](../../papers/3d-reconstruction/2026-iggt4d.md)；GitHub（README-only 空壳）: <https://github.com/HorizonRobotics/IGGT4D>
+- R³ analysis note: [`../../papers/3d-reconstruction/2026-r3.md`](../../papers/3d-reconstruction/2026-r3.md)
