@@ -25,12 +25,23 @@ org: [ETH Zurich, UNC Chapel Hill]
 key_idea: "把增量式 SfM 与逐像素视图选择的 PatchMatch MVS 工程化打磨到鲁棒可用，成为无序图像三维重建的事实标准与长期 benchmark 基线。"
 supersedes: []
 builds_on: []
+prerequisites: [basics-3d-geometry#camera-model, basics-3d-geometry#epipolar-geometry, basics-3d-geometry#triangulation, basics-3d-geometry#bundle-adjustment, basics-3d-geometry#scale-ambiguity]
 updated: 2026-07-02
 ---
 
 # COLMAP：重新审视 Structure-from-Motion 与非结构化多视图立体的逐像素视图选择
 
 > 说明：COLMAP 由两篇姊妹论文组成——CVPR 2016 的 *Structure-from-Motion Revisited*（Schönberger & Frahm，稀疏重建 / 位姿）与 ECCV 2016 的 *Pixelwise View Selection for Unstructured Multi-View Stereo*（Schönberger, Zheng, Pollefeys, Frahm，稠密重建）。两者共同构成开源管线 COLMAP。本文分析同时覆盖两篇。公式与关键取值已对照两篇原文 PDF 核验（见文末存疑点标注剩余未逐字核对项）。
+
+## 前置知识
+
+> 基础概念正文在 `learning/basics-*.md`，此处只说明「这篇论文哪里用到它」。全部锚点见 [indices/prerequisites.md](../../indices/prerequisites.md)。
+
+- [相机模型](../../learning/basics-3d-geometry.md#camera-model) — SfM 的输出就是 $K$ 与每帧 $[R\,|\,t]$ ，全流程围绕投影方程展开。
+- [对极几何](../../learning/basics-3d-geometry.md#epipolar-geometry) — 几何验证阶段用 $F$/$E$ 剔除错匹配，是增量式重建的入口条件。
+- [三角化](../../learning/basics-3d-geometry.md#triangulation) — 从验证过的匹配恢复 3D 点，与位姿估计交替进行。
+- [Bundle Adjustment](../../learning/basics-3d-geometry.md#bundle-adjustment) — **本文的核心成本**。增量式 BA 是 COLMAP 慢在哪、以及为何需要好初值的答案。
+- [尺度不确定性](../../learning/basics-3d-geometry.md#scale-ambiguity) — 纯图像 SfM 输出 up-to-scale，需外部参照才有物理单位。
 
 ## 结论先行
 - **一句话定位**：COLMAP 不是提出全新范式的论文，而是把「增量式 SfM」与「PatchMatch MVS」的每一个工程环节——场景图几何验证、图像注册顺序（next-best-view）、鲁棒三角化、bundle adjustment 触发策略、逐像素视图 / 深度选择、几何一致性过滤——系统性重做到「在真实无序互联网照片上稳定跑通」的水平，从而成为学术界至今默认的重建工具与真值生成器。

@@ -109,6 +109,47 @@ def render_timeline(papers):
     return "\n".join(out).rstrip()
 
 
+def render_prerequisites(index, basics):
+    """反向索引：每个基础小节被哪些论文列为前置知识。
+
+    index: {(doc, anchor): [paper records]}（来自 lib_basics.reverse_index）
+    basics: {doc: {"anchors": {anchor: 小节标题}, ...}}
+    """
+    out = []
+    for doc in sorted(basics):
+        rec = basics[doc]
+        out.append("## learning/{}.md".format(doc))
+        out.append("")
+        if not rec["anchors"]:
+            out.append("（该文档暂无锚点小节）")
+            out.append("")
+            continue
+        out.append("| 小节 | 锚点 | 被引用的论文 |")
+        out.append("|---|---|---|")
+        for anchor in sorted(rec["anchors"]):
+            papers = index.get((doc, anchor), [])
+            cited = " / ".join(paper_link(p) for p in papers) if papers else "—"
+            out.append(
+                "| {title} | [`#{a}`](../learning/{doc}.md#{a}) | {cited} |".format(
+                    title=_cell(rec["anchors"][anchor]), a=anchor, doc=doc, cited=cited
+                )
+            )
+        out.append("")
+    orphans = sorted(
+        "learning/{}.md#{}".format(doc, anchor)
+        for (doc, anchor), papers in index.items()
+        if not papers
+    )
+    out.append("## 尚无论文引用的小节")
+    out.append("")
+    if orphans:
+        for o in orphans:
+            out.append("- `{}`".format(o))
+    else:
+        out.append("（无）")
+    return "\n".join(out).rstrip()
+
+
 def render_landmarks(papers):
     out = []
     for r in sorted(papers, key=lambda x: (-(x.get("year") or 0), x.get("_slug", ""))):

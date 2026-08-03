@@ -23,10 +23,19 @@ org: []                  # 机构/团队，如 [Meta, ByteDance]
 key_idea: ""             # 一句话核心，用于索引表与悬浮预览
 supersedes: []           # 取代/改进的前作 slug，如 [2024-roma]
 builds_on: []            # 依赖但不取代的前作 slug，如 [2023-dinov2]
+prerequisites: []        # 读本文需要的基础小节，格式 doc#anchor，如 [basics-3d-geometry#point-map]
+                         # 可选锚点清单见 indices/prerequisites.md；build_indices.py 会校验锚点存在
 updated: 2026-05-08
 ---
 
 # <Paper Title>
+
+## 前置知识
+
+> 与 frontmatter 的 `prerequisites` 保持一致。只列**读这篇会卡住**的概念，一条一句说明「这篇论文哪里用到它」。
+> 可选锚点见 [indices/prerequisites.md](../../indices/prerequisites.md)；缺概念就先在 `learning/basics-*.md` 补一节。
+
+- [<小节名>](../../learning/basics-3d-geometry.md#point-map) — 这篇论文哪里用到它。
 
 ## 结论先行
 
