@@ -14,6 +14,10 @@ description: 读一篇前沿论文并按仓库规范产出分析文件。适用�
 3. 复制 `papers/_template.md` 到 `papers/<direction>/<slug>.md`。
 4. 填 frontmatter：必填 title/year/direction/method_family/status/reproduction；
    尽量填 org/key_idea；判断 landmark（是否奠基/划时代）；有谱系则填 supersedes/builds_on。
+4b. **前置知识挂接**（必做）：读 `indices/prerequisites.md` 拿可选锚点清单，填 `prerequisites: [doc#anchor, ...]`
+   —— 只列**读这篇会卡住**的概念，不是「相关概念」全塞。正文「## 前置知识」每条一句说明「这篇论文哪里用到它」。
+   若某个必需概念在 `learning/basics-*.md` 里没有，用 `concept-note` skill 先补一节再引用；补不了就在正文注明「该概念暂无基础笔记」。
+   `build_indices.py` 会校验锚点存在，**引用错了会 exit 1**。
 5. 填正文：结论先行 3-5 条；证据与推断分开标注。**深度要求**（按 `_template.md` 新结构）：
    - 2.1 架构解析：模块分解 + 数据流，配架构图。
    - 2.2 核心原理：为什么 work、关键机制/归纳偏置。
@@ -56,7 +60,8 @@ description: 读一篇前沿论文并按仓库规范产出分析文件。适用�
 
 ## 验收
 - frontmatter 能被 `scripts/lib_frontmatter.py` 解析（无 YAML 报错）。
-- `python3 scripts/build_indices.py` 跑通，新论文出现在 indices/papers.md 与 timeline.md。
+- `python3 scripts/build_indices.py` **exit 0**（非 0 = prerequisites 引用了不存在的锚点），新论文出现在 indices/papers.md 与 timeline.md。
+- `prerequisites` 非空且正文「## 前置知识」与之一致；新论文出现在 `indices/prerequisites.md` 对应小节的引用列里。
 - 谱系 frontmatter 与正文链接一致。
 - 已做横向对比判断：正文「## 6.」非空；若纳入/新建了对比文件，其链接可解析且已同步 `indices/comparisons.md`。
 - 深度小节（2.1-2.4、4.1）非空；嵌入的图片相对路径可解析（文件真实存在于 assets/），图注标注了来源。

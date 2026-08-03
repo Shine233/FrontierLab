@@ -21,13 +21,14 @@ description: 追踪已有方向的前沿新论文与版本更新（CVPR/ICCV bes
    - 版本更新：仓库已有方法的新代次（MoGe-3、DUSt3R→MASt3R、VGGT→VGGT-Ω 这类），查作者/项目页/GitHub releases。
    - **谱系直系后代**：对追踪主线的每个节点，逐个查**原作者**的 Google Scholar / 实验室页 / GitHub releases，找该线最新代次。别只搜方法名——后代常改名（DUSt3R→MASt3R→MUSt3R→S-MUSt3R）。
    - **工业实验室发布页**：DeepMind / FAIR / NVIDIA Research / MSR / Apple ML 的 publications 页。这些组常从项目页发布而不上 arXiv 热榜。
-   - 产出候选清单 TSV：每行 `arxiv_id<TAB>标题`（无 arXiv 的会议论文用 venue-slug 占位）。
+   - 产出候选清单 TSV：每行 `arxiv_id<TAB>标题<TAB>方向`（无 arXiv 的会议论文用 venue-slug 占位）。**第 3 列的方向要填**——否则将来新开方向时这批候选会重新冒出待判。
 4. **差分**：`python3 scripts/frontier_scan.py diff < candidates.tsv` → 只剩新条目。
+   - **新开一个方向**（本仓从未扫过的方向）用 `diff --direction <方向>`：只把该方向扫过的 + 已入库的算已见，别的方向登记过的会重新冒出来按新方向标准重判。日常续扫不要加这个参数。
    - **核实 id 真伪**：`curl "http://export.arxiv.org/api/query?id_list=ID1,ID2,..."` 批量查，确认每个 id 存在且标题匹配。**记录假 id 会永久压制真论文**（差分把它当已见）。畸形 id（非 `\d{4}\.\d{4,5}`）剔除不记录。
 5. **价值判断**（对新条目，人工/agent 评估，不是照单全收）：
    - 是否本仓库已覆盖方向、是否 SOTA/best paper/被广泛引用、是否是已有方法的重要新代次、是否有开源。
    - 分三级：**值得深度分析**（转 `deep-analysis`）/ **仅登记待观察**（记 KB-MEMORY，不建文件）/ **忽略**（增量小/偏题）。
-6. **记录本次扫描**：`python3 scripts/frontier_scan.py record --window <窗口> --note "<方向> <频率>扫" < candidates.tsv`（把这次看过的**全部**候选登记为已见，下次不再冒出来）。
+6. **记录本次扫描**：`python3 scripts/frontier_scan.py record --window <窗口> --note "<方向> <频率>扫" < candidates.tsv`（把这次看过的**全部**候选登记为已见，下次不再冒出来）。候选 TSV 带第 3 列方向即自动存入；单方向扫描也可用 `--direction <方向>` 给整批兜底。
 7. 值得分析的 → 交给 `deep-analysis` skill 逐篇产出；产出后其 frontmatter 的 `arxiv` 会自动进入「已见」。
 8. 更新 `KB-MEMORY.md`：本次新增了哪些、哪些登记待观察、下次续扫的起点窗口。
 

@@ -188,6 +188,7 @@
 - `2603.16461` — GAP-MLLM: Geometry-Aligned Pre-training for Activating 3D Spatial Perception in Multimodal LLMs — *ECCV 2026* — code: coming-soon
 - `2604.02327` — Steerable Visual Representations — *ECCV 2026* — code: none-found
 - `2607.09024` — Video Generation Models are General-Purpose Vision Learners (GenCeption) — *ECCV 2026* — code: coming-soon
+  - **分级更正（2026-07-31）：本条应为 Tier-1 待深析，当初列为非奖项漏项是失误。** 摘要直接对标 D4RT、VGGT-Omega、DepthAnything3、SAM 3 做深度/法向/相机位姿/3D 关键点，宣称常超过专用模型且训练数据少 7–500×。若成立，这是对 DUSt3R→VGGT 主线「几何要用几何专用预训练」假设的范式级挑战。方向标签 `vision-foundation-models` 正确——视频生成是预训练手段不是产出，它的对照组是 V-JEPA / VideoMAE 而非视频生成模型。详见 README 待深析节。
 
 </details>
 
