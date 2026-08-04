@@ -12,8 +12,8 @@ github: "https://github.com/rmurai0610/MASt3R-SLAM"
 project_page: "https://edexheim.github.io/mast3r-slam/"
 open_source: true
 license: "CC BY-NC-SA 4.0"
-training_open_source: "\\"  # 公开仓库只含推理/SLAM 系统代码，直接复用冻结的 MASt3R 权重，未提供（也不需要）针对本系统的训练脚本
-oss_last_checked: 2026-07-29
+training_open_source: "n/a"  # 2026-08-03 复核：rmurai0610/MASt3R-SLAM，分支 main，3134 stars，48.5MB，push 2025-11-09。274 blob 里的 train 脚本**全部位于 `thirdparty/mast3r/` 下**（继承自 MASt3R/DUSt3R/CroCo），本系统自身无训练脚本。**因本文不训练任何网络**（正文第 42 条：直接把 MASt3R 冻结权重当黑盒调用），「是否开源训练」不适用而非缺失。故 training_open_source=n/a（此前占位 "\\"）
+oss_last_checked: 2026-08-03
 direction: [3d-reconstruction, slam, online-streaming, visual-localization]
 method_family: [pointmap-regression, dust3r-lineage, dense-visual-slam, feed-forward-3d, pose-graph-optimization]
 tasks: [dense-3d-reconstruction, camera-pose-estimation, real-time-slam, uncalibrated-slam, loop-closure]

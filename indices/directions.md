@@ -44,16 +44,20 @@
 - [Glob3R](.././papers/3d-reconstruction/2026-glob3r.md) （2026）
 - [HD-VGGT](.././papers/3d-reconstruction/2026-hd-vggt.md) （2026）
 - [IGGT4D](.././papers/3d-reconstruction/2026-iggt4d.md) （2026）
+- [Latent Riemannian Flow Matching for Geometry-Grounded 3D Foundation Models](.././papers/3d-reconstruction/2026-latent-riemannian-fm.md) （2026）
 - [LingBot-Map](.././papers/3d-reconstruction/2026-lingbot-map.md) （2026）
 - [LoMa](.././papers/image-matching/2026-loma.md) （2026）
 - [MAGiSt3R](.././papers/3d-reconstruction/2026-magist3r.md) （2026）
 - [MoGe-3](.././papers/3d-reconstruction/2026-moge3.md) （2026）
+- [OmniX: Any-view and Any-time 4D Reconstruction via Feed-forward Trajectory Fields](.././papers/3d-reconstruction/2026-omnix.md) （2026）
 - [Pi3](.././papers/3d-reconstruction/2026-pi3.md) （2026）
 - [R3](.././papers/3d-reconstruction/2026-r3.md) （2026）
 - [Reloc-VGGT](.././papers/visual-localization/2026-reloc-vggt.md) （2026）
 - [Trust3R](.././papers/3d-reconstruction/2026-trust3r.md) （2026）
 - [VGGT-Omega](.././papers/3d-reconstruction/2026-vggt-omega.md) （2026）
 - [VGGT-World](.././papers/3d-reconstruction/2026-vggt-world.md) （2026）
+- [VIDAR: Visual-Inertial Dense Alignment and Reconstruction via a Geometric Foundation Model](.././papers/3d-reconstruction/2026-vidar.md) （2026）
+- [VidMap: Exploiting Temporal Structure for Video-Based Structure-from-Motion](.././papers/3d-reconstruction/2026-vidmap.md) （2026）
 - [Xiaomi Auto World Model / JointWM](.././papers/world-models/2026-xiaomi-auto-world-model.md) （2026）
 
 ## classical-computer-vision
@@ -145,7 +149,10 @@
 - [GIM](.././papers/image-matching/2024-gim.md) （2024）
 - [RoMa](.././papers/image-matching/2024-roma.md) （2024）
 - [RoMa v2](.././papers/image-matching/2025-romav2.md) （2025）
+- [VMatcher: State-Space Semi-Dense Local Feature Matching](.././papers/image-matching/2025-vmatcher.md) （2025）
 - [LoMa](.././papers/image-matching/2026-loma.md) （2026）
+- [MV-RoMa: From Pairwise Matching into Multi-View Track Reconstruction](.././papers/image-matching/2026-mv-roma.md) （2026）
+- [Zero-Shot DINOv3-Based Image Matching via Many-to-Many Association](.././papers/image-matching/2026-zeroshot-dinov3-match.md) （2026）
 
 ## monocular-depth
 
@@ -223,6 +230,10 @@
 - [DINO](.././papers/vision-foundation-models/2021-dino.md) （2021）
 - [DINOv2](.././papers/vision-foundation-models/2023-dinov2.md) （2023）
 - [DINOv3](.././papers/vision-foundation-models/2025-dinov3.md) （2025）
+- [Franca: Nested Matryoshka Clustering for Scalable Visual Representation Learning](.././papers/vision-foundation-models/2025-franca.md) （2025）
+- [V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning](.././papers/vision-foundation-models/2025-vjepa2.md) （2025）
+- [C-RADIOv4 (Tech Report)](.././papers/vision-foundation-models/2026-c-radiov4.md) （2026）
+- [GenCeption: Video Generation Models are General-Purpose Vision Learners](.././papers/vision-foundation-models/2026-genception.md) （2026）
 - [VGGT-Omega](.././papers/3d-reconstruction/2026-vggt-omega.md) （2026）
 
 ## visual-localization
@@ -236,11 +247,17 @@
 - [MUSt3R](.././papers/3d-reconstruction/2025-must3r.md) （2025）
 - [Reloc3r](.././papers/visual-localization/2025-reloc3r.md) （2025）
 - [RoMa v2](.././papers/image-matching/2025-romav2.md) （2025）
+- [FastForward](.././papers/visual-localization/2026-fastforward.md) （2026）
 - [LoMa](.././papers/image-matching/2026-loma.md) （2026）
+- [MultiLoc](.././papers/visual-localization/2026-multiloc.md) （2026）
 - [Reloc-VGGT](.././papers/visual-localization/2026-reloc-vggt.md) （2026）
 
 ## world-models
 
+- [Epona](.././papers/world-models/2025-epona.md) （2025）
+- [GeoDrive](.././papers/world-models/2025-geodrive.md) （2025）
+- [V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning](.././papers/vision-foundation-models/2025-vjepa2.md) （2025）
+- [World4Drive](.././papers/world-models/2025-world4drive.md) （2025）
 - [DreamZero](.././papers/world-models/2026-dreamzero.md) （2026）
 - [VGGT-World](.././papers/3d-reconstruction/2026-vggt-world.md) （2026）
 - [X-Cache](.././papers/efficient-training-inference/2026-x-cache.md) （2026）

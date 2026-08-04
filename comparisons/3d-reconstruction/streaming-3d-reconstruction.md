@@ -2,7 +2,7 @@
 type: method-comparison
 title: "Streaming 3D Reconstruction Methods"
 direction: [3d-reconstruction, robotics-autonomous-driving]
-methods: [LingBot-Map, Stream3R, Wint3R, TTT3R, CUT3R, InfiniteVGGT, SLAM3R, Spann3R, StreamVGGT, MAGiSt3R, MUSt3R, MASt3R-SLAM, IGGT4D, R3]
+methods: [LingBot-Map, Stream3R, Wint3R, TTT3R, CUT3R, InfiniteVGGT, SLAM3R, Spann3R, StreamVGGT, MAGiSt3R, MUSt3R, MASt3R-SLAM, IGGT4D, R3, VidMap]
 status: initial-completed
 confidence: medium
 updated: 2026-08-03
@@ -152,6 +152,20 @@ Streaming 3D reconstruction 的核心目标是：在视频帧持续到达时，�
 
 分析笔记：[StreamVGGT](../../papers/3d-reconstruction/2025-streamvggt.md) · [IGGT4D](../../papers/3d-reconstruction/2026-iggt4d.md) · [R³](../../papers/3d-reconstruction/2026-r3.md)
 
+## 4.8 边界与反例：VidMap 明确放弃因果性，却打赢了本表三个方法
+
+[VidMap](../../papers/3d-reconstruction/2026-vidmap.md) **不属于本表**——它是非因果（non-causal）的：像 SLAM 一样沿时间顺序抽取信息，但像 SfM 一样看完整段视频才提交解。论文原话是 "a non-causal paradigm that preserves temporal trust without prematurely committing to an incremental geometric solution"。所以它不能和本表方法同表排名（**信息量本身不同**，同 §2 对离线/流式的处置口径）。
+
+但它值得在此单列，因为它是 §4.7 那条判断的**直接实证**：本表已建档的三个对手 [LingBot-Map](../../papers/3d-reconstruction/2026-lingbot-map.md)、[MASt3R-SLAM](../../papers/3d-reconstruction/2024-mast3r-slam.md)、[MegaSaM](../../papers/3d-reconstruction/2025-megasam.md) 都在它的主表里被明显超越（LaMAR 无标定全轨迹 W-AUC 88.5 vs 次优 ViPE 76.6；ETH3D-SLAM 无标定 5cm AUC 51.4 vs MegaSaM 38.4），而且**窗口越长优势越大**（10m 领先 5.3 点 → 100m 领先 11.2 点）——正是长程一致性这一档。
+
+三条带回本表的判断：
+
+- **「时序信任」和「因果性」是两件事，可以拆开**。本表所有方法都把两者绑在一起：要用时序结构就得因果地增量提交。VidMap 说明时序结构（关键帧、滑窗传播、光流链接、回环）可以只用来**抽取**信息，提交解的时机另行决定。如果应用场景不真的要求实时输出，这个拆分是免费的收益。
+- **回环的正确用法不是「有没有」，而是「信多少」**。§4.7 指出纯前馈方法都缺回环修正。VidMap 更进一步指出：即使有回环，把它和顺序边混为一谈也会出错——标准全局 SfM（GLOMAP）用传递性合并轨迹后两类边不可区分，**一个错误回环就能把两段本来正确的顺序链焊成一条拆不开的坏轨迹**。它的做法是只用顺序边建轨迹、回环作带标签 $l\_{ik}=\mathrm{lc}$ 的独立观测，并在旋转平均与全局定位给两类边不同鲁棒核（顺序 Huber、回环 Cauchy）。本表任何要加回环的方法都该先想清这一层。
+- **它的第二个支柱对本表方法可直接移植**：度量单目深度不作硬约束，而是配一个可优化的逐图尺度 $s\_i$ 当软先验，专治纯旋转、低视差、前向运动这类多视图几何本身欠定的退化配置。消融极干净——从全局定位里拿掉深度先验，LaMAR 100m 窗口 AUC 从 **89.3 崩到 13.6**。而这些退化配置正是本表因果方法漂移最厉害的地方。
+
+**两条必须一起记的限制**：(1) VidMap 的 Table 1 **两个区块跨列不可比**（LoGeR / VGGT-SLAM2 / Lingbot-Map / DA3-Long 标注 "cannot use calibration"，DPV-SLAM / DROID-W / MP-SfM 标注 "requires calibration"），上面引的数字只在同一区块内成立；(2) 官方 README 自承复现数值与论文不一致（"Results differ from the paper due to a newer COLMAP revision, higher loop-closure loss weights"）——代码 Apache-2.0、无需训练、可直接跑，但**跑出来对不上论文**。引用时必须标为论文自报值。
+
 ## 5. 复现优先级
 
 1. **LingBot-Map inference sanity check**：下载 `lingbot-map-long`，跑官方 demo scenes 和一个自有长视频；记录 FPS、显存、pose collapse 阈值、windowed mode 对齐质量。
@@ -167,6 +181,7 @@ Streaming 3D reconstruction 的核心目标是：在视频帧持续到达时，�
 - **StreamVGGT 三项未核**：ETH3D 上学生 0.577 优于教师 0.686 的异常无法解释（评测协议未核）；论文正文 lr 1e-6 与 config 1e-5 相差 10×（倾向以 config 为准，未证实）；`facebook/VGGT-1B` 许可证如何传导到蒸馏权重未核，整链商用性因此悬置。
 - **IGGT4D 的「实例与几何协同」应读作「几何单向支撑实例」**：论文只有去掉 geometry-aware attention 看实例掉多少的消融，**没有**去掉实例损失看几何的消融，因此双向协同的主张无证据支撑；且训练是 6 epoch 纯几何 → 9 epoch 联合、实例分支 lr 为几何的 20×，实为保护几何。实例真正帮到几何是在离线数据管线（动态掩膜剔除后 TSDF），不在网络里。HiRoom 是否为自建 benchmark 未核，直接影响 Avg AUC@3 0.4464 的可比性。
 - **§4.7 的机制轴划分是本仓归纳**，非任一论文的分类；用于选型思路，不作为论文级结论引用。
+- **§4.8 的 VidMap 数字与本表任何数字都不可跨表比较**：它是非因果方法（看完整段视频才提交解），信息量本身不同于本表因果方法，列出仅为佐证「长程一致性目前要靠优化层」这条机制判断，不构成排名。其 Table 1 两区块因标定条件不同亦跨列不可比；且官方 README 自承复现与论文不一致，所有数字均为论文自报值、本仓未复现。
 - LingBot-Map 的 training/eval benchmark release 可能之后更新；需要定期检查 GitHub README / file tree。
 
 ## Sources
@@ -183,3 +198,4 @@ Streaming 3D reconstruction 的核心目标是：在视频帧持续到达时，�
 - StreamVGGT paper: <https://arxiv.org/abs/2507.11539>；analysis note: [`../../papers/3d-reconstruction/2025-streamvggt.md`](../../papers/3d-reconstruction/2025-streamvggt.md)；weights: <https://huggingface.co/lch01/StreamVGGT>
 - IGGT4D paper: <https://arxiv.org/abs/2607.19228>；analysis note: [`../../papers/3d-reconstruction/2026-iggt4d.md`](../../papers/3d-reconstruction/2026-iggt4d.md)；GitHub（README-only 空壳）: <https://github.com/HorizonRobotics/IGGT4D>
 - R³ analysis note: [`../../papers/3d-reconstruction/2026-r3.md`](../../papers/3d-reconstruction/2026-r3.md)
+- VidMap analysis note（§4.8 的非因果边界/反例）: [`../../papers/3d-reconstruction/2026-vidmap.md`](../../papers/3d-reconstruction/2026-vidmap.md)；paper: <https://arxiv.org/abs/2607.27194>；GitHub: <https://github.com/cvg/vidmap>

@@ -12,8 +12,8 @@ github: "https://github.com/ByteDance-Seed/Depth-Anything-3"
 project_page: "https://depth-anything-3.github.io/"
 open_source: true
 license: "Code Apache-2.0; weights are mixed: DA3-BASE/SMALL/METRIC/MONO Apache-2.0, DA3-GIANT/LARGE/NESTED CC BY-NC 4.0"
-training_open_source: "\\"
-oss_last_checked: 2026-07-29
+training_open_source: "false"  # 2026-08-03 复核：ByteDance-Seed/Depth-Anything-3，分支 main，Apache-2.0，6032 stars，23.3MB，push 2026-07-27。**133 blob 内无任何 train 脚本**——推理、权重、评测开源，训练未发布。故 training_open_source=false（此前占位 "\\"）
+oss_last_checked: 2026-08-03
 direction: [3d-reconstruction, dense-vision, robotics-autonomous-driving, evaluation-benchmarks]
 method_family: [any-view-visual-geometry-foundation-model, depth-ray-representation, feed-forward-3d-reconstruction, feed-forward-3dgs, monocular-depth]
 tasks: [camera-pose-estimation, multi-view-depth-estimation, pose-conditioned-depth-estimation, monocular-depth-estimation, metric-depth-estimation, point-cloud-reconstruction, feed-forward-novel-view-synthesis, feed-forward-3d-gaussian-estimation]

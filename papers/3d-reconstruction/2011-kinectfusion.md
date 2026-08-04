@@ -11,7 +11,7 @@ github: "https://github.com/PointCloudLibrary/pcl"
 open_source: false
 license: "论文方法无官方开源实现；微软将算法以闭源形式并入 Kinect for Windows SDK。第三方复现 PCL KinFu 为 BSD 许可"
 training_open_source: "n/a"
-oss_last_checked: 2026-07-29
+oss_last_checked: 2026-08-03
 direction: [3d-reconstruction, slam, dense-vision]
 method_family: [volumetric-tsdf-fusion, projective-icp, depth-camera-slam, gpu-real-time-reconstruction]
 tasks: [dense-3d-reconstruction, camera-pose-tracking, real-time-slam, surface-mapping]

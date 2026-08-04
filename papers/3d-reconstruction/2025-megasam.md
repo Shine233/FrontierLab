@@ -10,8 +10,8 @@ code: "https://github.com/mega-sam/mega-sam"
 github: "https://github.com/mega-sam/mega-sam"
 open_source: true
 license: "Apache-2.0（代码）+ CC-BY-4.0（部分素材）"
-training_open_source: "\\"  # 公开仓库主要是推理/优化/评测代码与依赖权重，未提供训练脚本
-oss_last_checked: 2026-07-29
+training_open_source: "false"  # 2026-08-03 复核：mega-sam/mega-sam，分支 main，Apache-2.0，1342 stars，39.2MB，push 2026-01-05。**105 blob 内无任何 train 脚本**——推理/优化/评测代码齐全，依赖外部预训练权重（DepthAnything、RAFT、UniDepth）。注意本文与 MASt3R-SLAM 不同：论文摘要明确讲「careful modifications to **training** and inference」，即它确实重训了 DROID-SLAM 谱系的网络，只是训练代码未发布。故 training_open_source=false（非 n/a）
+oss_last_checked: 2026-08-03
 direction: [3d-reconstruction, video-4d, slam]
 method_family: [deep-visual-slam, differentiable-bundle-adjustment, monocular-depth-prior, consistent-video-depth, structure-from-motion]
 tasks: [camera-pose-estimation, video-depth-estimation, dense-3d-reconstruction, focal-length-estimation]

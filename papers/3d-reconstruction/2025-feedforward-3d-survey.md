@@ -12,7 +12,7 @@ open_source: false
 license: "n/a（综述论文）"
 training_open_source: "n/a"
 weights_availability: "n/a"
-oss_last_checked: 2026-07-31
+oss_last_checked: 2026-08-03
 direction: [3d-reconstruction]
 method_family: [survey]
 tasks: [survey]

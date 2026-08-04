@@ -2,7 +2,7 @@
 type: method-comparison
 title: "Any-view Visual Geometry Foundation Models"
 direction: [3d-reconstruction, dense-vision, robotics-autonomous-driving]
-methods: [Depth-Anything-3, VGGT-Omega, VGGT, Pi3, MapAnything, LingBot-Map, Depth-Anything-2, DUSt3R, MASt3R, CUT3R, MoGe, MoGe-3, FoundationGeo, D4RT, R3, AMB3R, Glob3R, Dens3R, HD-VGGT, Trust3R]
+methods: [Depth-Anything-3, VGGT-Omega, VGGT, Pi3, MapAnything, LingBot-Map, Depth-Anything-2, DUSt3R, MASt3R, CUT3R, MoGe, MoGe-3, FoundationGeo, D4RT, R3, AMB3R, Glob3R, Dens3R, HD-VGGT, Trust3R, OmniX, VidMap, VIDAR, LRFM]
 status: initial-completed
 confidence: medium
 updated: 2026-08-03
@@ -31,6 +31,8 @@ updated: 2026-08-03
 | **优化层一致性主候选（经典 BA 回归）** | **Glob3R** | 把后端做在**优化层**：前馈匹配头出稠密对应，交给经典 BA 求全局一致位姿；ETH3D RTA@1 73.27 vs AMB3R 35.55（2× 以上），验证细尺度精度目前只有优化层能给 | **仓库是空壳**（仅一个 2399 B README，LICENSE/requirements/setup/demo/train 全 404），README TODO 里 `Inference Code Release` 与 `Evaluation Script` 均未勾选，**训练代码甚至不在承诺范围内**→匹配头大概率永远要自己实现；BibTeX 作者仍写 `Anonymous Authors`；训练数据/超参/阈值/求解器库全部未核到 |
 | **单模型内在一致性主候选（多输出几何量）** | **Dens3R** | 在同一 backbone 上联合出点图 + 法向 + 匹配，把「尺度不变」升级为「内在不变」：法向 = 点图偏导的归一化叉积，约束点图的**一阶微分结构**，与位置损失作用在不同「频段」 | **许可证冲突**：仓库 LICENSE 正文写 CC BY-NC-SA 4.0（继承 croco/dust3r/mast3r），但 ModelScope 模型页标 Apache-2.0——按更严一侧处理，且有 ShareAlike 传染；**权重分叉论文未提**：`unify.pth`(2.38 GB) 是无内部数据版、`normal.pth`(1.75 GB) 才对应论文法向指标，**用 unify.pth 复现 Tab. 1/6 不会对上**；训练不可复现（1177 条文件树无 `train.py`、无训练 config、31 个数据集无 loader）；venue 三方冲突（arXiv 无 Comments / README BibTeX 写 ICLR 2026 / ar5iv 渲染 ACM 模板） |
 | **高分辨率增益上界参考（不可复现）** | **HD-VGGT** | 把「提分辨率能换到什么」量化成三档：薄结构完整性是**质变**（NRGBD Comp. −61%）、边界锐度是量变、**位姿增益≈0**（RRA@30 99.97→99.99 已饱和，位姿是全局量而全局推理仍跑在 518） | **零开源**（arXiv v1/v2 Comments 空、正文含脚注致谢结论均无 GitHub/项目页、无 release 承诺，GitHub 搜索 `HD-VGGT` total_count 0，5 个猜测仓库全 404）；**高分支实际分辨率论文全文从未给出**，与 VGGT 的对比混杂了分辨率/新增 9 个数据集/参数量/架构四个变量；全文无 FLOPs/显存/延迟/参数量；两处内部不一致（声明的 w/o-FM 消融在五张表中都不存在；ETH3D-HR 声明了但无结果） |
+| **稠密 4D 轨迹主候选（训练可跑）** | **OmniX** | 直接建在 DA3 之上（Fig. 1 图注 "Built upon DepthAnything3"），保留深度/光线图/相机输出再加轨迹模块；top-20% dynamic token + 轨迹变换基使全局注意力代价降到 20%（runtime 4.10→2.15 s、FLOPs 15.25→12.07 T）；568.7M 为 4D 一档最小；**训练码齐全**且另有配套数据引擎仓库——4D 方向罕见 | **主仓库 259 blob 内无 LICENSE**，默认全权保留、不可再分发（实质障碍非形式瑕疵）；**显存 21999 MB 全表最高**（St4RTrack 的 6.7 倍）且 $T^2$ 输出规模使其随帧数二次增长；FLOPs 与 runtime 双输 TraceAnything；训练数据源各方法完全不同且 data scaling 曲线陡峭（2.8K→13.9K 场景 +34%），**架构 vs 数据的贡献无法分离**；32 帧泛化是无数据支撑的声明 |
+| **「不训练」范式主候选（视频 SfM）** | **VidMap** | 零可学习参数的显式优化管线，把 SLAM 的时序信任结构搬进全局 SfM：只用顺序边建轨迹、回环作带标签独立观测、两类边不同鲁棒核；度量单目深度作可优化逐图尺度的软先验（拿掉后 LaMAR 100m AUC 89.3→13.6）；Apache-2.0、271 blob | **官方 README 自承复现数值与论文不一致**（"newer COLMAP revision, higher loop-closure loss weights"）——开源宽松但跑不出论文数字；Table 1 两区块跨列不可比（"cannot use calibration" vs "requires calibration"），88.5 vs ViPE 76.6 只在同区块成立；venue 未确认（arXiv Comments 空） |
 | **不确定性量化主候选（近零开销）** | **Trust3R** | 冻结 MASt3R + NIW 证据头出 $(\kappa,\nu,\mathbf{L})$ → 闭式多元 Student-t，**零采样**分离 aleatoric/epistemic；ScanNet++ AURC −25%、AUSE −41%、Spearman ρ 0.2837→0.4930；49.35→80.92 ms/pair vs MC dropout 1225.77 / deep ensembles 316.88；只重训两个轻头 ≈10.5 GPU·h | **无任何官方 Trust3R 权重**（README 明说 checkpoints 不入 git，只给上游 MASt3R backbone 的 wget）；CC BY-NC-SA 4.0 非商用；不确定性质量仅在 MASt3R 这一 backbone 上验证，能否迁到 VGGT/DA3 无证据 |
 
 ## 1. 方法分工
@@ -56,7 +58,11 @@ updated: 2026-08-03
 | 单模型要同时出点图 + 法向 + 匹配且要求彼此自洽 | Dens3R（注意权重分叉） | 深度—点图是硬约束（无独立深度头），法向/匹配是软耦合；复现法向指标必须用 `normal.pth` 而非 `unify.pth` |
 | 要下游可用的**不确定性**（主动重建、加权融合、失败检测） | Trust3R | 闭式证据分布，单次前向出 aleatoric/epistemic，开销约 +30 ms/pair，比 MC dropout 快 25× |
 | 想知道「继续堆分辨率还有多少空间」 | HD-VGGT（只读结论，不可复现） | 薄结构完整性还有质变空间，位姿已饱和——分辨率投入应指向**几何完整性指标**而非位姿榜 |
-| 研究架构机制 | DA3 vs VGGT vs Pi3 vs D4RT vs R³ vs AMB3R vs Glob3R | DA3 的“plain transformer + depth-ray”与 VGGT/Pi3 是清晰对照；R³ 加一个正交轴（位姿输出形式）；AMB3R/Glob3R 再加一个——**一致性在哪一层保证**（表示层 vs 优化层） |
+| 动态视频要稠密 3D 点轨迹，且**要能自己训**（不只是读结论） | OmniX | 本表 4D 一档唯一训练码齐全的（`src/train.py` + `configs/train.yaml` + 配套数据引擎仓库）；建在 DA3 上，与本表主体谱系连续。**但先算显存**：21999 MB 起步且随帧数二次增长；**且无 LICENSE，不可再分发** |
+| 有视频序列、要全局最优位姿且不想训练任何东西 | VidMap | 零可学习参数，全部是冻结现成模型（RoMa v2 / DA3 / MegaLoc / GeoCalib / RePoseD）+ GLOMAP 改造；长窗口优势越大（10m 领先 5.3 点 → 100m 领先 11.2 点）。**但 README 自承复现对不上论文** |
+| 有 IMU、要**度量尺度**的稠密图 | VIDAR 的策略（自己实现，无代码） | 结论可直接抄：**不要硬替换位姿**，让 DA3 自由重建再用 Umeyama 相似变换搬进 VIO 坐标系；尺度误差 0.458→0.009。轻重分离的资源账（SVO < 1 GB vs DA3 9560 MB）适用于本表任何重型模型 |
+| 想在冻结 backbone 的 latent 上做**生成** | 先读 LRFM 的机制结论（无代码） | 检查归一化层把 latent 约束到什么流形上——LayerNorm ⇒ 超球面；在 $\mathbb{R}^{4C}$ 上做欧氏流匹配会穿过低密度内部导致 mode collapse。消融坐实：换回欧氏后 LPIPS 恶化约 44% |
+| 研究架构机制 | DA3 vs VGGT vs Pi3 vs D4RT vs R³ vs AMB3R vs Glob3R vs OmniX | DA3 的“plain transformer + depth-ray”与 VGGT/Pi3 是清晰对照；R³ 加一个正交轴（位姿输出形式）；AMB3R/Glob3R 再加一个——**一致性在哪一层保证**（表示层 vs 优化层） |
 
 ## 2. 一页总表
 
@@ -71,7 +77,7 @@ updated: 2026-08-03
 | 是否 streaming | repo 有 DA3-Streaming 推理管线 | 需要长视频改造 | batch feed-forward；论文/README 显示长帧数推理能力强，但不是 causal online state | 需要长视频改造 | 非主线 | 是，核心目标 |
 | 代码许可证 | Apache-2.0 | 商用友好（2025-07-29 起，排除军事用途） | FAIR Noncommercial Research License | main BSD 3-Clause；evaluation branch 写 academic BSD-2/commercial contact，需按分支核验 | 已有报告记录 | Apache-2.0 |
 | 权重许可证 | Base/Small/Metric/Mono Apache-2.0；Giant/Large/Nested CC BY-NC 4.0 | VGGT-1B 非商用；商用需申请 VGGT-1B-Commercial（官方称性能相当，CO3D AUC@30 90.37 vs 89.98） | Gated HF；FAIR Noncommercial Research License；公开 README 只列 1B checkpoints | Pi3 / Pi3X weights CC BY-NC 4.0 | 已有报告记录 | 仓库 Apache-2.0；权重许可证需按模型卡核验 |
-| 训练代码 | 未开源 | **是**——2025-07-06 起 `training/` 含训练代码与自定义数据集微调示例 | `\`；公开仓库主要是 inference/demo/model code | 是，training branch；完整训练数据/算力不可完整复刻 | 是 | `\` |
+| 训练代码 | 未开源（2026-08-03 复核：133 blob 内无 train 脚本） | **是**——2025-07-06 起 `training/` 含训练代码与自定义数据集微调示例 | 未开源（2026-08-03 复核：36 blob 内无 train 脚本），公开仓库只有 inference/demo/model code | 是，training branch；完整训练数据/算力不可完整复刻 | 是 | 未开源（2026-08-03 复核：1027 blob 内无 train 脚本，仅推理与部署） |
 | 当前复现建议 | inference + DA3-BENCH 子集 | baseline 对照 | 申请 HF 权重后做 inference + 动态视频小评测；测 register tokens downstream probe | inference + evaluation branch；重点测输入顺序鲁棒性与 Pi3/Pi3X 差异 | metric prompt 对照 | streaming 对照 |
 
 ## 3. 关键差异
@@ -177,6 +183,62 @@ updated: 2026-08-03
 - D4RT **未与 VGGT-Ω / DA3 直接对照**（时间线与 baseline 选择所限），"D4RT vs VGGT-Ω 谁更强"目前无论文级证据，只能定性说两者优化的是不同轴：VGGT-Ω 是规模化稠密派的上限，D4RT 是接口灵活性与吞吐的上限。
 - 所有 D4RT 数值均为论文转述，**无代码无权重、未本地复现**；且"CVPR 2026 Best Paper" 目前只有项目页自述，WebSearch 核验时工具持续 500，未完成独立交叉验证。
 
+### 3.8.1 同一分支的第二篇：OmniX，以及两篇独立得到的同一条消融
+
+[OmniX](../../papers/3d-reconstruction/2026-omnix.md) 与 D4RT 解同一个问题（稠密 4D 点轨迹），但**架构选择相反**，而且**都建立在本表主体之上**——OmniX 论文 Fig. 1 图注明写 "Built upon DepthAnything3"，即它是在 DA3 之上加一个轨迹模块，不是另起一个 backbone。
+
+| 维度 | OmniX | D4RT |
+|---|---|---|
+| 与本表主体的关系 | **直接建在 DA3 上**（保留深度 + 光线图 + 相机参数输出，新增轨迹模块） | 独立 ViT-g 编码器，不复用本表任何模型 |
+| 轨迹如何得到 | 稠密逐帧输出：top-20% token 当 dynamic token，预测轨迹变换基（9 通道 = 6D 旋转 + 3D 平移），可变形采样头插值成逐像素变换 | 查询式：`q=(u,v,t_src,t_tgt,t_cam)` 独立 cross-attend 解码 |
+| 输出规模与什么耦合 | 与 $T^2$ 耦合（ $T\times T$ 的输出规模），序列变长显存二次增长 | 与查询数量解耦，编码只算一次 |
+| 参数量 | 568.7M（比 VDPM 的 1660M 小 3 倍，本表 4D 一档最小） | encoder ViT-g + decoder 144M |
+| 显存 | **21999 MB，全表最高，是 St4RTrack 的 6.7 倍** | 论文未给逐方法显存 |
+| 吞吐 | runtime 2.15 s（稀疏化前 4.10 s）、FLOPs 12.07 T（前 15.25 T）；**但都输给 TraceAnything 的 8.79 T / 1.05 s** | 200+ FPS，Fig. 3 精度与吞吐同时占右上角 |
+| 开源 | **训练码齐全**（`src/train.py` + `configs/train.yaml`，另有配套数据引擎仓库 `yanqinJiang/Data-Engine-OmniX`）——4D 方向罕见的高分配置；**但主仓库 259 blob 内无 LICENSE**，默认全权保留，法律上不可再分发 | **零开源**，项目页与 arXiv 均无仓库入口 |
+
+**两篇独立得到的同一条消融，是本节最有价值的部分**。OmniX 的 SSA 模块消融：带 query 间自注意力 0.293、不带 0.297，论文原文写 "Surprisingly, these self-attention layers... yield negligible performance gains"，最终模型**直接把这些层删了**；而交叉注意力一去掉就从 0.293 崩到 0.171（−41.6%）。D4RT 独立地把「查询之间不做自注意力」写成 "deliberate design decision"，并报告早期实验中开启 query 间自注意力会**明显掉性能**。
+
+- 两篇互不引用、架构相反（稠密逐帧 vs 查询式）、评测集不同，却在同一个设计点上给出同向结论——这比任一篇单独的消融都更可信。
+- 可迁移的判断：**在时空解码里，query 之间的互看是冗余的**，时空推理由「query→图像 token 的交叉注意力 + 时间嵌入」两件事就能完全承担。要在这类架构上省算力，query 间自注意力是第一个该砍的地方。
+- 反过来说，**交叉注意力是不可动的**（−41.6%）。两篇的证据合起来把「哪部分是承重墙」定位得很清楚。
+
+**可比性说明**：
+
+- **OmniX 与 D4RT 之间没有任何直接数字对照**（互不为 baseline，评测集与协议均不同），上表所有数字取自各自论文主表，不构成排名。
+- **OmniX 自己的可比性是全文最大软肋**：Table 1/2 表注承认各模型训练数据源完全不同（TraceAnything 自建引擎数据、VDPM 4 个数据集含**未公开的** Kubric-G、SpatialTrackerV2 17 个、St4RTrack 3 个、本篇 9 个含 77K 场景自建 UE 数据集）；而 Table 8 的 data scaling 显示 2.8K→13.9K 场景就让 APD3D 从 0.182 涨到 0.243（+34%）。**数据本身就是一条陡峭增益曲线，论文没做任何隔离实验**，所以「架构贡献多少 vs 数据贡献多少」在本篇无解。
+- **「高效」必须分维度读**：参数量最小、稀疏设计确实有效，但 FLOPs 与 runtime 双输 TraceAnything、显存全表最高。论文把显存归因于「原生一次前馈不取巧」，这个解释诚实，但落地时显存是硬墙。
+- **32 帧以上的泛化是无数据支撑的声明**：论文称能泛化到 32 帧，但既无精度数字也无显存/时延数字；按 $T^2$ 推算 32 帧显存约为 16 帧的 4 倍，而 16 帧时已 21999 MB（推断，论文未给）。
+- OmniX 未公开的关键超参里最要命的一条是**初始化用了 DA3 的哪个尺寸/checkpoint、是否冻结 DA3 主干**——它直接决定 568.7M 参数量对应哪个配置。
+
+### 3.8.2 「不训练」分支：把冻结基础模型当零件用（VidMap / VIDAR）
+
+前面所有条目都在改网络、加模块或换监督目标，至少要训练。[VidMap](../../papers/3d-reconstruction/2026-vidmap.md) 与 [VIDAR](../../papers/3d-reconstruction/2026-vidar.md) 是同一年出现的两篇**完全不训练**的工作——它们把本表的模型（DA3、RoMa v2）当冻结黑盒零件，贡献全在「怎么组织这些零件」。这条分支在本表里是新的轴，值得单列，因为它回答的是一个本表其他条目都回答不了的问题：**现成的几何基础模型，缺的到底是能力还是结构？**
+
+| 维度 | VidMap | VIDAR |
+|---|---|---|
+| 消费本表哪些模型 | RoMa v2（稠密匹配）+ Depth Anything 3（度量单目深度）+ MegaLoc / GeoCalib / RePoseD / GLOMAP | Depth Anything 3（稠密几何）+ SVO+IMU（VIO） |
+| 可学习参数 | **零**（正文 2.4 明确「这篇论文没有训练」） | **零**（未训练任何网络、未提新损失、未改 DA3 结构） |
+| 它认为基础模型缺什么 | 缺的不是几何质量，而是**对应关系的信任结构**——顺序边与回环边被 GLOMAP 的传递性合并抹平，一个坏回环能焊死两条好链 | 缺的不是局部结构，而是**度量尺度**——DA3 的原生尺度误差均值 0.458（约 58% 偏差）、标准差 0.561，极不稳定 |
+| 补法 | 只用顺序边建轨迹，回环作带标签 $l\_{ik}=\mathrm{lc}$ 的独立观测；旋转平均与全局定位给两类边**不同鲁棒核**（顺序 Huber、回环 Cauchy）；再把度量单目深度作**可优化逐图尺度** $s\_i$ 的软先验注入全局定位 | 让 DA3 在自己原生坐标系里自由重建，事后只用一个 Umeyama 相似变换搬进 VIO 的度量坐标系（decoupled hybrid） |
+| 最硬的一条证据 | 从全局定位里拿掉深度先验，LaMAR 100m 窗口 AUC 从 **89.3 崩到 13.6** | 尺度误差 $\lvert \ln s \rvert$ 从 0.458（σ 0.561）压到 **0.009（σ 0.012）**，跨序列一致无争议 |
+| 反直觉发现 | 稠密匹配器要能给**逐像素定位协方差**（RoMa v2 能给），稠密 warp 才接得进 BA——「新前端能力解锁了旧后端的新用法」 | **不要硬替换位姿**：把 VIO 外参硬注入 DA3 推理反而不如事后相似变换。论文原话 "not hard pose replacement, but DA3 geometry with VIO scale and frame" |
+| 开源 | `cvg/vidmap` 271 blob、Apache-2.0；`training_open_source: n/a`（**不适用而非缺失**——无可学习参数，无 train.py 是正确状态） | **零开源**：arXiv abs 页（2607.17171）无任何 code 或项目页链接 |
+
+**这条分支给本表带回三条判断**：
+
+- **「不训练」是一种正当的贡献形式，但要用对的问法评价它**。这两篇都不该问「模型强不强」，只能问「范式对不对」。VIDAR 论文自己写得很清楚："The objective is not to claim that either module dominates universally, but to establish the complementary roles required by VIDAR"。用「新方法 SOTA」的期待读它们一定会失望。
+- **两篇指向同一个结论的两半**：本表的前馈几何模型在**局部结构质量**已经够用，短板在**全局组织**——VidMap 说短板是对应关系的信任结构，VIDAR 说短板是度量尺度。两者都不需要更强的网络就能补上，这对「下一步该训更大模型还是该做更好的后端」是一个直接的方向信号。这与 §3.10 的结论同向（粗一致性在表示层便宜、细一致性要优化层），三篇合起来构成本表最一致的一条线索。
+- **资源账支持「轻重分离」的架构**。VIDAR 实测 SVO 峰值 < 1 GB GPU 内存，DA3 平均 9560 MB / 峰值 11125 MB，差一个数量级——支撑「轻量 VIO 常开管尺度与坐标系，只在需要稠密图时才付 GPU 预算」。这个模式对本表任何重型前馈模型的部署都适用。
+
+**可比性说明与两篇各自的软肋**：
+
+- **VidMap 的 Table 1 跨列不可比**：两个区块不是所有方法都能评——LoGeR / VGGT-SLAM2 / Lingbot-Map / DA3-Long 标注 "cannot use calibration"，DPV-SLAM / DROID-W / MP-SfM 标注 "requires calibration"。**它报告的 LaMAR W-AUC 88.5 vs 次优 ViPE 76.6，只在同一区块内成立**。
+- **VidMap 官方 README 自承复现数值与论文不一致**："Results differ from the paper due to a newer COLMAP revision, higher loop-closure loss weights"。这是本表所有条目里最硬的一条复现警告——**代码开源且许可宽松，但跑出来对不上论文**，两件事同时为真。
+- **VIDAR 的 F-score 结论几乎完全由单条序列驱动**：Table II 逐序列看，VIO 只在 `V1_02` 上压倒性胜出（0.528 vs 无位姿 0.025，后者近乎崩掉），其余 4 条可比序列 VIO 全部**不如**无位姿基线（`V2_03` 是 0.291 vs 0.476）。加上表注明写「`V2_02` VIO is excluded from the VIO mean」——VIO 均值只在 5 条序列上算、另两列在 6 条上算，**三列均值严格不可比**。它的尺度结论可信，F-score 结论不可信。
+- **VIDAR 的 headline 数字 0.676 在任何表格里都找不到**：摘要、IV-D、结论三处提到，全是散文，Table II/III 均无对应行；且它与 Table III 无位姿基线「F@0.10 free = 0.661」几乎重合。推断 decoupled hybrid 数值上等价于「让无位姿 DA3 自由借尺度」，真正贡献是**用 VIO 替代真值来供给那个尺度**，而非提升几何质量本身。
+- VidMap 未复现（本记录只转述论文与 README）；VIDAR 无代码无权重，全部数字为论文转述。
+
 ## 3.9 位姿参数化分支：R³
 
 §3.8 的 D4RT 改的是「解码什么」，R³ 改的是**「位姿以什么形式输出」**——这是又一个与规模化正交的轴。上表主体（VGGT/DA3/MapAnything/VGGT-Ω）都输出**每视图一个绝对位姿**，π³ 已用全对相对损失松开参考帧假设但**输出仍是绝对位姿**；R³ 把输出也换成成对相对边 + 逐边置信度，绝对轨迹降级为推理时的加权装配步骤。
@@ -281,7 +343,21 @@ E3D-Bench（[分析](../../papers/3d-reconstruction/2025-e3d-bench.md)）在统�
 - **在几何空间预测，误差会直接暴露在几何指标上**——Cosmos-12B 输给 Copy-Last 是「像素目标与几何目标不对齐」的实测证据。代价是**完全没有动作维度**：有前瞻，无可控性。
 - **误差累积形态不同**：不是逐渐模糊，而是隐状态漂离流形却**没有视觉预警**，约 7 帧后退化。这提醒本表方法在做长序列外推类扩展时，「看起来还正常」不能当作没漂。
 
-**开源现状（与骨架初判相反）**：论文正文/脚注/摘要页均无代码链接，但 GitHub 搜索定位到官方仓库 `SimonSun0810/VGGT-World`（创建于论文提交同日，README 作者与 BibTeX 吻合），含完整两阶段 `training_fm/`、4 个 yaml、`eval/` 4 个脚本、`demo/`、核心 `vggt/models/fm.py` 与 OneDrive 权重。但**两处硬缺口**：yaml 引用的 `data` 包（`data.datasets.kitti`、`data.dynamic_dataloader`）在仓库中不存在（已 404 核实，上游 vggt 也没有 KITTI/Cityscapes loader）→ **训练开箱不可跑**；TartanAir 实验无 eval 脚本。许可证是 Meta 的 VGGT License（非 OSI，"Research Materials" + Acceptable Use Policy）。另：论文 Eq. 9 与 Eq. 12 关于损失是否带 $1/(1-\tau)$ 加权**自相矛盾**（仓库实现偏向 Eq. 9），Table 3 的 1-view 与 2-views 数字完全相同的原因未核到。
+**同一条边界上的第二篇，而且解释了第一篇为什么不稳**：[LRFM（Latent Riemannian Flow Matching）](../../papers/3d-reconstruction/2026-latent-riemannian-fm.md) 也是「把 VGGT 从确定性重建器改成生成器」，做法是在**冻结 VGGT encoder 的原始 latent 上**直接跑流匹配（不压缩、不转 Gaussian/mesh/video-VAE latent），可训练部分只有约 **50M 参数**的速度场，几何解码头全部冻结复用。
+
+它最漂亮的一步是把「数据在低维流形上」从**假设**变成**已知**：latent 定义为最后 DPT 头的输入，而每一路特征进头前都过一个 LayerNorm，LayerNorm = 减均值（投影到零均值超平面）+ 缩放到固定范数（投影到球面），于是 latent 精确落在 $\mathcal{S}^{C-2}$ 上；四路特征拼接 ⇒ 四个超球面的**乘积流形**。因此在 $\mathbb{R}^{4C}$ 上做欧氏流匹配会强迫概率路径穿过这些球的**低密度内部**，导致 mode collapse 与解码歧义。
+
+**这直接解释了 VGGT-World 的现象**：VGGT-World 独立发现速度预测式流匹配在该空间不稳定，但没给机制；LRFM 给出了机制，并用消融坐实——换回欧氏流匹配后 Table 5 每一个指标都退化，其中外观受损最重（LPIPS 约 +44%、RGB FID 约 +29%），深度退化更温和但一致（约 11–18%）。**两篇互不引用却构成完整的一条「现象 + 机制」证据链**，这是本表少见的情况。
+
+由此得到的可迁移判断，适用面远大于这两篇：**预训练编码器的 latent 常有球面结构，直接当欧氏空间做生成会掉性能**——LRFM 引用的并行工作发现 DINOv2 embedding 同样在超球面上、需要黎曼流匹配才不 mode collapse。凡是要在本表任何冻结 backbone 的 latent 上做生成，都该先检查归一化层把 latent 约束到了什么流形上。
+
+LRFM 的几何证据也值得记，因为**它是在用更少相机信息的前提下拿到的**：本方法接受任意数量、无位姿、任意顺序的 context，只要目标视角相对位姿；Gen3R 需要带位姿 context **加上中间所有帧的相机矩阵**，DepthSplat 需要**至少 2 个带位姿** context。在这个不对称下，ScanNet++ 深度上本方法 **low overlap 的表现好于两个 baseline 在 high overlap 的表现**；high→low 的 δ 相对退化最坏只掉 7.3%，DepthSplat 掉 14.9%、Gen3R 掉 18.1%；OOD 的 ETH3D（物理尺度约 ScanNet++ 的 7×）Gen3R 几乎崩掉（Chamfer 177.7 cm）而本方法 46.37 cm。
+
+**但 RGB 侧要诚实**：RE10K two-sided N=2 时 DepthSplat 24.61 dB / LPIPS 0.092 vs 本方法 17.53 / 0.290，Gen3R 也领先。论文自承 RGB 指标是 "reported for completeness"、几何才是主目标，VGGT token 是为几何推理优化的、RGB 解码器只是 "repurpose" 这些特征。**推断：RE10K 是前向为主、运动平滑、overlap 极高（95%/88%）的 regime，正是几何先验帮不上忙而外观细节主导的场景。**
+
+**LRFM 开源现状（2026-08-03 复核）**：项目页 <https://lisaweijler.github.io/geometry-grounded-rfm/> 的 code 入口标 **coming soon**，未找到对应 GitHub 仓库，`open_source: false`。训练成本 **16× H100 / 320k steps**（主模型）**外加 20 GPU / 163k steps**（RGB 头）——无代码无权重的情况下基本不可复现。
+
+**VGGT-World 开源现状（与骨架初判相反）**：论文正文/脚注/摘要页均无代码链接，但 GitHub 搜索定位到官方仓库 `SimonSun0810/VGGT-World`（创建于论文提交同日，README 作者与 BibTeX 吻合），含完整两阶段 `training_fm/`、4 个 yaml、`eval/` 4 个脚本、`demo/`、核心 `vggt/models/fm.py` 与 OneDrive 权重。但**两处硬缺口**：yaml 引用的 `data` 包（`data.datasets.kitti`、`data.dynamic_dataloader`）在仓库中不存在（已 404 核实，上游 vggt 也没有 KITTI/Cityscapes loader）→ **训练开箱不可跑**；TartanAir 实验无 eval 脚本。许可证是 Meta 的 VGGT License（非 OSI，"Research Materials" + Acceptable Use Policy）。另：论文 Eq. 9 与 Eq. 12 关于损失是否带 $1/(1-\tau)$ 加权**自相矛盾**（仓库实现偏向 Eq. 9），Table 3 的 1-view 与 2-views 数字完全相同的原因未核到。
 
 ## 4. 复现优先级
 
@@ -300,7 +376,11 @@ E3D-Bench（[分析](../../papers/3d-reconstruction/2025-e3d-bench.md)）在统�
 13. **FM 模块单插开源 VGGT**（HD-VGGT 留下的缺失实验）：论文声明的 w/o-FM 消融在五张表中都不存在，而 Feature Modulation 是 training-free、近零成本的；直接插到开源 VGGT 上测「平面更平」是否真来自 FM 而非分辨率。
 14. **Trust3R 证据头迁移到 VGGT/DA3**：只训两个轻头（约 10.5 GPU·h），验证闭式不确定性是否与 backbone 无关。若成立，本仓所有前馈模型都能低成本获得可信度输出。
 15. **Dens3R 一致性自测**（这篇讲一致性却没报一致性指标）：拉 `normal.pth`（**不是** `unify.pth`）跑 NYUv2 法向表，并测「法向头输出」与「点图微分法向」之间的角度差——直接量化它声称的内在一致性到底有多硬。
-16. **AMB3R 一权重三任务 sanity check**：拉 Google Drive 主权重 + `checkpoints/VGGT.pt`，同一权重分别跑 metric 重建 / 在线 VO / 大规模 SfM，确认零微调切换成立。**注意加 `--interp_v2`**（已发布权重的 KNN 插值有体素/点坐标系错位，两种实现不可混用）。
+16. **VidMap 复现差异定位**（本批最有价值的一条，因为它是唯一「代码可跑但官方自承对不上」的条目）：拉 `cvg/vidmap`（Apache-2.0，无需训练）跑 LaMAR 子集，然后**分别固定 COLMAP revision 与回环损失权重两个变量**，定位 README 所说差异各占多少。这条实验成本极低（无训练、许可宽松）且结论对本表所有引用 VidMap 数字的地方都有效。
+17. **OmniX 显存曲线补测**（论文缺失的实验）：论文声称能泛化到 32 帧以上却没给显存/时延/精度数字。训练码齐全，直接跑 8/16/24/32 帧的推理，测显存是否按 $T^2$ 增长——这决定它在真实序列长度上到底能不能用。**先确认 LICENSE 状态再投入**（当前无 LICENSE，成果不可再分发）。
+18. **query 间自注意力消融的第三次独立验证**：OmniX 与 D4RT 已独立给出同向结论（见 §3.8.1）。在本仓任意一个自己能训的时空解码架构上再验一次——若三方一致，「query 间自注意力冗余」就可以当作设计缺省而不再需要每篇重测。
+19. **把 VIDAR 的尺度注入策略接到本表其他模型上**：VIDAR 只在 DA3 上验证过「事后相似变换优于硬注入位姿」。该结论若与 backbone 无关，本表所有无位姿前馈模型都能低成本获得度量尺度。无代码，需自己实现，但闭式 Umeyama + 那组鲁棒守卫（尺度夹在 $[0.85, 1.20]$、秩亏退成恒等）实现量很小。
+20. **AMB3R 一权重三任务 sanity check**：拉 Google Drive 主权重 + `checkpoints/VGGT.pt`，同一权重分别跑 metric 重建 / 在线 VO / 大规模 SfM，确认零微调切换成立。**注意加 `--interp_v2`**（已发布权重的 KNN 插值有体素/点坐标系错位，两种实现不可混用）。
 
 ## 5. 不确定性
 
@@ -319,6 +399,11 @@ E3D-Bench（[分析](../../papers/3d-reconstruction/2025-e3d-bench.md)）在统�
 - **Dens3R 有两处影响复现的冲突**：(a) 许可证冲突（仓库 LICENSE 正文 CC BY-NC-SA 4.0 vs ModelScope 页标 Apache-2.0），本表按更严一侧处理；(b) 权重分叉论文未提，`unify.pth` 是无内部数据版、`normal.pth` 才对应论文法向指标。另：arXiv 官方 HTML 全版本 404（用 ar5iv）；RoPE 位置插值无量化消融；无 FPS/吞吐/高分辨率显存曲线；venue 三方冲突未定。
 - **HD-VGGT 零开源已四路核实**（arXiv v1/v2 Comments 空；HTML 全文含脚注致谢结论无 GitHub/项目页/release 承诺；GitHub 搜索 `HD-VGGT` total_count 0；5 个猜测仓库 raw README 全 404）。高分支实际分辨率论文从未给出，全文无 FLOPs/显存/延迟/参数量，两处内部不一致（w/o-FM 消融声明了但五表皆无；ETH3D-HR 声明了但无结果）。
 - **Trust3R 无官方权重**（README 明说 checkpoints 不入 git），其不确定性质量仅在 MASt3R 这一 backbone 上验证，跨 backbone 迁移性无证据。
+- **OmniX 的架构贡献与数据贡献无法分离**：Table 1/2 表注承认各方法训练数据源完全不同（含 VDPM 的未公开 Kubric-G），而 Table 8 的 data scaling 显示 2.8K→13.9K 场景就带来 APD3D +34%，论文未做任何隔离实验。另：32 帧以上泛化只有声明无数据；未公开 GPU 型号、 $\alpha/\beta/\lambda\_1/\lambda\_2$ 取值、学习率调度、采样比例、**是否冻结 DA3 主干、初始化用了 DA3 哪个尺寸的 checkpoint**（最后一条直接决定 568.7M 参数量对应哪个配置）。**主仓库无 LICENSE 是实质障碍**，不是形式瑕疵。
+- **OmniX 与 D4RT 的 §3.8.1 对照不是排名**：两篇互不引用、互不为 baseline、评测集与协议均不同，表内数字取自各自主表。唯一构成互证的是「query 间自注意力可删」这一条设计结论（同向、机制一致），不是任何指标上的强弱。
+- **VidMap 有一条本表最强的复现警告**：官方 README 自承 "Results differ from the paper due to a newer COLMAP revision, higher loop-closure loss weights"——**代码开源、许可宽松（Apache-2.0）、无需训练，但跑出来对不上论文**。引用其 LaMAR 88.5 / CroCoDL 80.3 / ETH3D-SLAM 51.4 时必须标注为论文自报值。另：Table 1 两区块因标定条件不同（"cannot use calibration" vs "requires calibration"）跨列不可比；venue 未确认（arXiv 2607.27194 摘要页 Comments 空、无 journal ref），本表按预印本处理。
+- **VIDAR 的两类结论可信度差一个档次，不可混引**：尺度结论（ $\lvert \ln s \rvert$ 0.458→0.009）跨序列一致、无争议；**F-score 结论（0.405→0.463）统计基础很脆**——Table II 逐序列看 VIO 只在 `V1_02` 一条上压倒性胜出，其余 4 条可比序列全部不如无位姿基线，且表注明写 `V2_02` 被排除在 VIO 均值外，**三列均值严格不可比**。此外**摘要/正文/结论三处宣传的 0.676 在任何表格里都不存在**，与无位姿基线 0.661 几乎重合。VIDAR 零开源（arXiv abs 页无 code 与项目页链接），全部数字为论文转述。
+- **LRFM 完全不可复现**：项目页 code 入口标 coming soon，无 GitHub 仓库（2026-08-03 复核），训练成本 16× H100 / 320k steps 外加 20 GPU / 163k steps。其与 VGGT-World 构成的「现象 + 机制」证据链是**两篇互不引用的独立工作**拼出来的，机制解释本身有 Table 5 消融支撑（欧氏流匹配全指标退化），但「LRFM 的机制就是 VGGT-World 不稳的原因」这一步是本记录的推断，非论文级论证。LRFM 的 RGB 指标在 RE10K 上明显落后（17.53 dB vs DepthSplat 24.61），论文自承 RGB 是 "reported for completeness"。
 - **E3D-Bench 的统一口径无法被独立复核**（仓库确认为空壳，仅 1 条 README.md），且已有第三方（VDA 作者本人）在 issue #2 指出其数字与原论文不符且未获回复。本表引用的每个数字必须区分「论文自报」与「统一 benchmark」两种来源，不得同表并列。
 
 ## Sources
@@ -351,3 +436,7 @@ E3D-Bench（[分析](../../papers/3d-reconstruction/2025-e3d-bench.md)）在统�
 - HD-VGGT analysis note: [`../../papers/3d-reconstruction/2026-hd-vggt.md`](../../papers/3d-reconstruction/2026-hd-vggt.md)；paper（无代码/无项目页）: <https://arxiv.org/abs/2603.27222>
 - Trust3R analysis note: [`../../papers/3d-reconstruction/2026-trust3r.md`](../../papers/3d-reconstruction/2026-trust3r.md)；paper: <https://arxiv.org/abs/2605.19539>
 - E3D-Bench analysis note（评测口径警告来源）: [`../../papers/3d-reconstruction/2025-e3d-bench.md`](../../papers/3d-reconstruction/2025-e3d-bench.md)
+- OmniX analysis note: [`../../papers/3d-reconstruction/2026-omnix.md`](../../papers/3d-reconstruction/2026-omnix.md)；paper: <https://arxiv.org/abs/2607.10840>；GitHub（训练码齐全但无 LICENSE）: <https://github.com/yanqinJiang/OmniX>
+- VidMap analysis note: [`../../papers/3d-reconstruction/2026-vidmap.md`](../../papers/3d-reconstruction/2026-vidmap.md)；paper: <https://arxiv.org/abs/2607.27194>；GitHub（Apache-2.0，README 自承复现与论文不一致）: <https://github.com/cvg/vidmap>
+- VIDAR analysis note: [`../../papers/3d-reconstruction/2026-vidar.md`](../../papers/3d-reconstruction/2026-vidar.md)；paper（无代码、无项目页）: <https://arxiv.org/abs/2607.17171>
+- LRFM analysis note: [`../../papers/3d-reconstruction/2026-latent-riemannian-fm.md`](../../papers/3d-reconstruction/2026-latent-riemannian-fm.md)；paper: <https://arxiv.org/abs/2607.19120>；project page（code 标 coming soon）: <https://lisaweijler.github.io/geometry-grounded-rfm/>

@@ -12,7 +12,7 @@ github: "https://github.com/dtc111111/Reloc-VGGT"
 open_source: false
 license: "CC BY-NC-SA 4.0 (arXiv listing); code/weights license not released"
 training_open_source: false
-oss_last_checked: 2026-07-31  # 复核 dtc111111/Reloc-VGGT：git tree 仅 1 个条目 README.md，正文只有标题行「# Reloc-VGGT」一行，无代码/无 TODO/无 coming-soon 承诺，状态未变（空壳）
+oss_last_checked: 2026-08-03  # 复核 dtc111111/Reloc-VGGT：git tree 仅 1 个条目 README.md，正文只有标题行「# Reloc-VGGT」一行，无代码/无 TODO/无 coming-soon 承诺，状态未变（空壳）
 weights_availability: "unknown；2026-07-31 复核仓库仍为空壳（git tree 只有一个 README.md，正文仅标题一行），无权重、无下载链接、无发布承诺。"
 data_availability: "Training follows Reloc3r-style posed image-pair datasets (~8M posed image pairs per the paper); full training data package is not released by Reloc-VGGT."
 direction: [visual-localization, 3d-reconstruction, robotics-autonomous-driving, evaluation-benchmarks]

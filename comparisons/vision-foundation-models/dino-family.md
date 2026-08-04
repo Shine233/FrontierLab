@@ -1,16 +1,18 @@
 ---
 type: method-comparison
-title: "DINO Family: DINO v1 vs DINOv2 vs DINOv3"
+title: "DINO Family: DINO v1 vs DINOv2 vs DINOv3（附旁支 Franca）"
 direction: [vision-foundation-models, self-supervised-learning, dense-vision]
-methods: [DINO, DINOv2, DINOv3]
+methods: [DINO, DINOv2, DINOv3, Franca]
 status: completed
 confidence: high
-updated: 2026-05-08
+updated: 2026-08-03
 ---
 
-# DINO 家族横向对比：v1 / v2 / v3
+# DINO 家族横向对比：v1 / v2 / v3（附旁支 Franca）
 
 > 证据范围：本对比基于三篇 arXiv 论文、Hugging Face paper metadata 与 facebookresearch 官方 GitHub 仓库 README/file tree。尚未在本仓库独立复跑训练或 benchmark。
+>
+> **2026-08-03 增补 Franca**（[papers/vision-foundation-models/2025-franca.md](../../papers/vision-foundation-models/2025-franca.md)）：它不是 DINO 家族的官方续作，而是「用公开数据重跑 DINOv2 配方 + 两处实质改动」的第三方工作。纳入本文的理由是它提供了两条 DINO 家族自身没给出的诊断证据——**官方 DINOv2 的强度很大程度来自蒸馏**，以及 **DINOv2 的 patch 特征混入了绝对位置信息**。详见第 2 节表后说明。
 
 ## 结论先行
 
@@ -65,24 +67,36 @@ DINOv3：在更大规模下稳住并强化 dense features
 
 ## 2. 一页总表
 
-| 维度 | DINO v1 | DINOv2 | DINOv3 |
-|---|---|---|---|
-| 论文 | Emerging Properties in Self-Supervised Vision Transformers | DINOv2: Learning Robust Visual Features without Supervision | DINOv3 |
-| 年份 | 2021 | 2023/2024 | 2025 |
-| 核心定位 | 发现型 SSL ViT 方法 | 通用自监督视觉 backbone | 大规模 dense vision foundation model |
-| 基本范式 | Self-distillation without labels | DINO + iBOT + KoLeo + curated data + distillation | DINOv2-style scaling + Gram anchoring + high-res adaptation + distillation |
-| 主要输入 | 无标签 ImageNet 图像 | 大规模 curated 图像 LVD-142M | LVD-1689M web 图像 + SAT-493M 卫星图像等 |
-| 代表模型 | ViT-S/8、ViT-S/16、ViT-B | ViT-S/B/L/g/14 | ViT-S/B/L/H+/7B/16、ConvNeXt、satellite variants |
-| 模型规模重点 | 证明 ViT 小 patch 有语义 | ViT-g/14 teacher 约 1B 级，蒸馏小模型 | ViT-7B/16 约 6.7B，蒸馏多尺寸模型 |
-| 关键创新 | EMA teacher、multi-crop、centering/sharpening；发现 attention object masks | LVD-142M 数据 pipeline；DINO+iBOT+KoLeo；大模型训练和蒸馏 | Gram anchoring 保护 patch 相似结构；高分辨率适配；多学生蒸馏 |
-| 主要强项 | 教学清晰、机制可解释、attention 语义涌现 | 工程可用、Apache-2.0、通用 frozen features 强 | Dense/high-res/多任务上限高，覆盖遥感/ConvNeXt/text alignment |
-| 主要短板 | 规模小、现代任务覆盖有限 | 数据不可完整复刻；dense scaling 问题未彻底解决 | License/数据/算力门槛更高 |
-| Git 地址 | <https://github.com/facebookresearch/dino> | <https://github.com/facebookresearch/dinov2> | <https://github.com/facebookresearch/dinov3> |
-| 是否开源 | 是（Apache-2.0） | 是（Apache-2.0） | 是（DINOv3 License，需审查） |
-| 是否开源训练 | 是 | 是（训练代码开源；LVD-142M 不可完整复刻） | 是（训练代码/配置开源；旗舰私有数据不可复刻） |
-| 预训练权重 | 官方下载/torch hub | 官方下载/torch hub/HF 生态 | Meta 下载/HF collection/Transformers/timm，部分需申请 |
-| 训练可复现性 | 中：ImageNet + 多 GPU 可做 | 中低：小/公开数据可复现，大 teacher 不现实 | 低：小实验可做，7B exact setup 不现实 |
-| 推荐用途 | 学原理、做轻量 SSL 复现实验 | 默认视觉 backbone baseline | 高上限 dense backbone / 遥感 / high-res vision |
+| 维度 | DINO v1 | DINOv2 | DINOv3 | Franca（旁支） |
+|---|---|---|---|---|
+| 论文 | Emerging Properties in Self-Supervised Vision Transformers | DINOv2: Learning Robust Visual Features without Supervision | DINOv3 | Franca: Nested Matryoshka Clustering for Scalable Visual Representation Learning |
+| 年份 | 2021 | 2023/2024 | 2025 | 2025 |
+| org | Meta | Meta | Meta | **Valeo + 阿姆斯特丹大学** |
+| 核心定位 | 发现型 SSL ViT 方法 | 通用自监督视觉 backbone | 大规模 dense vision foundation model | **公开数据重跑 DINOv2 配方 + 两处实质改动；卖点是开放性与无需蒸馏** |
+| 基本范式 | Self-distillation without labels | DINO + iBOT + KoLeo + curated data + distillation | DINOv2-style scaling + Gram anchoring + high-res adaptation + distillation | DINOv2 式自蒸馏，但换聚类头（Matryoshka）+ 后处理去位置偏置（RASA），**不做蒸馏** |
+| 主要输入 | 无标签 ImageNet 图 | 大规模 curated 图像 LVD-142M | LVD-1689M web 图像 + SAT-493M 卫星图像等 | **LAION-600M（公开）** / IN-21K |
+| 代表模型 | ViT-S/8、ViT-S/16、ViT-B | ViT-S/B/L/g/14 | ViT-S/B/L/H+/7B/16、ConvNeXt、satellite variants | ViT-B/L/G |
+| 模型规模重点 | 证明 ViT 小 patch 有语义 | ViT-g/14 teacher 约 1B 级，蒸馏小模型 | ViT-7B/16 约 6.7B，蒸馏多尺寸模型 | **全部从头训，无 teacher**；G 约 20K H100-hours |
+| 关键创新 | EMA teacher、multi-crop、centering/sharpening；发现 attention object masks | LVD-142M 数据 pipeline；DINO+iBOT+KoLeo；大模型训练和蒸馏 | Gram anchoring 保护 patch 相似结构；高分辨率适配；多学生蒸馏 | **嵌套 Matryoshka 多头聚类**（沿特征维切 5 个嵌套切片，簇粒度随切片变细）+ **RASA**（线性探出可预测 patch 坐标的二维子空间并减掉，迭代 8-9 次，可折叠进最后一层、**推理零开销**） |
+| 主要强项 | 教学清晰、机制可解释、attention 语义涌现 | 工程可用、Apache-2.0、通用 frozen features 强 | Dense/high-res/多任务上限高，覆盖遥感/ConvNeXt/text alignment | **稠密与无监督任务强**（DAVIS VOS 70.6 vs 官方 DINOv2-B 68.5；TokenCut VOC12 **59.1 vs 48.3**）；训练链条短 |
+| 主要短板 | 规模小、现代任务覆盖有限 | 数据不可完整复刻；dense scaling 问题未彻底解决 | License/数据/算力门槛更高 | **分类上追平不超过**（k-NN 79.5 vs 82.1、IN-val 82.6 vs 84.5）；**权重禁商用**；文本 zero-shot 弱（IN-R 64.3 vs SigLIP 2 的 95.7） |
+| Git 地址 | <https://github.com/facebookresearch/dino> | <https://github.com/facebookresearch/dinov2> | <https://github.com/facebookresearch/dinov3> | <https://github.com/valeoai/Franca> |
+| 是否开源 | 是（Apache-2.0） | 是（Apache-2.0） | 是（DINOv3 License，需审查） | 是（**2026-08-03 复核：279 stars，7.4MB，push 2026-07-31**） |
+| 是否开源训练 | 是 | 是（训练代码开源；LVD-142M 不可完整复刻） | 是（训练代码/配置开源；旗舰私有数据不可复刻） | **是**（含 configs、启动脚本、RASA 训练码、`dataset_prep.md`） |
+| 许可证 | Apache-2.0 | Apache-2.0 | DINOv3 License | ⚠️ **代码 Apache-2.0，但权重是 Research-Only RAIL-AMS 明确禁商用**；数据引 ImageNet 非商用条款 |
+| 预训练权重 | 官方下载/torch hub | 官方下载/torch hub/HF 生态 | Meta 下载/HF collection/Transformers/timm，部分需申请 | 官方发布 |
+| 训练可复现性 | 中：ImageNet + 多 GPU 可做 | 中低：小/公开数据可复现，大 teacher 不现实 | 低：小实验可做，7B exact setup 不现实 | **中：配方可复现，同一份数据拿不到**——`laion/laion-coco` 已重定向到 gated 的 `laion/relaion-coco`，且 LAION 是 URL 列表，链接腐烂后无法拿到同一份 599,187,600 张图 |
+| 推荐用途 | 学原理、做轻量 SSL 复现实验 | 默认视觉 backbone baseline | 高上限 dense backbone / 遥感 / high-res vision | 需要**完全公开的自监督配方**做研究；稠密/无监督任务；**不可用于商用产品** |
+
+**Franca 为什么值得进这张表**（它不是 DINO 家族的官方续作，但对理解这个家族有独立价值）：
+
+它做了一件其他三代都没做的事——**用同一套超参在 IN-21K 上重训了不加蒸馏的 DINOv2-B/L 当 † 基线**。结果是 Franca-B 对 † 基线在 VOC 线性分割 **89.4 vs 86.9**、ADE20K **46.2 vs 41.3**、k-NN 79.5 vs 77.0，而官方（蒸馏自 ViT-G、LVD-142M 预训练的）§ 版 DINOv2-B 是 90.2 / 49.7。
+
+**这组三方对照给出了一个 DINO 家族自己没明说的诊断结论：官方 DINOv2 的强度很大程度来自蒸馏。** 因为 † 版本掉得很明显，而 Franca-B 在**没有 teacher** 的条件下就追到了 § 版附近。这对判断「DINO 家族的代际提升里，方法改进与蒸馏链条各占多少」是直接证据。
+
+另一条独立贡献是**把位置偏置从猜测变成了测量**：Figure 6 把 COCO patch 用 k-means 分到 65k 簇，统计每簇内 patch 二维坐标的熵。DINOv2 有大量**低熵簇**（簇里 patch 都来自固定位置），说明簇分配部分是被**位置**而非语义驱动的；RASA 后训练把熵抬上去。**这是「DINOv2 的 patch 特征混入了绝对位置信息」的直接量化**，任何要在 DINOv2/v3 特征上做几何或匹配任务的人都该知道这一点（对照：[DINOv3-Match](../../papers/image-matching/2026-zeroshot-dinov3-match.md) 的消融里 **w/o debias 最伤**，ScanNet AUC@5° 14.4→6.2 约腰斩，与 Franca 的诊断独立互证）。
+
+跨预训练范式的定位（自蒸馏 vs 联合嵌入预测 vs 生成式 vs 多教师聚合）见 [visual-pretraining-paradigms.md](./visual-pretraining-paradigms.md)。
 
 ## 3. 版本逐个分析
 

@@ -46,7 +46,7 @@ updated: 2026-07-29
 | DreamZero | AgiBot seen task 62.2% average task progress；AgiBot unseen task 39.5%；DROID unseen task 49% task progress / 22.5% success；Flash 1-step 74% vs vanilla 1-step 52% | 高：真实机器人主表、消融和代码/权重较完整 | AgiBot internal data 未公开；真实 rollout 环境不可完全复刻；README 与脚本命名有漂移 |
 | GR00T N1.x | DreamZero 论文中 DROID unseen task 对照：GR00T N1.6 31% task progress / 12.5% success | 中：作为 DreamZero 论文 baseline 有数值 | 需要回到 GR00T 原始材料核验训练数据、模型版本和开源范围 |
 | pi_0.5 | DreamZero 论文中 DROID unseen task 对照：33% task progress / 7.5% success | 中：作为 DreamZero 论文 baseline 有数值 | 需要回到 pi_0.5 原始材料核验具体 checkpoint、数据和评测协议 |
-| V-JEPA 2 | 世界模型/预测表征方向与 robotics 有关联 | 待补 | 尚未在本库建单篇分析，不能和 DreamZero 指标直接等价比较 |
+| [V-JEPA 2](../../papers/vision-foundation-models/2025-vjepa2.md) | 新实验室**零样本**：grasp cup 65%、pick-and-place cup 80%（Octo 对照仅 15%）；仅用 **< 62 小时无标注机器人视频**后训练，encoder 全程冻结 | 中高：有真实机器人主表与 Octo 对照，训练代码与全套 yaml 开源（MIT） | **任务是桌面单物体原子技能**；pick-and-place **依赖人给两张子目标图**；目标只能是图像不能是语言；**相机位置需人工试出**（Figure 16 旋转误差随相机角度近似线性）。与 DreamZero 的 AgiBot / DROID 协议不同，指标不可等价比较 |
 | Genie / video world models | 可交互视频世界建模思想与 DreamZero 有方法关联 | 待补 | 多数不是直接机器人 action policy，需要拆具体论文和任务 |
 | X-Foresight | 自动驾驶 predictive world model 报告 collision rate 0.228% -> 0.191% | 高：原论文有规划/渲染表格 | 内部数据、代码、权重未公开；任务域和机器人 manipulation 不同 |
 
@@ -70,7 +70,8 @@ updated: 2026-07-29
 
 ## 后续待补
 
-- [ ] 为 GR00T N1.x、pi_0.5、V-JEPA 2 分别建立单篇分析，核验开源训练、权重、license 和原始指标。
+- [x] **V-JEPA 2 已建档**（2026-08-03）：[papers/vision-foundation-models/2025-vjepa2.md](../../papers/vision-foundation-models/2025-vjepa2.md)，448 行。开源状态复核：MIT、4424 stars、`app/vjepa` / `app/vjepa_2_1` / `app/vjepa_droid` 三套训练入口 + 全套 pretrain/cooldown yaml，**训练与推理均开源，本仓最好一档**。预训练范式侧的横向定位见 [visual-pretraining-paradigms.md](../vision-foundation-models/visual-pretraining-paradigms.md)。
+- [ ] 为 GR00T N1.x、pi_0.5 分别建立单篇分析，核验开源训练、权重、license 和原始指标。
 - [ ] 建立 DreamZero-DROID 复现记录：环境、checkpoint、WebSocket inference、sim/API sanity check、训练脚本最小步数。
 - [ ] 把 OpenVLA、RDT、Diffusion Policy、Octo 等机器人策略 baseline 纳入同一张更完整的 robot policy 表。
 - [ ] 单独做 DreamZero license audit：代码、DROID weights、AgiBot weights、DROID data、Wan base weights 的组合使用边界。

@@ -12,8 +12,8 @@ github: "https://github.com/facebookresearch/vggt-omega"
 project_page: "https://vggt-omega.github.io/"
 open_source: true
 license: "FAIR Noncommercial Research License"
-training_open_source: "\\"
-oss_last_checked: 2026-07-29
+training_open_source: "false"  # 2026-08-03 复核：facebookresearch/vggt-omega，分支 main，3821 stars，40.6MB，push 2026-07-15。**36 blob 内无任何 train 脚本**——仅推理与权重。故 training_open_source=false（此前占位 "\\"）。API license NOASSERTION，有 LICENSE 文件需自行核对条款
+oss_last_checked: 2026-08-03
 weights_availability: "Hugging Face facebook/VGGT-Omega gated access; README lists VGGT-Omega-1B-512 and VGGT-Omega-1B-256-Text-Alignment checkpoints."
 data_availability: "Training data is not fully public: paper uses many public datasets plus internal synthetic/real/video collections and an internal 40M-video annotation/self-supervision pipeline."
 direction: [3d-reconstruction, dense-vision, robotics-autonomous-driving, evaluation-benchmarks, vision-foundation-models]

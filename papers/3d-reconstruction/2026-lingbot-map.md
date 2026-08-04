@@ -12,8 +12,8 @@ github: "https://github.com/robbyant/lingbot-map"
 project_page: "https://technology.robbyant.com/lingbot-map"
 open_source: true
 license: "Apache-2.0"
-training_open_source: "\\"
-oss_last_checked: 2026-07-29
+training_open_source: "false"  # 2026-08-03 复核：robbyant/lingbot-map，分支 main，Apache-2.0，**16091 stars**、357.8MB、1027 blob，push 2026-07-23——本仓记录的最大仓库。**但 1027 blob 内无任何 train 脚本**，仅推理与部署。故 training_open_source=false（此前占位 "\\"）
+oss_last_checked: 2026-08-03
 direction: [3d-reconstruction, robotics-autonomous-driving]
 method_family: [streaming-3d-reconstruction, feed-forward-3d-foundation-model, geometric-context-attention]
 tasks: [streaming-3d-reconstruction, camera-pose-estimation, dense-depth-estimation, point-cloud-reconstruction]

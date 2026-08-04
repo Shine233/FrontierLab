@@ -14,6 +14,14 @@
 | Streaming 3D Reconstruction 方法对比 | 3d-reconstruction / robotics-autonomous-driving | LingBot-Map / Stream3R / Wint3R / TTT3R / CUT3R / InfiniteVGGT | initial-completed | [`comparisons/3d-reconstruction/streaming-3d-reconstruction.md`](../comparisons/3d-reconstruction/streaming-3d-reconstruction.md) | LingBot-Map 是当前长视频 streaming 3D reconstruction 主候选；GCA 在 Oxford Spires dense 和多数据集 pose/reconstruction 上显著优于 streaming baselines，但训练/eval benchmark 尚未开源。 |
 | XPeng X 系列自动驾驶世界模型横向对比 | world-models / robotics-autonomous-driving / generation-diffusion / efficient-training-inference | X-World / X-Cache / X-Foresight / Xiaomi Auto World Model | initial-completed | [`comparisons/world-models/xpeng-x-series-world-models.md`](../comparisons/world-models/xpeng-x-series-world-models.md) | X-World 是可控 7 相机闭环仿真器；X-Cache 是 few-step AR DiT 推理加速层；X-Foresight 把预测式世界模型接入 VLA/LDM；三者目前均无公开代码/权重/数据。 |
 | Robot WAM / video-diffusion robot policies 横向对比 | world-models / robotics-autonomous-driving / generation-diffusion / evaluation-benchmarks | DreamZero / GR00T N1.x / pi_0 / pi_0.5 / V-JEPA 2 / Genie / X-Foresight | initial-completed | [`comparisons/world-models/robot-world-action-models.md`](../comparisons/world-models/robot-world-action-models.md) | DreamZero 是当前最可优先复现的 robot WAM 路线；它公开代码、权重、DROID 数据与训练脚本，但 AgiBot 主数据和真实机器人环境不可完整复刻。 |
+| 驾驶世界模型的三种目标 | world-models / robotics-autonomous-driving / generation-diffusion | Epona / World4Drive / GeoDrive / Vista / DrivingWorld / LAW | initial-completed | [`comparisons/world-models/driving-world-model-objectives.md`](../comparisons/world-models/driving-world-model-objectives.md) | 「世界模型」一词已坍缩：Epona 是生成器+规划器（MIT 全开），World4Drive 是不解码像素的评分器（Apache-2.0 全开），GeoDrive 是不做规划的可控编辑器（空壳仓库）。放同一榜单排序无意义，先看输入→输出方向。 |
+| 图像匹配的三条正交轴线 | image-matching / vision-foundation-models / 3d-reconstruction | MV-RoMa / VMatcher / DINOv3-Match / RoMa / ELoFTR / LightGlue / MASt3R | initial-completed | [`comparisons/image-matching/multiview-efficiency-zeroshot-axes.md`](../comparisons/image-matching/multiview-efficiency-zeroshot-axes.md) | 三篇各推一根不同的轴：视图数（MV-RoMa，+0.54 换 completeness 掉到 65%）、算子（VMatcher，Mamba 混合省 34% 时间且 MIT 可复现）、特征来源（DINOv3-Match，m-to-m 全胜但空壳仓库）。唯一工程可用的是 VMatcher。 |
+| 视觉预训练范式对比 | vision-foundation-models / self-supervised-learning / dense-vision | DINOv3 / Franca / V-JEPA 2 / GenCeption / C-RADIOv4 / VideoMAE V2 / SigLIP 2 | initial-completed | [`comparisons/vision-foundation-models/visual-pretraining-paradigms.md`](../comparisons/vision-foundation-models/visual-pretraining-paradigms.md) | 比的是预训练目标不是模型：自蒸馏仍是稠密任务事实基线，生成式在同源对照下几何最好（AbsRel 0.122 vs V-JEPA 2 的 0.281）但代码不存在，多教师聚合的价值在部署经济性（1/10.6 参数打到教师 98.7%）。 |
+| 3D 重建方向判断沉淀 | 3d-reconstruction | 48 篇的跨论文判断（10 节） | living | [`comparisons/3d-reconstruction/insights.md`](../comparisons/3d-reconstruction/insights.md) | 一致性是分尺度的（表示层 vs 优化层，ETH3D 差 2× 但 TUM ATE 相同）；短板在全局组织不在网络能力，三个独立来源收敛且都不需要更强的网络。 |
+| 图像匹配方向判断沉淀 | image-matching | 8 篇的跨论文判断（10 节） | living | [`comparisons/image-matching/insights.md`](../comparisons/image-matching/insights.md) | 成对匹配器质量仍是整条链路瓶颈（架构改动换 +0.54，换匹配器换 12+ 点）；泛化与 in-domain 精度可交易，METU-CC 上差 46×；本方向最大隐性坑是协议不统一。 |
+| 世界模型方向判断沉淀 | world-models | 12 篇的跨论文判断（11 节） | living | [`comparisons/world-models/insights.md`](../comparisons/world-models/insights.md) | 术语已坍缩，读之前先问输入→输出方向；世界模型帮规划只有 Epona 一处干净量化（PDMS 86.2→78.1）；FID/FVD 跨表作废（同一 Vista 被报成 6.9/8.35/6.6）。 |
+| 视觉基础模型方向判断沉淀 | vision-foundation-models | 7 篇的跨论文判断（10 节） | living | [`comparisons/vision-foundation-models/insights.md`](../comparisons/vision-foundation-models/insights.md) | 同一设计特性被相反估值（「丢弃不可预测细节」在 V-JEPA 2 是优点、在 GenCeption 是缺陷）；DINOv2 的强度很大程度来自蒸馏，读到「DINOv2 很强」先问用的是蒸馏版还是自训版。 |
+| 视觉重定位方向判断沉淀 | visual-localization | 5 篇的跨论文判断（8 节） | living | [`comparisons/visual-localization/insights.md`](../comparisons/visual-localization/insights.md) | 「地图是什么」决定建图成本/精度上限/失败模式，含两条负面推荐；中位误差与阈值精度度量不同的东西（中位 0.17m 全胜但 10cm 阈值反而落后），必须两个都报。 |
 
 ## 新增对比时的最小信息
 
@@ -25,12 +33,20 @@
 <!-- AUTO:start -->
 ## 对比报告清单
 - [comparisons/3d-reconstruction/development-survey.md](../comparisons/3d-reconstruction/development-survey.md)
+- [comparisons/3d-reconstruction/insights.md](../comparisons/3d-reconstruction/insights.md)
 - [comparisons/3d-reconstruction/scene-representation-paradigms.md](../comparisons/3d-reconstruction/scene-representation-paradigms.md)
 - [comparisons/3d-reconstruction/streaming-3d-reconstruction.md](../comparisons/3d-reconstruction/streaming-3d-reconstruction.md)
 - [comparisons/3d-reconstruction/visual-geometry-foundation-models.md](../comparisons/3d-reconstruction/visual-geometry-foundation-models.md)
 - [comparisons/image-matching/image-matching-methods.md](../comparisons/image-matching/image-matching-methods.md)
+- [comparisons/image-matching/insights.md](../comparisons/image-matching/insights.md)
+- [comparisons/image-matching/multiview-efficiency-zeroshot-axes.md](../comparisons/image-matching/multiview-efficiency-zeroshot-axes.md)
 - [comparisons/vision-foundation-models/dino-family.md](../comparisons/vision-foundation-models/dino-family.md)
+- [comparisons/vision-foundation-models/insights.md](../comparisons/vision-foundation-models/insights.md)
+- [comparisons/vision-foundation-models/visual-pretraining-paradigms.md](../comparisons/vision-foundation-models/visual-pretraining-paradigms.md)
 - [comparisons/visual-localization/feed-forward-visual-relocalization.md](../comparisons/visual-localization/feed-forward-visual-relocalization.md)
+- [comparisons/visual-localization/insights.md](../comparisons/visual-localization/insights.md)
+- [comparisons/world-models/driving-world-model-objectives.md](../comparisons/world-models/driving-world-model-objectives.md)
+- [comparisons/world-models/insights.md](../comparisons/world-models/insights.md)
 - [comparisons/world-models/robot-world-action-models.md](../comparisons/world-models/robot-world-action-models.md)
 - [comparisons/world-models/xpeng-x-series-world-models.md](../comparisons/world-models/xpeng-x-series-world-models.md)
 <!-- AUTO:end -->

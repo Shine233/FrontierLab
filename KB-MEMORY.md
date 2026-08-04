@@ -12,6 +12,34 @@
 - **分析新论文必做横向对比判断**（paper-read SOP 步骤 7）：查同方向相似论文，决定纳入现有对比 / 新建对比 / 暂记待攒；正文「## 6.」不留空。
 - **分析新论文必挂前置知识**（paper-read SOP 步骤 4b）：frontmatter 填 `prerequisites: [doc#anchor]`，正文「## 前置知识」每条说明「这篇哪里用到它」。可选锚点见 `indices/prerequisites.md`；`build_indices.py` 校验锚点，**引用错误 exit 1**。
 
+## 方向判断在哪里（2026-08-04 迁出）
+
+**方向性判断不再写在本文件**，改为每方向一个 `comparisons/<direction>/insights.md`（`type: direction-insights`）。它们与该目录的 comparison 文件同级：comparison 存「谁和谁怎么比、数字是多少」，insights 存「从这些数字里得出的、跨论文成立的判断」，每条判断指回 comparison 的 §x 并标注证据强度（论文级对照 / 机制推断）。
+
+| 方向 | insights | 当前最重要的判断（一句话）|
+|---|---|---|
+| 3d-reconstruction | [insights.md](comparisons/3d-reconstruction/insights.md) | 一致性是分尺度的；短板在全局组织不在网络 |
+| image-matching | [insights.md](comparisons/image-matching/insights.md) | 成对匹配器质量仍是整条链路瓶颈；泛化与 in-domain 精度可交易 |
+| world-models | [insights.md](comparisons/world-models/insights.md) | 「世界模型」一词已坍缩，先定位输入输出方向 |
+| vision-foundation-models | [insights.md](comparisons/vision-foundation-models/insights.md) | 同一设计特性会被相反估值，取决于下游任务 |
+| visual-localization | [insights.md](comparisons/visual-localization/insights.md) | 「地图是什么」决定建图成本/精度上限/失败模式 |
+
+**本文件此后只留跨方向的工作方法**（见「跨方向工作方法」节）与项目状态（入库批次、缺口、待办、流程决策）。新得到一条判断时：属于某个方向 → 写进那个 insights.md；跨方向可复用的核查/读表手法 → 写进本文件或对应 skill。
+
+## 跨方向工作方法
+
+这些手法与具体方向无关，任何方向的阅读与核实都适用。**成文的完整 SOP 在 skill 里**（`open-source-tracking` / `frontier-tracking` / `deep-analysis`），这里只留 skill 里没有的判断。
+
+- **要下「零开源」结论必须走四路核法**（单查 arXiv 不足）：arXiv **各版本** Comments → HTML 全文含**脚注/致谢/结论** → `curl "https://api.github.com/search/repositories?q=<名>"` 看 `total_count`（**`total_count: 0` 才是有力否证**）→ 猜几个作者/机构 owner 拉 `raw.githubusercontent.com/.../README.md` 看是否 404。实例：HD-VGGT 四路全空。完整版已入 `open-source-tracking` skill。
+- **反向也成立：官方源全无标注就是有力否证，不必悬着标「待核验」。** MUSt3R 的 Highlight 状态即据此定为普通 accept（arXiv comments 只有 "Accepted at CVPR 2025"，官方 README bibtex 与 CVF 页面均无标注）。
+- **奖项必须读会议官方 awards 页**，arXiv comments 不含 venue 时只查 arXiv 无法确认。且 **agent 报的奖项级别也要回官方名单对一遍再进 frontmatter** —— 这一条纠出过会议审计报告把 MASt3R-SLAM 误标为 CVPR 2026 best-paper-honorable（实为 CVPR 2025 Highlight + Best Demo HM）。
+- **不要凭记忆猜 arXiv id。** 猜过 4 个（2602.03649 / 2601.10510 / 2604.05737 / 2606.17217），`curl` 回来全是无关论文（Ta2O5 相图、编码缓存、PLACES workshop、电力系统随机分配）。正确做法：grep 扫描报告里的标题拿真 id，再用 `citation_title`/`citation_date` meta 标签与 Comments 核。**假 id 进 frontmatter 会污染差分机制。**
+- **论文没给的超参先翻官方 config，比标「待核验」有用。** MASt3R-SLAM 正文只写 $\lVert\cdot\rVert\_\rho$ 泛指鲁棒核不给阈值，从官方 `config/base.yaml` 拿到 `huber: 1.345`、`Q_conf: 1.5`、`sigma_ray: 0.003`。
+- **散文数字与表格对不上就是信号。** VIDAR 摘要/正文/结论三处宣传的 headline 0.676 在任何表格里都不存在，且与无位姿基线 0.661 几乎重合 → 由此推断出真贡献的位置。
+- **跨论文引用数字必须标来源（自报 / 某篇复算 / 统一 benchmark），三者不可同表并列；量级差距可信，个位数差距不可比。** 这条在四个方向各自都撞到实例（各方向 insights 里有具体案例），是本仓最高频的读表规则。
+- **`license.spdx_id` 单独看会误导** —— 它只报代码许可，权重可能另有一份更严的（Franca 徽章 Apache-2.0 但 `LICENSE_MODEL` 是 Research-Only RAIL-AMS 禁商用）；反过来**无 LICENSE ≠ 宽松**（作者保留全部权利，比 CC BY-NC 更严）。核仓库时必须查有没有第二份许可文件。
+- **工具坑**：未认证 GitHub API 限额 60 次/小时，批量核实很容易打满。fallback 用 WebFetch 看渲染页（能拿文件树/README/TODO，但**版本号之类细节会读错**）。查版本/tag 优先 `git ls-remote --tags --refs <url>`，不吃 API 限额。
+
 ## 各方向缺口
 - multimodal-learning / reasoning-agents：暂无论文，学习路线待方向有内容再建。
 - 3d-reconstruction：历史脉络见 comparisons/3d-reconstruction/development-survey.md（2000-2026 全景）。
@@ -27,28 +55,32 @@
     - **公式细节补法**：MASt3R-SLAM 正文只写 $\lVert\cdot\rVert\_\rho$ 泛指鲁棒核、不给阈值，agent 据此标了「待核验」。从**官方 `config/base.yaml`** 拿到实证值 `huber: 1.345`（标准 Huber-1.345）、`Q_conf: 1.5`（即 $q\_{\min}$ ）、`sigma_ray: 0.003`。**论文没给的超参先翻官方 config，比标待核验有用**。
   - **+12 篇（2026-08-03，综述/评测 2 + 3D 主线 10）**：R³、Trust3R、AMB3R、StreamVGGT、Dens3R、4D-LRM、E3D-Bench、前馈 3D 综述、Glob3R、HD-VGGT、IGGT4D、VGGT-World。本方向独立分析共 44 篇，全仓 61 篇（未开源 17 / 仅推理 12 / 训练开源 32）。
     - **对比处置**：全部并入 4 个 3d-reconstruction 对比文件，新增 5 个小节。`visual-geometry-foundation-models.md` +§3.10（AMB3R vs Glob3R：表示层 vs 优化层）、+§3.11（Dens3R/HD-VGGT/Trust3R 三个正交增量）、+§3.12（E3D-Bench 评测口径警告）、+§3.13（VGGT-World 声明为边界，不并入总表）。`streaming-3d-reconstruction.md` +§4.6（StreamVGGT vs STream3R 命名易混）、+§4.7（流式四个机制轴），并把 StreamVGGT 从「消融/历史 baseline」提为独立推荐档。`scene-representation-paradigms.md` +§3.5（4D-LRM 第四种范式：前馈 + 可渲染表示）。`development-survey.md` 修时间轴错误 + 重写 §4/§5。
-    - **本批最有价值的结论——「一致性是分尺度的」**：AMB3R 与 Glob3R 摘要都说「给前馈模型加后端」，但 AMB3R 加在**表示层**（稀疏体素离散化 + 同体素特征强制平均，一致性成为硬约束），Glob3R 加在**优化层**（前馈匹配头 + 经典 BA）。两组数字合读才成立：ETH3D RTA@1 35.55 vs 73.27（差 2× 以上），但 TUM ATE 3.2 vs 3.2 cm 完全相同。机制解释是体素聚合的**精度地板就是体素边长**——粗尺度矛盾能抹掉且代价极小（一次前馈），亚度级误差它根本不表达。**推论**：粗尺度一致性在表示层最便宜，细尺度目前只有优化层给得出。两篇互不引用，也都没做「体素初值 + 轻量 BA 精化」的级联——这是一个明确的公开空白。注：两篇未互为 baseline，协议是否一致未核，此论是机制推断非论文级对照。
-    - **⚠️ 时间轴错误已修（development-survey）**：本页此前把「前馈范式」起点定在 2023 DUSt3R，**错了**。按「一次前向、跨场景泛化」的定义 PixelNeRF（2021）已满足，综述定在约 2020。DUSt3R 的正确定位是「前馈 + pointmap + 无位姿」这一支的起点。缺的不是一两篇而是**整段 2020–2022 前馈史**（PixelNeRF / LRM / MVSNeRF / SRT）。
-    - **⚠️ 跨篇数据完整性问题（E3D-Bench 发现，影响已有分析）**：该 benchmark 的统一口径数字与各方法自报数字**不可混用**。硬证据是其 issue #2 —— Video Depth Anything 作者本人指出 benchmark 中 VDA 数字与原论文不符并主动提供官方评测脚本，**至今无回复**；且 VDA 的 TUM-Dyn 行 AbsRel 1.101 却 δ<1.25 = 89.0，数学上很难共存。**待办：回查本仓已有 VGGT / CUT3R / Fast3R 分析里数字的来源出处**（论文自报 vs 引自 benchmark），确认无混用。
-    - **四个 README-only 空壳仓库**（「有仓库链接 ≠ 已开源」的具体实例）：E3D-Bench（`git/trees/main?recursive=1` 返回 `truncated: false` **仅 1 条 README.md**，1354 B，论文两次承诺全量发布未兑现）、Glob3R（仅 2399 B README，BibTeX 作者仍写 `Anonymous Authors`，**训练码甚至不在 TODO 承诺范围内**）、IGGT4D（项目页 Code/Checkpoint/Dataset 按钮是**无 URL 的占位符**，自建 InsScene4D-147K 亦未发布）、Reloc-VGGT（正文仅标题一行）。
-    - **两个反向发现**：VGGT-World 的开源结论与骨架初判**相反**——论文正文/脚注/摘要页均无代码链接，但 GitHub 搜索定位到官方仓库 `SimonSun0810/VGGT-World`（创建于论文提交同日，README 作者与 BibTeX 吻合），含完整两阶段训练 + 4 个 eval 脚本 + OneDrive 权重 → 改判 `open_source: true`；但 yaml 引用的 `data` 包在仓库中不存在（已 404 核实）→ **训练开箱不可跑**。AMB3R 反向：`LICENSE`/`LICENSE.md`/`LICENSE.txt`/`NOTICE` **全部 404**，按默认版权作者保留全部权利，比 CC BY-NC 更严。
-    - **Dens3R 两处影响复现的冲突**：(a) 许可证冲突——仓库 LICENSE 正文 CC BY-NC-SA 4.0（继承 croco/dust3r/mast3r）vs ModelScope 模型页标 Apache-2.0，按更严一侧处理；(b) **权重分叉论文未提**——`unify.pth`(2.38 GB) 是无内部数据版，`normal.pth`(1.75 GB) 才对应论文法向指标，**用 unify.pth 复现 Tab. 1/6 不会对上**。另 venue 三方冲突未定（arXiv 无 Comments / README BibTeX 写 ICLR 2026 / ar5iv 渲染 ACM 模板），slug 与 `venue: arXiv` 暂不动。
-    - **两处「声称硬度 ≠ 实现硬度」**：Dens3R 的「内在一致性」拆成四条通路后只有**深度—点图是硬约束**（结构上无独立深度头，`pre_depth = points_3d[..., -1]`），法向/匹配三条都是软耦合（其中法向损失权重仅 0.1）。IGGT4D 的「实例与几何协同」实为**几何单向支撑实例**——论文**没有**做去掉实例损失看几何的消融，且训练是 6 epoch 纯几何 → 9 epoch 联合、实例分支 lr 为几何的 20×，语义上在保护几何；实例真正帮到几何是在离线数据管线（动态掩膜剔除后 TSDF），不在网络里。**读这类论文默认要查这一点**。
-    - **本仓谱系断裂（两篇独立诊断一致）**：P0 = **Splatt3R / NoPoSplat**（pointmap 线与 3DGS 线之间的缝，缺它已入库的 HunyuanWorld-Mirror 与 4D-LRM 都挂不上根）、**GS-LRM**（4D-LRM 直接前身）、**GLOMAP**（VGFM §3.10 讨论经典后端时无处可指）。P1 = PixelNeRF/LRM/MVSNeRF（前馈 NeRF 根，LRM 同时是 4D-LRM 的根）、PixelSplat/MVSplat/AnySplat、IGGT(2510.22706)、4D-GS、VGGT4D/AnyUp/MoGe-2。P2 = 3D-free 分支与 mesh/SDF/occupancy —— **建议声明为范围边界，不留成无限欠账**。
-    - **优先级最高的自建实验**：给现成前馈模型（VGGT/DA3）接 GLOMAP 或 Instant-SfM 后端，测位姿提升与代价。**无需训练**，结论跨论文通用，同时填 Glob3R 空壳留下的空白并验证 §3.10 的级联假设前半段。
+    - **本批的判断已迁出**至 [3d-reconstruction/insights.md](comparisons/3d-reconstruction/insights.md)：一致性分尺度（§1）、声称硬度 ≠ 实现硬度（§4）、E3D-Bench 口径不可混用（§7，含「回查 VGGT/CUT3R/Fast3R 数字来源」的待办）、四个空壳仓库与两个反向发现（§8）、谱系断裂 P0/P1/P2 与时间轴修正（§9）、优先实验（§10）。
+    - **Dens3R 的 venue 三方冲突未定**（arXiv 无 Comments / README BibTeX 写 ICLR 2026 / ar5iv 渲染 ACM 模板），slug 与 `venue: arXiv` 暂不动。（该篇的许可证冲突与权重分叉陷阱见 insights §8。）
+  - **+4 篇（2026-08-03 第二批，3D 主线）**：OmniX（2026-omnix，ECCV 2026，建在 DA3 上做稠密 4D 轨迹）、LRFM（2026-latent-riemannian-fm，冻结 VGGT latent 上做黎曼流匹配）、VIDAR（2026-vidar，VIO 度量尺度 + DA3 稠密几何的零训练集成）、VidMap（2026-vidmap，非因果视频 SfM，零可学习参数）。本方向独立分析共 48 篇，全仓 **77 篇（未开源 24 / 仅推理 13 / 训练开源 40）**。
+    - **对比处置**：全部并入 `visual-geometry-foundation-models.md`（442 行），新增 §3.8.1（OmniX 与 D4RT 同列 4D 分支）、§3.8.2（VidMap + VIDAR 的「不训练」分支），LRFM 并入既有 §3.13 边界节与 VGGT-World 并列；VidMap 另进 `streaming-3d-reconstruction.md` 新增 §4.8（作为**边界与反例**，非因果却打赢该表三个方法）。四篇正文 §6 均加了反向定位段。
+    - **本批的判断已迁出**至 [3d-reconstruction/insights.md](comparisons/3d-reconstruction/insights.md)：query 间自注意力冗余而交叉注意力是承重墙（§3，OmniX 与 D4RT 独立同向）、「不训练」是正当贡献形式且短板在全局组织（§2）、LRFM↔VGGT-World 的超球面流形证据链（§6）、VidMap「代码可跑但对不上论文」（§8）、优先实验（§10）。
+    - **两篇的可信度分层要记在本文件**（属于读表纪律而非方向判断）：**OmniX 三项风险** —— 259 blob 无 LICENSE；显存 21999 MB 全表最高（St4RTrack 的 6.7 倍）且 $T^2$ 输出规模随帧数二次增长，32 帧泛化只有声明无数据；训练数据源各方法完全不同 + data scaling 陡峭（2.8K→13.9K 场景 APD3D +34%）使**架构贡献与数据贡献无法分离**；且未公开是否冻结 DA3 主干 / 用哪个尺寸 checkpoint，直接决定 568.7M 对应哪个配置。**VIDAR 两类结论差一档不可混引** —— 尺度结论硬（ $\lvert \ln s \rvert$ 0.458→0.009 跨序列一致）；**F-score 结论脆**：Table II 逐序列看 VIO 只在 `V1_02` 压倒性胜出（0.528 vs 0.025，基线近乎崩掉），其余 4 条可比序列全部不如无位姿基线，且表注明写 `V2_02` 被排除在 VIO 均值外 ⇒ **三列均值严格不可比**。
   - beginner 前置知识地图：learning/3d-reconstruction-prerequisites.md。**2026-07-31 重构**：概念正文外迁到 learning/basics-*.md，本文只做编排（读序图 + 每概念一行「在这个方向里为什么需要」+ 链接 + 5 步最短路径），380 行压到 ~135 行。自绘配图仍在 assets/learning/3d-reconstruction-prereq/（脚本 scripts/gen_prereq_figs.py），图注引用路径随正文迁到 basics-3d-geometry.md 与 basics-deep-learning.md，因两者同在 learning/ 下故相对路径不变。
 - world-models：X-Mind（2026-x-mind，小鹏 X- 系列，arXiv 2606.28758）已入库并纳入 xpeng-x-series-world-models.md 对比。注意 arXiv 2604.20289 是 X-Cache（已在 efficient-training-inference），非新论文。
+- image-matching / visual-localization / vision-foundation-models / world-models（2026-08-03 第二批共 12 篇 + 3 个新对比）：
+  - **新建 3 个对比文件**：`comparisons/image-matching/multiview-efficiency-zeroshot-axes.md`（225 行，MV-RoMa / VMatcher / DINOv3-Match 按**三条正交轴**组织——视图数量 / 算子 / 特征与关联方式，不做排名，与既有 `image-matching-methods.md` 互补）、`comparisons/world-models/driving-world-model-objectives.md`（174 行，围绕「术语坍缩」——"world model" 实指生成器+规划器 / 打分器 / 可控编辑器三种不同东西）、`comparisons/vision-foundation-models/visual-pretraining-paradigms.md`（166 行，五种预训练范式）。另更新 `dino-family.md`（204→218 行，补 Franca）与 `robot-world-action-models.md`（补 V-JEPA 2 实证数字，替掉「待补」占位）。
+  - **本批的判断已迁出**至三个 insights：
+    - [vision-foundation-models/insights.md](comparisons/vision-foundation-models/insights.md) —— GenCeption Table 2 唯一受控跨范式对照 + 「同性质相反估值」读法（§1）、官方 DINOv2 强度很大程度来自蒸馏（§2）、DINOv2/v3 patch 特征混入位置信息（§3，Franca 熵测量 × DINOv3-Match 消融双源）、同参数量对照的价值与边界（§4）、GenCeption 强主张不成立（§5）、许可证与「全开源」名实（§6）。
+    - [image-matching/insights.md](comparisons/image-matching/insights.md) —— 成对匹配器仍是瓶颈（§1）、泛化与 in-domain 可交易（§2）、协议不统一的实例全表（§4，含 VMatcher ScanNet 25.0 也是零样本这条原创辨析）、可当设计缺省的三条机制洞察（§5）。
+    - [world-models/insights.md](comparisons/world-models/insights.md) —— 术语坍缩（§1）、世界模型帮规划的唯一干净量化（§2）、几何先验显式 vs 隐式注入（§4）、FID/FVD 跨表作废（§5）。
 - 其余方向缺口随阅读补充。
 
 ## 未完成意图
 - 复现 planned 列表见 indices/directions.md 各方向「复现状态」。
 
 ## 跟踪基础设施（2026-07-23 新增）
-- **开源跟踪**：skill `open-source-tracking` + `scripts/scan_open_source.py`。从 frontmatter 的 open_source/training_open_source 分三档（未开源/仅推理/训练开源）写 `indices/open-source.md`；`--stale` 按 `oss_last_checked`（可选 frontmatter 字段）陈旧度列出待重审。每次被问到未开源论文时重新核实 GitHub/Releases，状态变了就回填 frontmatter + oss_last_checked。当前 **61 篇：未开源 17 / 仅推理 12 / 训练开源 32**（2026-08-03，12 篇批次并入后）。
+- **开源跟踪**：skill `open-source-tracking` + `scripts/scan_open_source.py`。从 frontmatter 的 open_source/training_open_source 分三档（未开源/仅推理/训练开源）写 `indices/open-source.md`；`--stale` 按 `oss_last_checked`（可选 frontmatter 字段）陈旧度列出待重审。每次被问到未开源论文时重新核实 GitHub/Releases，状态变了就回填 frontmatter + oss_last_checked。当前 **77 篇：未开源 24 / 仅推理 13 / 训练开源 40**（2026-08-03，两批共 16 篇并入 + 10 篇占位值定性后）。
   - **`--stale` 加了 90 天阈值（2026-07-29）**：原实现只按 `oss_last_checked` 排序、不过滤，清单恒等于「全部 22 篇非训练开源论文」，刚核完的也在列，起不到筛选作用。现默认只列超 90 天或缺失的；`--max-age=all` 看全部，`--max-age=<n>` 自定义。**核验本次回填要用 `--max-age=all | grep <日期>`**（默认视图里刚核的会被正确过滤掉）。踩过的坑：`(_age_days(...) or 10**9)` 在 age=0（当天核实）时被短路成「从未核实」，已改成显式 `is None` 判断，并在 `tests/test_scan_open_source.py` 钉住（新增 6 个测试，共 22 passed）。
   - **全量重审 2026-07-29（18 篇 `never` → 全部回填）**：档位**无一变化**，46 篇分布仍是 11/10/25。逐篇核到的事实：LingBot-Map 有 benchmark/preprocess 但确无训练代码，README 只承诺"更强模型 coming soon"；LoMa README checklist「Provide training code」「Merge training code into main」仍未勾（frontmatter 记 false 正确）；VGGT-Ω 仅 `examples/`+`vggt_omega/`，权重 HF gated 需申请审批；WinT3R TODO 三项（点云位姿估计/评测/训练代码）全未勾；OmniVGGT 的 README TODO 反而**滞后于仓库实况**（`train_omnivggt.py` 已在，TODO 仍标未发布，故 partial 判断正确）；DA3 仓库确为 inference-only，权重分档许可（Base/Small/Metric Apache-2.0，Giant/Large/Nested CC BY-NC 4.0）；MegaSaM 依赖外部 DepthAnything + RAFT 权重，无训练代码；TTT3R 仅 demo/eval，复用 CUT3R 权重；LightGlue 训练代码在同组织独立仓库 `cvg/glue-factory`（正文早已写明，`"\\"` 判断留）；COLMAP 现行版本 **4.1.1**（已从 3.x 大版本跃迁）；PCL `gpu/kinfu` 与 `kinfu_large_scale` 仍在 master；X 系列四篇 + 小米一篇项目页均**无任何代码/权重入口**，且 **X-Mind 项目页 `x-mind.github.io` 已 404**（frontmatter 行尾注明）。
   - **工具坑**：未认证 GitHub API 限额 60 次/小时，批量核实（每篇 1-2 次调用）很容易打满，之后一小时内全部返回 `API rate limit exceeded`。fallback：WebFetch 看渲染页（能拿文件树/README/TODO，但**版本号之类细节会读错**——COLMAP 那次我先怀疑 WebFetch 报的 4.1，实际用 `git ls-remote --tags` 核准确实是 4.1.1，是我的先验过时）。查版本/tag 优先 `git ls-remote --tags --refs <url>`，不吃 API 限额。
   - **重审记录 2026-07-31**（5 篇最老记录 + 5 篇 X 系列，8 篇 `oss_last_checked` 推进到 2026-07-31）：**1 篇记录确实过期已改**——Reloc-VGGT 的 `weights_availability` 还写着 "as of 2026-06-04" 且早于「确认空壳」这个结论，已同时改 `oss_last_checked` 与 `weights_availability`（git tree 仅 1 条 README.md，正文只有标题一行「# Reloc-VGGT」，无代码/无 TODO/无 coming-soon 承诺）。其余状态未变：MoGe-3（README 第 50 行仍写 coming soon，权重表 vitg/vitl 仍标 coming soon）、MAGiSt3R（项目页仍只有 coming soon，页内 GitHub 链接全是模板/他人项目 nerfies、GO-SLAM）、D4RT（arXiv 摘要页只有项目页，页内唯一 github 链接是 antimatter15/splat 查看器；`Kevin-thu/D4RT` raw README 404）、X 系列 5 篇（arXiv 摘要页仍无仓库/项目页/release 承诺）。**尚有 16 篇停在 `2026-07-29`** 未推进（含 SIFT/KinectFusion 这类历史论文，无需跟踪）。
+  - **⚠️ `training_open_source: "\\"` 占位值已全量清零（2026-08-03，10 篇）**：这个损坏占位是本仓遗留约定，语义模糊到会误导——它同时被用来表示「训练码未发布」和「本方法不需要训练」两种完全不同的状态。清理时**必须三分而非二分**：(a) `false` = 训练码存在但未发布，是真实复现障碍 → romav2（49 blob 无 train）、vggt-omega（36 blob）、Depth-Anything-3（133 blob）、WinT3R（只有继承自 CroCo 的 `croco/pretrain.py`，本方法自身脚本缺失）、lingbot-map（1027 blob 全是推理与部署）、**MegaSaM**（摘要明写 "careful modifications to **training** and inference"，即确实重训了 DROID-SLAM 谱系网络，只是不发布）；(b) `n/a` = **方法本身无可学习参数**，无 train.py 是正确状态、不构成障碍 → VidMap（正文 2.4 明写「这篇论文没有训练」，全部神经模块是冻结的现成模型）、**MASt3R-SLAM**（274 blob 里 train 脚本全在 `thirdparty/mast3r/` 下，正文第 42 条明写不训练新网络，直接把 MASt3R 冻结权重当黑盒调用）；(c) `partial` = **训练在独立官方仓库** → LightGlue（主仓库仅推理，训练与评测在 `cvg/glue-factory`）；另 TTT3R 核出**有 `src/train.py`** 直接上调为 `true`。**辨别 (a) 与 (b) 的判据是读论文正文有没有训练，不是看仓库有没有 train.py**——MegaSaM 与 MASt3R-SLAM 仓库表现相同（都无自身 train 脚本）但结论相反。`scripts/scan_open_source.py` 把 false/n/a/unknown 都归「仅推理开源」一档，所以这个区分**不影响统计口径，只影响读者是否会误判复现障碍**——这正是它值得花时间做对的理由。三篇正文里引用旧占位值的段落也已同步改写（vidmap 第 464 行、lightglue 第 36 行、romav2 第 36 行）。
   - **新增未开源 4 篇（2026-08-03 批次核实）**：E3D-Bench、Glob3R、IGGT4D 三个是**确认的 README-only 空壳**（核法见下），HD-VGGT 是**零开源已四路核实**（arXiv v1/v2 Comments 空；HTML 全文含脚注致谢结论无 GitHub/项目页/release 承诺；GitHub 搜索 `q=HD-VGGT` → `total_count: 0`；5 个猜测的作者/机构 raw README 全 404）。**四路核法可复用**——单查 arXiv 不足以下「零开源」结论，GitHub 搜索 API 的 `total_count: 0` 才是有力否证。
   - **重审记录 2026-07-27**（4 篇未开源，状态**均未变化**）：MoGe-3 → `microsoft/MoGe` README 仍写 `moge-3-vitg/vitl (coming soon)`，仓库最后推送 2026-07-21；MAGiSt3R → 项目页仍只有 "Code (coming soon)"，无仓库；D4RT → 项目页与 arXiv 均无仓库入口（页面上唯一 GitHub 链接是第三方 splat viewer，非官方实现）；Reloc-VGGT → 仓库是**空壳**（仅 12 字节 README「# Reloc-VGGT」，无任何代码文件，最后推送 2025-12-25）。四篇均已回填 `oss_last_checked: 2026-07-27`。
   - **核实手法**：`curl -sS https://api.github.com/repos/<owner>/<repo>/contents` 列文件树最直接（能识破只有 README 的空壳仓库，WebFetch 看渲染页容易被 star 数和项目页排版误导）；配合 `/repos/<r>` 的 `pushed_at` 判断是否还在维护。

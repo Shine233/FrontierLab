@@ -11,7 +11,7 @@ open_source: false
 license: "n/a（2026-07-31 二次核实：论文正文、脚注、致谢、结论均无代码/项目页链接；GitHub 搜索 API 查询 HD-VGGT 返回 0 结果；KOKONI3D / tianrun-chen / lanyunzhu99 等作者名下的候选仓库路径全部 404。论文本身为 arXiv perpetual non-exclusive license，仅覆盖文章文本，不构成代码授权）"
 training_open_source: "false"
 weights_availability: "false"
-oss_last_checked: 2026-07-31
+oss_last_checked: 2026-08-03
 direction: [3d-reconstruction]
 method_family: [feed-forward-3d-reconstruction, high-resolution-geometry, visual-geometry-transformer]
 tasks: [point-cloud-reconstruction, depth-estimation, camera-pose-estimation]

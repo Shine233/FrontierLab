@@ -70,7 +70,7 @@ python3 scripts/frontier_scan.py diff --direction video-generation < candidates.
   - 3d-reconstruction：2607.10840 OmniX、2607.19120 Latent Riemannian Flow Matching、2607.17171 VIDAR、2607.27194 VidMap
   - image-matching：2603.27542 MV-RoMa、2507.23371 VMatcher、2604.23670 Zero-Shot DINOv3-Match
   - vision-foundation-models：2506.09985 V-JEPA 2、2507.14137 Franca、2601.17237 C-RADIOv4
-  - visual-localization：2510.00978 Feed-Forward CamLoc、2603.27170 MultiLoc
+  - visual-localization：2510.00978 FastForward（ICLR 2026）、2603.27170 MultiLoc
   - world-models：2506.24113 Epona、2507.00603 World4Drive、2505.22421 GeoDrive
 
   **Tier-2 共 33 篇**：

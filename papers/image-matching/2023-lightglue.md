@@ -11,8 +11,8 @@ code: "https://github.com/cvg/LightGlue"
 github: "https://github.com/cvg/LightGlue"
 open_source: true
 license: "Apache-2.0（主仓库代码与 LightGlue 预训练权重）；组件许可混合：SuperPoint 权重/推理受限制性许可，DISK Apache-2.0，ALIKED BSD-3-Clause"
-training_open_source: "\\"
-oss_last_checked: 2026-07-29
+training_open_source: "partial"  # 2026-08-03 复核：cvg/LightGlue，分支 main，Apache-2.0，4698 stars，14.0MB，push 2026-02-18（本次 git tree 调用遇 API 限额未取到 blob 列表，仓库结构结论沿用既有记录）。**训练与评测代码在独立仓库 [cvg/glue-factory](https://github.com/cvg/glue-factory)**，主仓库仅推理/demo/模型。判定 partial 而非 false——训练路径确实公开可得，只是不在同一个仓库（此前占位 "\\"）
+oss_last_checked: 2026-08-03
 weights_availability: "预训练 matcher 配套 SuperPoint / DISK / ALIKED / SIFT（示例另含 DoGHardNet）。"
 data_availability: "训练数据为合成 homography（Oxford-Paris 1M distractors 预训练）+ MegaDepth 微调；仓库不托管数据集，训练/评测在 glue-factory。"
 direction: [image-matching, visual-localization, 3d-reconstruction, evaluation-benchmarks]
@@ -33,7 +33,7 @@ updated: 2026-07-03
 - **一句话定位**：LightGlue 是 SuperGlue 的直接后继 / 即插即用替代——保留 attention-based 稀疏匹配范式，但更准、更快、更易训练；关键创新是让网络「看图像对难度行事」——简单对早停（自适应深度），无匹配点提前剪除（自适应宽度）。
 - **核心方法**：L=9 层 Transformer（每层 1 self + 1 cross attention，d=256，4 heads）；**adaptive depth**（每层置信度分类器早停）、**adaptive width**（剪除可置信但不可匹配的点）、**rotary 相对位置编码**、**bidirectional cross-attention**（相似度只算一次省 2×）；correspondence head 把 similarity 与 matchability 解耦，替代 SuperGlue 的 Sinkhorn 最优传输。
 - **论文证据**：MegaDepth-1500 RANSAC pose AUC@5/10/20 = 49.9/67.0/80.1，44.2 ms（adaptive 49.4/67.2/80.1，31.4 ms），SuperGlue 49.7/67.1/80.6 但 70.0 ms；full 版比 SuperGlue 快约 35%，adaptive 合计约 2.2×（论文原文「over 2× faster than SuperGlue and SGMNet」）；Aachen Day-Night 6.5 → 17.2（full）/26.1（adaptive）pairs/s。
-- **代码状态**：cvg/LightGlue 主仓库仅含**推理/demo/模型代码**，训练与评测在独立的 **glue-factory** 库；按约定 `training_open_source: "\\"`；许可碎片化（SuperPoint 受限，主仓库代码与 LightGlue 权重 Apache-2.0）。
+- **代码状态**：cvg/LightGlue 主仓库仅含**推理/demo/模型代码**，训练与评测在独立的 **[glue-factory](https://github.com/cvg/glue-factory)** 库。**2026-08-03 复核后定为 `training_open_source: partial`**——训练路径公开可得，只是不在同一仓库，与「训练代码未发布」（false）性质不同。许可碎片化（SuperPoint 受限，主仓库代码与 LightGlue 权重 Apache-2.0）。
 - **工程判断**：LightGlue 是稀疏匹配的最佳工程默认——速度大幅领先、易部署、易训练；但作为稀疏匹配器依赖前端检测器（SuperPoint/DISK/ALIKED），在极端困难对、低纹理/重复结构上绝对精度略逊于 dense matcher（RoMa/LoFTR）。
 
 ## 1. 这篇论文解决什么问题？

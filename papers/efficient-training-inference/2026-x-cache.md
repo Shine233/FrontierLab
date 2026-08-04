@@ -13,7 +13,7 @@ project_page: "https://x-cache-1.github.io/en/"
 open_source: false
 license: "arXiv paper under CC BY-NC-ND 4.0; code/model/data/asset license unspecified (not released)."
 training_open_source: false
-oss_last_checked: 2026-07-31 # 2026-07-31 复核 arXiv 摘要页：仍无 GitHub 仓库、无项目页、无 code-release 承诺，状态未变
+oss_last_checked: 2026-08-03 # 2026-07-31 复核 arXiv 摘要页：仍无 GitHub 仓库、无项目页、无 code-release 承诺，状态未变
 weights_availability: "No public weights found; method is training-free but implementation is not released as of 2026-06-08."
 data_availability: "Evaluation uses internal held-out X-World clips; data is not released."
 direction: [efficient-training-inference, world-models, robotics-autonomous-driving, generation-diffusion]

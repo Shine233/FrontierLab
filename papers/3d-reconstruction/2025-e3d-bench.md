@@ -15,7 +15,7 @@ license: "未核到（GitHub license 字段为 None，仓库无 LICENSE 文件�
 training_open_source: "n/a"
 weights_availability: "n/a（benchmark 论文，不训练模型）"
 data_availability: "未发布：论文承诺公开 processed data 与评测脚本，至今未兑现；16 个数据集需自行申请下载与预处理"
-oss_last_checked: 2026-07-31
+oss_last_checked: 2026-08-03
 direction: [3d-reconstruction]
 method_family: [benchmark, evaluation-protocol]
 tasks: [benchmark-evaluation, sparse-view-depth-estimation, video-depth-estimation, point-cloud-reconstruction, camera-pose-estimation, novel-view-synthesis, inference-efficiency]
