@@ -54,6 +54,21 @@ AMB3R 与 Glob3R 摘要读起来是同一件事（给前馈模型加后端），
 
 **推论（同样值得记）**：「不训练」是一种正当的贡献形式，但要用对的问法评价 —— 这两篇都不该问「模型强不强」，只能问「范式对不对」。VIDAR 论文自己写得很清楚："The objective is not to claim that either module dominates universally, but to establish the complementary roles required by VIDAR"。用「新方法 SOTA」的期待读它们一定会失望。
 
+### 2026-08-04 重要限定：这条只在「有全局组织可做」时成立
+
+[MetricAnything](../../papers/3d-reconstruction/2026-metric-anything.md) 是一个**部分反驳**，迫使这条判断拆成两支：
+
+| 设定 | 短板在哪 | 证据 |
+|---|---|---|
+| **多帧 / 有外部度量锚**（VIDAR、VidMap） | 全局组织。网络能力够用，冻结模型当零件即可 | VIDAR 把 DA3 尺度误差 0.458 → 0.009 |
+| **单帧 / 无外部锚**（MetricAnything） | **网络的度量先验本身，且远未饱和** | KITTI 8× 数据 AbsRel 5.22 → 2.34 单调下降；DA3 单目 δ₁ 在 KITTI/ETH3D 为 **0.00** |
+
+**两者对 DA3 的判断不矛盾** —— 说的是同一个模型在两种设定下的不同状态：多帧下它的局部结构够好、只差全局锚定；单帧下它的原生度量能力接近不可用。**所以「该做后端还是该训更大模型」这个问题没有统一答案，取决于有没有外部锚可用。**
+
+由此得到一个两篇都没做的具体空白：把 VIDAR 流水线里的 DA3 换成 MetricAnything 的 Student-PointMap，看全局组织带来的增益是否会因为基座度量先验变强而缩小。
+
+论证：[VGFM §3.7](visual-geometry-foundation-models.md)（单目分支）｜ 证据强度：**论文级 scaling 曲线**（MetricAnything 自报，teacher 权重未发布故 prompt 侧不可独立复核）+ **拆两支这层归纳是本仓的**
+
 ## 3. 时空解码里 query 之间的互看是冗余的
 
 OmniX 与 D4RT **互不引用、架构相反**（稠密逐帧 vs 查询式）、评测集不同，却在同一个设计点上给出同向结论：

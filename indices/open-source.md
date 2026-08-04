@@ -33,7 +33,7 @@
 | [Xiaomi Auto World Model / JointWM](.././papers/world-models/2026-xiaomi-auto-world-model.md) | 2026 | closed | closed | 2026-08-03 | — |
 | [Zero-Shot DINOv3-Based Image Matching via Many-to-Many Association](.././papers/image-matching/2026-zeroshot-dinov3-match.md) | 2026 | closed | closed | 2026-08-03 | [repo](https://github.com/LIAS-CUHKSZ/Zero-Shot-DINOv3-Image-Matching) |
 
-## 仅推理开源（14）
+## 仅推理开源（15）
 
 | Paper | Year | open_source | training | 上次核实 | Repo |
 |---|---:|---|---|---|---|
@@ -47,6 +47,7 @@
 | [C-RADIOv4 (Tech Report)](.././papers/vision-foundation-models/2026-c-radiov4.md) | 2026 | open | closed | 2026-08-03 | [repo](https://github.com/NVlabs/RADIO) |
 | [LingBot-Map](.././papers/3d-reconstruction/2026-lingbot-map.md) | 2026 | open | closed | 2026-08-03 | [repo](https://github.com/robbyant/lingbot-map) |
 | [LoMa](.././papers/image-matching/2026-loma.md) | 2026 | open | closed | 2026-08-03 | [repo](https://github.com/davnords/LoMa) |
+| [MetricAnything](.././papers/3d-reconstruction/2026-metric-anything.md) | 2026 | open | closed | 2026-08-04 | [repo](https://github.com/metric-anything/metric-anything) |
 | [MV-RoMa: From Pairwise Matching into Multi-View Track Reconstruction](.././papers/image-matching/2026-mv-roma.md) | 2026 | open | closed | 2026-08-03 | [repo](https://github.com/IceTea-CV/MV-RoMa) |
 | [NoPo4D](.././papers/3d-reconstruction/2026-nopo4d.md) | 2026 | open | closed | 2026-08-04 | [repo](https://github.com/bralani/NoPo4D) |
 | [VGGT-Omega](.././papers/3d-reconstruction/2026-vggt-omega.md) | 2026 | open | closed | 2026-08-03 | [repo](https://github.com/facebookresearch/vggt-omega) |

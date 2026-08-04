@@ -50,6 +50,7 @@
 - [LoMa](.././papers/image-matching/2026-loma.md) （2026）
 - [LSRM](.././papers/3d-reconstruction/2026-lsrm.md) （2026）
 - [MAGiSt3R](.././papers/3d-reconstruction/2026-magist3r.md) （2026）
+- [MetricAnything](.././papers/3d-reconstruction/2026-metric-anything.md) （2026）
 - [MoGe-3](.././papers/3d-reconstruction/2026-moge3.md) （2026）
 - [NoPo4D](.././papers/3d-reconstruction/2026-nopo4d.md) （2026）
 - [OmniX: Any-view and Any-time 4D Reconstruction via Feed-forward Trajectory Fields](.././papers/3d-reconstruction/2026-omnix.md) （2026）
@@ -93,6 +94,7 @@
 - [D4RT](.././papers/3d-reconstruction/2026-d4rt.md) （2026）
 - [FoundationGeo](.././papers/3d-reconstruction/2026-foundationgeo.md) （2026）
 - [MAGiSt3R](.././papers/3d-reconstruction/2026-magist3r.md) （2026）
+- [MetricAnything](.././papers/3d-reconstruction/2026-metric-anything.md) （2026）
 - [MoGe-3](.././papers/3d-reconstruction/2026-moge3.md) （2026）
 - [Pi3](.././papers/3d-reconstruction/2026-pi3.md) （2026）
 - [VGGT-Omega](.././papers/3d-reconstruction/2026-vggt-omega.md) （2026）
@@ -161,6 +163,7 @@
 ## monocular-depth
 
 - [MoGe](.././papers/3d-reconstruction/2024-moge.md) （2024）
+- [MetricAnything](.././papers/3d-reconstruction/2026-metric-anything.md) （2026）
 - [MoGe-3](.././papers/3d-reconstruction/2026-moge3.md) （2026）
 
 ## multi-agent
@@ -199,6 +202,7 @@
 - [Reloc3r](.././papers/visual-localization/2025-reloc3r.md) （2025）
 - [DreamZero](.././papers/world-models/2026-dreamzero.md) （2026）
 - [LingBot-Map](.././papers/3d-reconstruction/2026-lingbot-map.md) （2026）
+- [MetricAnything](.././papers/3d-reconstruction/2026-metric-anything.md) （2026）
 - [Pi3](.././papers/3d-reconstruction/2026-pi3.md) （2026）
 - [R3](.././papers/3d-reconstruction/2026-r3.md) （2026）
 - [Reloc-VGGT](.././papers/visual-localization/2026-reloc-vggt.md) （2026）

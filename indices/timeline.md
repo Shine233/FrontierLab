@@ -16,6 +16,7 @@
 - [LoMa](.././papers/image-matching/2026-loma.md) — 
 - [LSRM](.././papers/3d-reconstruction/2026-lsrm.md) — 把 LLM 的 Native Sparse Attention 搬进前馈 3D 重建，用「粗稠密 + 细稀疏残差」两段式把有效上下文窗口撑到 20× object token / 2× image token，并用几何距离（而非注意力分数）做 KV block 路由，把前馈重建的纹理保真度推到接近稠密视角优化
 - [MAGiSt3R](.././papers/3d-reconstruction/2026-magist3r.md) — 把 VGGT 这类前馈 3R 模型放进多智能体框架：逐 submap 前馈回归局部点图，用可学习的 MAGMA 合并模块在智能体内 (intra) 与智能体间 (inter) 统一坐标系，再用 pose graph optimization 抑制累积漂移，约 10 FPS 完成协作式重建与跟踪。
+- [MetricAnything](.././papers/3d-reconstruction/2026-metric-anything.md) — 用「随机掩掉深度图得到稀疏度量 prompt」当统一接口，把 SfM/LiDAR/渲染等异质噪声 3D 源全部拉进同一个预训练任务：prompt 提供带真实单位的锚点，网络负责把它传播成稠密度量深度并顺手纠正 prompt 自身的噪声，从而首次在度量深度赛道上跑出清晰的数据 scaling 曲线；再把 teacher 的稠密伪标签蒸馏成无 prompt 学生模型
 - [MoGe-3](.././papers/3d-reconstruction/2026-moge3.md) — 把单目几何细化从 2D 图像空间搬到 3D 稀疏体素空间：coarse point map lift 成 voxel shell，用 sparse conv 按 3D 局部性聚合特征，避免跨深度不连续处特征混合，恢复细结构、输出 metric-scale point map
 - [MultiLoc](.././papers/visual-localization/2026-multiloc.md) — 把 RPR 从「逐对回归」升级成「多视图联合回归」：一次前馈吃进 k 张带位姿的参考图 + 1 张 query，参考图外参经 MLP 编码成 camera token 并在每层 frame attention 后反复注入，让 query token 直接被全局几何上下文接地；参考图用共视性检索（MegaLoc）而非传统 VPR 选取，因为位姿估计要的是 3D 表面重叠而非地理相近。
 - [MV-RoMa: From Pairwise Matching into Multi-View Track Reconstruction](.././papers/image-matching/2026-mv-roma.md) — 把成对稠密匹配升级为「一张源图对多张共视目标图」的联合估计：用成对匹配结果当几何先验的多视图编码器 + 像素级注意力精化器，避开全交叉注意力的算力代价，输出可直接当 SfM 高质量轨迹的一致多视图对应。
@@ -37,7 +38,7 @@
 - [Xiaomi Auto World Model / JointWM](.././papers/world-models/2026-xiaomi-auto-world-model.md) — 
 - [Zero-Shot DINOv3-Based Image Matching via Many-to-Many Association](.././papers/image-matching/2026-zeroshot-dinov3-match.md) — 不训练、直接用 DINOv3 特征做匹配：承认通用特征语义强但几何歧义大（最近邻常是错的几何对应），因此保留多对多关联并把估计写成极大似然推断，据此导出两阶段 LO-RANSAC，配合层选择与位置偏置校正形成零样本管线。
 
-方向分布：3d-reconstruction: 23, dense-vision: 6, depth-estimation: 1, efficient-training-inference: 2, evaluation-benchmarks: 8, generation-diffusion: 6, image-matching: 3, monocular-depth: 1, multi-agent: 1, online-streaming: 1, robotics-autonomous-driving: 11, vision-foundation-models: 3, visual-localization: 4, world-models: 7
+方向分布：3d-reconstruction: 24, dense-vision: 7, depth-estimation: 1, efficient-training-inference: 2, evaluation-benchmarks: 8, generation-diffusion: 6, image-matching: 3, monocular-depth: 2, multi-agent: 1, online-streaming: 1, robotics-autonomous-driving: 12, vision-foundation-models: 3, visual-localization: 4, world-models: 7
 
 ## 2025
 

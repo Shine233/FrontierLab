@@ -571,6 +571,7 @@
 
 ## metric-depth
 
+- [MetricAnything](.././papers/3d-reconstruction/2026-metric-anything.md) （2026）
 - [MoGe-3](.././papers/3d-reconstruction/2026-moge3.md) （2026）
 
 ## metric-scale-reconstruction
@@ -588,6 +589,10 @@
 ## monocular-depth-prior
 
 - [MegaSaM](.././papers/3d-reconstruction/2025-megasam.md) （2025）
+
+## monocular-geometry
+
+- [MetricAnything](.././papers/3d-reconstruction/2026-metric-anything.md) （2026）
 
 ## monocular-metric-depth
 
@@ -733,10 +738,18 @@
 
 - [KinectFusion](.././papers/3d-reconstruction/2011-kinectfusion.md) （2011）
 
+## prompt-based-pretraining
+
+- [MetricAnything](.././papers/3d-reconstruction/2026-metric-anything.md) （2026）
+
 ## promptable-reconstruction
 
 - [HunyuanWorld-Mirror](.././papers/3d-reconstruction/2025-hunyuanworld-mirror.md) （2025）
 - [MapAnything](.././papers/3d-reconstruction/2025-mapanything.md) （2025）
+
+## pseudo-label-distillation
+
+- [MetricAnything](.././papers/3d-reconstruction/2026-metric-anything.md) （2026）
 
 ## query-based-decoding
 
@@ -854,6 +867,10 @@
 ## sparse-attention
 
 - [LSRM](.././papers/3d-reconstruction/2026-lsrm.md) （2026）
+
+## sparse-depth-prompt
+
+- [MetricAnything](.././papers/3d-reconstruction/2026-metric-anything.md) （2026）
 
 ## sparse-feature-matching
 
