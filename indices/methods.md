@@ -118,6 +118,10 @@
 
 - [RoMa](.././papers/image-matching/2024-roma.md) （2024）
 
+## coarse-to-fine-refinement
+
+- [LSRM](.././papers/3d-reconstruction/2026-lsrm.md) （2026）
+
 ## consistent-video-depth
 
 - [MegaSaM](.././papers/3d-reconstruction/2025-megasam.md) （2025）
@@ -134,6 +138,10 @@
 ## covisibility-retrieval
 
 - [MultiLoc](.././papers/visual-localization/2026-multiloc.md) （2026）
+
+## cross-attention-decoupling
+
+- [iLRM](.././papers/3d-reconstruction/2025-ilrm.md) （2025）
 
 ## cross-chunk-block-cache
 
@@ -262,6 +270,7 @@
 - [MonST3R](.././papers/3d-reconstruction/2025-monst3r.md) （2025）
 - [D4RT](.././papers/3d-reconstruction/2026-d4rt.md) （2026）
 - [IGGT4D](.././papers/3d-reconstruction/2026-iggt4d.md) （2026）
+- [NoPo4D](.././papers/3d-reconstruction/2026-nopo4d.md) （2026）
 
 ## dynamic-scene
 
@@ -307,6 +316,7 @@
 - [Depth Anything 3](.././papers/3d-reconstruction/2025-depth-anything-3.md) （2025）
 - [Fast3R](.././papers/3d-reconstruction/2025-fast3r.md) （2025）
 - [HunyuanWorld-Mirror](.././papers/3d-reconstruction/2025-hunyuanworld-mirror.md) （2025）
+- [iLRM](.././papers/3d-reconstruction/2025-ilrm.md) （2025）
 - [MapAnything](.././papers/3d-reconstruction/2025-mapanything.md) （2025）
 - [MonST3R](.././papers/3d-reconstruction/2025-monst3r.md) （2025）
 - [MUSt3R](.././papers/3d-reconstruction/2025-must3r.md) （2025）
@@ -320,6 +330,7 @@
 - [Glob3R](.././papers/3d-reconstruction/2026-glob3r.md) （2026）
 - [HD-VGGT](.././papers/3d-reconstruction/2026-hd-vggt.md) （2026）
 - [MAGiSt3R](.././papers/3d-reconstruction/2026-magist3r.md) （2026）
+- [NoPo4D](.././papers/3d-reconstruction/2026-nopo4d.md) （2026）
 - [Pi3](.././papers/3d-reconstruction/2026-pi3.md) （2026）
 - [R3](.././papers/3d-reconstruction/2026-r3.md) （2026）
 - [Trust3R](.././papers/3d-reconstruction/2026-trust3r.md) （2026）
@@ -337,6 +348,10 @@
 ## feed-forward-monocular-geometry
 
 - [MoGe-3](.././papers/3d-reconstruction/2026-moge3.md) （2026）
+
+## feed-forward-novel-view-synthesis
+
+- [RayDer](.././papers/3d-reconstruction/2026-rayder.md) （2026）
 
 ## feed-forward-perception
 
@@ -376,10 +391,12 @@
 - [3DGS](.././papers/3d-reconstruction/2023-3dgs.md) （2023）
 - [MV-DUSt3R+](.././papers/3d-reconstruction/2024-mv-dust3r.md) （2024）
 - [HunyuanWorld-Mirror](.././papers/3d-reconstruction/2025-hunyuanworld-mirror.md) （2025）
+- [NoPo4D](.././papers/3d-reconstruction/2026-nopo4d.md) （2026）
 
 ## gaussian-splatting-feedforward
 
 - [4D-LRM](.././papers/3d-reconstruction/2025-4d-lrm.md) （2025）
+- [iLRM](.././papers/3d-reconstruction/2025-ilrm.md) （2025）
 
 ## generalizable-matching
 
@@ -465,6 +482,14 @@
 
 - [World4Drive](.././papers/world-models/2025-world4drive.md) （2025）
 
+## inverse-rendering
+
+- [LSRM](.././papers/3d-reconstruction/2026-lsrm.md) （2026）
+
+## iterative-refinement
+
+- [iLRM](.././papers/3d-reconstruction/2025-ilrm.md) （2025）
+
 ## joint-embedding-predictive-architecture
 
 - [V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning](.././papers/vision-foundation-models/2025-vjepa2.md) （2025）
@@ -488,10 +513,16 @@
 ## large-reconstruction-model
 
 - [4D-LRM](.././papers/3d-reconstruction/2025-4d-lrm.md) （2025）
+- [iLRM](.././papers/3d-reconstruction/2025-ilrm.md) （2025）
+- [LSRM](.././papers/3d-reconstruction/2026-lsrm.md) （2026）
 
 ## latent-diffusion
 
 - [Epona](.././papers/world-models/2025-epona.md) （2025）
+
+## latent-scene-representation
+
+- [RayDer](.././papers/3d-reconstruction/2026-rayder.md) （2026）
 
 ## latent-world-model
 
@@ -617,6 +648,10 @@
 - [NeRF](.././papers/3d-reconstruction/2020-nerf.md) （2020）
 - [Instant-NGP](.././papers/3d-reconstruction/2022-instant-ngp.md) （2022）
 
+## novel-view-synthesis
+
+- [NoPo4D](.././papers/3d-reconstruction/2026-nopo4d.md) （2026）
+
 ## online-streaming-reconstruction
 
 - [Spann3R](.././papers/3d-reconstruction/2024-spann3r.md) （2024）
@@ -637,6 +672,10 @@
 ## permutation-equivariant-visual-geometry
 
 - [Pi3](.././papers/3d-reconstruction/2026-pi3.md) （2026）
+
+## plucker-ray-conditioning
+
+- [RayDer](.././papers/3d-reconstruction/2026-rayder.md) （2026）
 
 ## point-based-rendering
 
@@ -671,6 +710,10 @@
 - [FoundationGeo](.././papers/3d-reconstruction/2026-foundationgeo.md) （2026）
 - [MAGiSt3R](.././papers/3d-reconstruction/2026-magist3r.md) （2026）
 - [Trust3R](.././papers/3d-reconstruction/2026-trust3r.md) （2026）
+
+## pose-free-reconstruction
+
+- [NoPo4D](.././papers/3d-reconstruction/2026-nopo4d.md) （2026）
 
 ## pose-graph-optimization
 
@@ -754,6 +797,10 @@
 
 - [SIFT](.././papers/3d-reconstruction/2004-sift.md) （2004）
 
+## scaling-law
+
+- [RayDer](.././papers/3d-reconstruction/2026-rayder.md) （2026）
+
 ## scene-coordinate-regression
 
 - [MARePo](.././papers/visual-localization/2024-marepo.md) （2024）
@@ -763,6 +810,10 @@
 
 - [D4RT](.././papers/3d-reconstruction/2026-d4rt.md) （2026）
 
+## sdf-volume-rendering
+
+- [LSRM](.././papers/3d-reconstruction/2026-lsrm.md) （2026）
+
 ## self-distillation
 
 - [DINO](.././papers/vision-foundation-models/2021-dino.md) （2021）
@@ -770,6 +821,10 @@
 ## self-supervised-learning
 
 - [Franca: Nested Matryoshka Clustering for Scalable Visual Representation Learning](.././papers/vision-foundation-models/2025-franca.md) （2025）
+
+## self-supervised-pose-learning
+
+- [RayDer](.././papers/3d-reconstruction/2026-rayder.md) （2026）
 
 ## self-supervised-video
 
@@ -795,6 +850,10 @@
 ## sliding-window
 
 - [WinT3R](.././papers/3d-reconstruction/2025-wint3r.md) （2025）
+
+## sparse-attention
+
+- [LSRM](.././papers/3d-reconstruction/2026-lsrm.md) （2026）
 
 ## sparse-feature-matching
 

@@ -31,7 +31,14 @@ AMB3R 与 Glob3R 摘要读起来是同一件事（给前馈模型加后端），
 
 **所以不该问「谁更强」，该问「你需要哪个精度档位」。** 由此指出一个两篇都没做的公开空白：**级联** —— 体素约束提供粗一致初值，再上轻量 BA 精化，理论上同时拿到 AMB3R 的成本与 Glob3R 的精度。两篇互不引用。
 
-论证：[VGFM §3.10](visual-geometry-foundation-models.md) ｜ 证据强度：**机制推断**（两篇未互为 baseline，协议是否一致未核，要作决策依据需同协议重跑）
+**2026-08-04 新增第三层：渲染目标层。** [RayDer](../../papers/3d-reconstruction/2026-rayder.md) 两层都不属于——它**不产出显式几何**，一致性只由渲染损失隐式施加（自监督 NVS，位姿也是学出来的）。这一层的性质与前两层都不同：
+
+- **没有 AMB3R 式的离散化精度地板**（无体素、无显式表示可离散化）；
+- **但有另一种地板**：回归目标的**低频均值坍缩** —— 由 $L\_\infty > 0$ 量化，且**不随缩放消失**。也就是说堆数据堆算力解决不了它，与体素地板「换更细体素即可下降」的性质相反。
+
+**三层各自的地板形态不同，这是选型时真正该看的东西**：表示层地板可用参数换（体素边长）、优化层地板可用迭代换（BA 收敛精度）、渲染目标层地板**换不掉**（是目标函数本身的性质）。
+
+论证：[VGFM §3.10](visual-geometry-foundation-models.md) ｜ 证据强度：**机制推断**（前两层两篇未互为 baseline，协议是否一致未核；第三层是单篇定性 + 我的归类，均需重跑才能作决策依据）
 
 ## 2. 短板在全局组织，不在网络能力
 
@@ -56,7 +63,11 @@ OmniX 与 D4RT **互不引用、架构相反**（稠密逐帧 vs 查询式）、
 
 **但交叉注意力是承重墙** —— OmniX 一去掉就从 0.293 崩到 0.171（−41.6%）。两篇合起来把「哪部分能砍、哪部分不能」定位得很清楚：时空推理已被「query→图像 token 的交叉注意力 + 时间嵌入」两件事完全承担。
 
-论证：[VGFM §3.8.1](visual-geometry-foundation-models.md) ｜ 证据强度：**两篇各自的论文级消融 + 独立复现**（这是本方向少见的双源证据，比任一篇单独的消融都可信）
+**2026-08-04 精确化（iLRM 提供的反例）**：这条判断不能推广成「自注意力普遍冗余」。[iLRM](../../papers/3d-reconstruction/2025-ilrm.md) 的承重消融恰恰是去掉 self-attention —— **−5.91 dB**，远超它三个 headline 设计各自的 0.34–0.77 dB。差别在**自注意力作用在什么 token 上、有没有对齐职责**：iLRM 的 self-attention 跑在 **viewpoint token 之间、承担跨视角一致化**（去掉后多视角信息无处交换）；OmniX / D4RT 的 SSA 跑在**解码 query 之间、不承担任何对齐职责**（每个 query 独立解码，互看没有信息增益）。
+
+**所以正确的读法是**：看到「自注意力可删」的结论，先问它作用的 token 之间**本来是否需要互相协商**。需要协商的（跨视角、跨帧对齐）删不掉；纯粹并行解码的（独立时空查询）才是冗余。
+
+论证：[VGFM §3.8.1](visual-geometry-foundation-models.md) ｜ 证据强度：**三篇论文级消融**（OmniX / D4RT 同向 + iLRM 反向，三者互不引用；反例的存在使这条判断的适用边界比原先清楚）
 
 ## 4. 「声称硬度」与「实现硬度」默认要分开查
 
@@ -67,6 +78,13 @@ OmniX 与 D4RT **互不引用、架构相反**（稠密逐帧 vs 查询式）、
 
 **同类还有一条**：「显存恒定」要问清是哪个模块 —— IGGT4D 的恒定显存只覆盖聚类模块，backbone KV cache 不在其内。
 
+**2026-08-04 补一条相邻纪律：消融的单项数字不反映承重程度。** 两个新实例说明「拆开看」还要拆一层——不只看某设计声称多硬，还要看**它是精度增益项还是可训练性前提**：
+
+- **[NoPo4D](../../papers/3d-reconstruction/2026-nopo4d.md)**：速度分解单独移除只掉 **−1.5 PSNR**（看着像可选优化），但**与光流损失同时移除会直接训崩**。它是地基，不是增益项。
+- **[iLRM](../../papers/3d-reconstruction/2025-ilrm.md)**：三个 headline 设计各值 0.34–0.77 dB，而论文没当卖点的 self-attention 值 **−5.91 dB**（详见 §3 的精确化）。
+
+**含义**：逐项消融表按数字大小排序，读出来的重要性次序常与论文叙事相反；而「移除后训不起来」这种失败模式在只报最终指标的表里根本看不见。判断一个设计能不能砍，要问的是**移除后还能不能训出来**，不是它值几个点。
+
 论证：[VGFM §3.11](visual-geometry-foundation-models.md)、[streaming §4.7](streaming-3d-reconstruction.md) ｜ 证据强度：**论文级**（读实现与训练配置得出，非推断）
 
 ## 5. 分辨率的边际收益按输出量的局部性分层
@@ -76,6 +94,10 @@ HD-VGGT 把「继续堆分辨率还能换到什么」量化成三档：**薄结�
 机制解释：全局推理仍跑在 518 分辨率，且位姿是全局量、位姿榜本身已饱和（π³ 不提分辨率也到 AUC@30 85.90）。**推论：分辨率投入应该用几何完整性指标衡量，拿位姿榜看不出来。**
 
 另一条同源佐证：ScanNet 只涨 13% 而 NYUv2 涨 44%，说明 **GT 质量本身就是可测增益的上界**。
+
+**2026-08-04 独立佐证 + 细化（LSRM）**：[LSRM](../../papers/3d-reconstruction/2026-lsrm.md) 在完全不同的设定下（物体级、稀疏体素 SDF、Meta）复刻了同一分层，并把「吃分辨率的是哪一侧」再拆了一层——**宿主侧（体素 token）比来源侧（图像 token）更吃分辨率**：砍体素 token −0.25 dB，砍图像 token 只 −0.11 dB。含义是投分辨率预算应优先给**表示本身的容量**，而不是喂更高清的输入图。
+
+这条同时把本节的可复核性提上来了：LSRM 代码（23195 行）与权重均可得，**这个分层结论可以独立重跑验证**，不再只能依赖 HD-VGGT 单篇的自报数字。
 
 论证：[VGFM §3.11](visual-geometry-foundation-models.md) ｜ 证据强度：**论文级数字，但不可独立复核**（HD-VGGT 零开源已四路核实；且高分支的实际分辨率论文全文从未给出，与 VGGT 的对比混杂了分辨率/新增 9 个数据集/参数量/架构四个变量）
 
@@ -117,13 +139,32 @@ E3D-Bench 在统一协议下重跑了本方向多个方法，但它的口径**�
 
 **一个已知的复现陷阱（Dens3R，论文没提）**：权重分叉 —— `unify.pth`（2.38 GB）是无内部数据版，`normal.pth`（1.75 GB）才对应论文法向指标。**用 unify.pth 复现 Tab. 1/6 不会对上。** 同篇还有许可证冲突：仓库 LICENSE 正文是 CC BY-NC-SA 4.0（继承 croco/dust3r/mast3r）而 ModelScope 模型页标 Apache-2.0，**按更严一侧处理**。
 
+**2026-08-04 新增第三种形态：`training_open_source: true` 但训不出论文主结果。** 前两种是「空壳仓库」与「能跑但自承有偏差」（VidMap），这是第三种 —— 训练通路真实存在且是自有实现，**缺的是论文主打配置的那条路径**：
+
+- **[iLRM](../../papers/3d-reconstruction/2025-ilrm.md)**：main 分支训练通路完整（`mode=="train"` → `trainer.fit`、四个自有损失实现、数据管线），但 `CrossAttention` 是 `nn.Linear(dim, dim)` 无 token uplifting，**只对应参考配置 (2,F,F)**；论文主打的 (V,H,F) 解耦变体在 `wide` 分支，而**该分支只有 `inference.py`/`finetune.py`、无训练脚本**；mini-batch cross-attention 两分支都无实现。权重侧同样只放了 2-view checkpoint，最强的 (8,H,F) 未发布。**记 `true` 没错，但直接按它复现主表会卡在移植上。**
+- 同篇附带一个**罕见的许可倒挂**：代码两分支均无 LICENSE（= 保留全部权利），而 HuggingFace 权重标 MIT —— 通常是代码宽松权重受限，这里反过来。
+- **[LSRM](../../papers/3d-reconstruction/2026-lsrm.md)** 是另一种卡点：代码 23195 行确实完整（含 Triton kernel、FSDP、四份损失 config 与论文式子逐项吻合），**障碍在数据与审批** —— 600K curated 3D 资产未发布且无生成脚本，权重 HuggingFace `gated: manual` 需人工审批，代码与权重同为 CC BY-NC 4.0 禁商用（与论文自述「工业级数字孪生」定位相冲突）。
+
+**读 `training_open_source: true` 时该追问的**：训练脚本覆盖的是**论文主结果那个配置**，还是只覆盖某个参考配置？训练**数据**拿得到吗？这两问不成立时，`true` 只意味着「代码在」，不意味着「复现得出」。
+
+一个反向记录（核完确认无问题也值得留）：LSRM 的 `LICENSE_MODEL` / `LICENSE_WEIGHTS` / `MODEL_LICENSE` 三个候选名实测全 404 → 许可证**未分叉**，代码与权重同一份。双份检查不是每次都会命中，记下来免得下次重复怀疑。
+
+**2026-08-04 又一种反向：README 比仓库更悲观。** 前面所有实例都是「README 承诺了但仓库没有」，[RayDer](../../papers/3d-reconstruction/2026-rayder.md) 是第一个反过来的 —— README 明写 "training code coming soon"，但**文件树里已有可运行的 `train.py`**（21 KB，DDP + WebDataset/PyAV loader + `RayDerTrainingWrapper` + dynamic-state-dropout）。按文件树定 `true` 是对的，但要在正文写清它是 **minimal 训练循环**而非论文全量配方（缺 WSD 三段调度、感知损失权重、 $576^2$ 微调阶段）。
+
+**所以核查口径应统一为「查文件树，不信 README」——双向都不信**：README 说有要验证，README 说没有也要验证。
+
+**同篇还有一个比 `spdx_id` 更隐蔽的许可陷阱**：GitHub API 报 **`NOASSERTION`**，看着像「未声明许可」（按默认版权处理即可），实际 LICENSE.md 是 LMU/CompVis 自定义许可（SPDX `LicenseRef-LMU-CompVis-NC-Research-1.0`），**排除一切商用含商业研究**，且带署名与下游传染义务 —— 比「无许可」更需要主动读全文。HuggingFace 侧报 `license: other`，同样看不出内容。**`NOASSERTION` / `other` 都只意味着「机器没认出来」，不意味着「没有约束」。**
+
+权重侧另一种不完整：RayDer 只发布了 L 档（743M），**XS/S/B 未发布 → 论文的缩放曲线无法用官方权重复核**。这与 iLRM 只发 2-view checkpoint 是同一类问题 —— **发布的权重档位决定了论文哪些主张可被独立验证**。
+
 核实手法见 skill [`open-source-tracking`](../../.claude/skills/open-source-tracking/SKILL.md)（四路核法、`false` vs `n/a` 判据、许可证双份检查）。
 
 ## 9. 谱系断裂：本方向已知的承重节点缺口
 
 按「缺它则已入库论文挂不上根」排序（两篇独立诊断一致）：
 
-- **P0**：Splatt3R / NoPoSplat（pointmap 线与 3DGS 线之间的缝 —— 缺它，已入库的 HunyuanWorld-Mirror 与 4D-LRM 都挂不上根）、**GS-LRM**（4D-LRM 直接前身）、**GLOMAP**（§1 讨论经典后端能给到什么时无处可指，且是本方向优先级最高自建实验的一半）。
+- **P0**：Splatt3R / NoPoSplat（pointmap 线与 3DGS 线之间的缝 —— 缺它，已入库的 HunyuanWorld-Mirror 与 4D-LRM 都挂不上根）、**GS-LRM**（4D-LRM 直接前身；**2026-08-04 加权：它同时是 iLRM 的主要靶子，缺它 iLRM 的「相对算力 1 : 0.08」与「28.10 vs 28.65」两个核心断言没有参照系**）、**Long-LRM**（iLRM 540×960 主要对照 + 去畸变数据来源脚本出处）、**LIRM**（LSRM 的 +2.4 dB 是相对它算的，缺它同样悬空）、**GLOMAP**（§1 讨论经典后端能给到什么时无处可指，且是本方向优先级最高自建实验的一半）。
+  - **这四篇构成一个连片缺口**：iLRM 与 LSRM（两篇 2026 新入库）的**主要靶子与主要对照全部不在库里**，「前馈 3DGS / LRM」这条支线目前是悬空的。补 GS-LRM + Long-LRM + LIRM 三篇的收益高于继续铺 Tier-2 新论文。
 - **P1**：PixelNeRF / LRM / MVSNeRF（前馈 NeRF 根，LRM 同时是 4D-LRM 的根）、PixelSplat / MVSplat / AnySplat、IGGT(2510.22706)、4D-GS、VGGT4D / AnyUp / MoGe-2。
 - **P2**：3D-free 分支与 mesh/SDF/occupancy —— **建议声明为范围边界，不留成无限欠账**。
 

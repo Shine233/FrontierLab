@@ -33,7 +33,7 @@
 | [Xiaomi Auto World Model / JointWM](.././papers/world-models/2026-xiaomi-auto-world-model.md) | 2026 | closed | closed | 2026-08-03 | — |
 | [Zero-Shot DINOv3-Based Image Matching via Many-to-Many Association](.././papers/image-matching/2026-zeroshot-dinov3-match.md) | 2026 | closed | closed | 2026-08-03 | [repo](https://github.com/LIAS-CUHKSZ/Zero-Shot-DINOv3-Image-Matching) |
 
-## 仅推理开源（13）
+## 仅推理开源（14）
 
 | Paper | Year | open_source | training | 上次核实 | Repo |
 |---|---:|---|---|---|---|
@@ -48,10 +48,11 @@
 | [LingBot-Map](.././papers/3d-reconstruction/2026-lingbot-map.md) | 2026 | open | closed | 2026-08-03 | [repo](https://github.com/robbyant/lingbot-map) |
 | [LoMa](.././papers/image-matching/2026-loma.md) | 2026 | open | closed | 2026-08-03 | [repo](https://github.com/davnords/LoMa) |
 | [MV-RoMa: From Pairwise Matching into Multi-View Track Reconstruction](.././papers/image-matching/2026-mv-roma.md) | 2026 | open | closed | 2026-08-03 | [repo](https://github.com/IceTea-CV/MV-RoMa) |
+| [NoPo4D](.././papers/3d-reconstruction/2026-nopo4d.md) | 2026 | open | closed | 2026-08-04 | [repo](https://github.com/bralani/NoPo4D) |
 | [VGGT-Omega](.././papers/3d-reconstruction/2026-vggt-omega.md) | 2026 | open | closed | 2026-08-03 | [repo](https://github.com/facebookresearch/vggt-omega) |
 | [VidMap: Exploiting Temporal Structure for Video-Based Structure-from-Motion](.././papers/3d-reconstruction/2026-vidmap.md) | 2026 | open | n/a | 2026-08-03 | [repo](https://github.com/cvg/vidmap) |
 
-## 训练(部分)开源（40）
+## 训练(部分)开源（43）
 
 | Paper | Year | open_source | training | 上次核实 | Repo |
 |---|---:|---|---|---|---|
@@ -76,6 +77,7 @@
 | [Fast3R](.././papers/3d-reconstruction/2025-fast3r.md) | 2025 | open | open | — | [repo](https://github.com/facebookresearch/fast3r) |
 | [Franca: Nested Matryoshka Clustering for Scalable Visual Representation Learning](.././papers/vision-foundation-models/2025-franca.md) | 2025 | open | open | 2026-08-03 | [repo](https://github.com/valeoai/Franca) |
 | [HunyuanWorld-Mirror](.././papers/3d-reconstruction/2025-hunyuanworld-mirror.md) | 2025 | open | open | — | [repo](https://github.com/Tencent-Hunyuan/HunyuanWorld-Mirror) |
+| [iLRM](.././papers/3d-reconstruction/2025-ilrm.md) | 2025 | open | open | 2026-08-04 | [repo](https://github.com/Gynjn/iLRM) |
 | [MapAnything](.././papers/3d-reconstruction/2025-mapanything.md) | 2025 | open | open | — | [repo](https://github.com/facebookresearch/map-anything) |
 | [MonST3R](.././papers/3d-reconstruction/2025-monst3r.md) | 2025 | open | open | — | [repo](https://github.com/Junyi42/monst3r) |
 | [MUSt3R](.././papers/3d-reconstruction/2025-must3r.md) | 2025 | open | open | 2026-07-29 | [repo](https://github.com/naver/must3r) |
@@ -90,8 +92,10 @@
 | [World4Drive](.././papers/world-models/2025-world4drive.md) | 2025 | open | open | 2026-08-03 | [repo](https://github.com/ucaszyp/World4Drive) |
 | [DreamZero](.././papers/world-models/2026-dreamzero.md) | 2026 | open | open | — | [repo](https://github.com/dreamzero0/dreamzero) |
 | [FoundationGeo](.././papers/3d-reconstruction/2026-foundationgeo.md) | 2026 | open | open | — | [repo](https://github.com/mx-liu6/FoundationGeo) |
+| [LSRM](.././papers/3d-reconstruction/2026-lsrm.md) | 2026 | open | open | 2026-08-04 | [repo](https://github.com/facebookresearch/Large-Sparse-Reconstruction-Model) |
 | [OmniX: Any-view and Any-time 4D Reconstruction via Feed-forward Trajectory Fields](.././papers/3d-reconstruction/2026-omnix.md) | 2026 | open | open | 2026-08-03 | [repo](https://github.com/yanqinJiang/OmniX) |
 | [Pi3](.././papers/3d-reconstruction/2026-pi3.md) | 2026 | open | open | — | [repo](https://github.com/yyfz/Pi3) |
 | [R3](.././papers/3d-reconstruction/2026-r3.md) | 2026 | open | open | 2026-07-31 | [repo](https://github.com/KevinXu02/R3) |
+| [RayDer](.././papers/3d-reconstruction/2026-rayder.md) | 2026 | open | open | 2026-08-04 | [repo](https://github.com/CompVis/rayder) |
 | [Trust3R](.././papers/3d-reconstruction/2026-trust3r.md) | 2026 | open | open | 2026-07-31 | [repo](https://github.com/phai-lab/Trust3R) |
 | [VGGT-World](.././papers/3d-reconstruction/2026-vggt-world.md) | 2026 | open | open | 2026-07-31 | [repo](https://github.com/SimonSun0810/VGGT-World) |

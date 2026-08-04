@@ -164,19 +164,24 @@ timeline
 **P0 — 补了才能修谱系断裂**
 
 1. **Splatt3R / NoPoSplat** — pointmap 线与 3DGS 线之间那道缝。缺它，已入库的 HunyuanWorld-Mirror 与 4D-LRM 都没有根可挂。
-2. **GS-LRM** — 4D-LRM 的直接前身。
-3. **GLOMAP** — [VGFM §3.10](visual-geometry-foundation-models.md) 讨论「经典全局 SfM 后端能给到什么」时无处可指；也是「接后端到现成前馈模型」这个自建实验的具体对象。
+2. **GS-LRM** — 4D-LRM 的直接前身。**2026-08-04 加权**：同时是新入库 [iLRM](../../papers/3d-reconstruction/2025-ilrm.md) 的**主要靶子**，缺它，iLRM 的「相对算力 1 : 0.08」与「RE10K 28.10 vs 28.65」两个核心断言都没有参照系。
+3. **Long-LRM**（2026-08-04 新增）— iLRM 540×960 长序列的主要对照（23.97@0.84 s vs 24.30@0.53 s，并有「256 视角 Long-LRM OOM 而 iLRM 完成」这个关键对比），也是 undistorted DL3DV 去畸变脚本 `prosess_dl3dv.py` 的出处。
+4. **LIRM**（2026-08-04 新增）— 新入库 [LSRM](../../papers/3d-reconstruction/2026-lsrm.md) 的直接前作，论文的 **+2.4 dB / LPIPS −40%** 全部是相对它算的，缺它这组主结果悬空。
+5. **GLOMAP** — [VGFM §3.10](visual-geometry-foundation-models.md) 讨论「经典全局 SfM 后端能给到什么」时无处可指；也是「接后端到现成前馈模型」这个自建实验的具体对象。
+
+> **2026-08-04 记一条结构性观察**：上面第 2/3/4 项构成一个**连片缺口** —— iLRM 与 LSRM 两篇 2026 新入库论文的主要靶子与主要对照**全部不在库里**，「前馈 3DGS / LRM」这条支线目前悬空。补 GS-LRM + Long-LRM + LIRM 的收益高于继续铺 Tier-2 新论文，因为它决定已入库的两篇能不能被正确解读。
 
 **P1 — 补了才有完整史**
 
-4. **前馈 NeRF 的根：PixelNeRF / LRM / MVSNeRF** — 这是上面时间轴错误的实质来源；**LRM 同时是已入库 4D-LRM 的根**。
-5. **前馈 3DGS 主线：PixelSplat / MVSplat / AnySplat**。
-6. **IGGT**（arXiv 2510.22706）— IGGT4D 的前身。
-7. **4D-GS** — 与 4D-LRM 的「直接回归」构成「canonical + 形变场」对照。
-8. **VGGT4D / AnyUp / MoGe-2** — HD-VGGT、MoGe 线各自的谱系缺口。
+1. **前馈 NeRF 的根：PixelNeRF / LRM / MVSNeRF** — 这是上面时间轴错误的实质来源；**LRM 同时是已入库 4D-LRM 与 LSRM 的根**。
+2. **前馈 3DGS 主线：PixelSplat / MVSplat / AnySplat** — 前两篇同时是 iLRM 的 baseline（pixelSplat RE10K 25.89@0.101 s、MVSplat DL3DV 6 视角 22.93）；**DepthSplat** 也在此列（iLRM 的 cost-volume 一线主要对照，且是「多视角变多反而退化」现象的实例）。
+3. **IGGT**（arXiv 2510.22706）— IGGT4D 的前身。
+4. **4D-GS** — 与 4D-LRM 的「直接回归」构成「canonical + 形变场」对照。
+5. **VGGT4D / AnyUp / MoGe-2** — HD-VGGT、MoGe 线各自的谱系缺口。
+6. **4DGT / NeoVerse**（2026-08-04 新增）— 新入库 [NoPo4D](../../papers/3d-reconstruction/2026-nopo4d.md) 标注的必要上游，是理解其监督方式的前提；同篇还缺 DGGT / AnySplat / NoPoSplat（后者已在 P0 第 1 项）。
 
 **P2 — 声明为边界，不建议补**
 
-9. **3D-free 分支（LVSM / SRT / PE-Fields）** 与 **mesh/SDF/occupancy 分支** — 综述覆盖但与本仓关注点（几何量精度、流式、metric）交集小。建议在本页显式**声明为范围边界**，而不是留成无限的欠账。
+1. **3D-free 分支（LVSM / SRT / PE-Fields）** 与 **mesh/SDF/occupancy 分支** — 综述覆盖但与本仓关注点（几何量精度、流式、metric）交集小。建议在本页显式**声明为范围边界**，而不是留成无限的欠账。
 
 > 补充新论文后：填好 frontmatter（2021 年前的标 `landmark: true`），运行 `python3 scripts/build_indices.py` 重建索引，本页状态同步更新。

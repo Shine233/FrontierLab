@@ -66,7 +66,7 @@ python3 scripts/frontier_scan.py diff --direction video-generation < candidates.
 
   ~~当前批次（3D 主线 12 篇）在办~~ → **2026-08-03 全部完成**：R³、Trust3R、AMB3R、StreamVGGT、E3D-Bench、前馈 3D 综述、Dens3R、VGGT-World、HD-VGGT、Glob3R、IGGT4D、4D-LRM 共 12 篇均 `status: analyzed`（332–578 行），已并入 4 个 3d-reconstruction 对比文件，`build_indices` / `scan_open_source` / `fix_inline_math` / `pytest` 全通过。下一步推 Tier-1 剩余 15 篇。
 
-  **Tier-1 剩余 15 篇**：
+  ~~Tier-1 剩余 15 篇 + GenCeption~~ → **2026-08-04 全部完成**（16 篇 `status: analyzed`）。同批新建 3 个对比文件（driving-world-model-objectives / multiview-efficiency-zeroshot-axes / visual-pretraining-paradigms），并把方向性判断从 KB-MEMORY 迁出到 5 个 `comparisons/<direction>/insights.md`。下一步推 Tier-2 共 33 篇。原清单：
   - 3d-reconstruction：2607.10840 OmniX、2607.19120 Latent Riemannian Flow Matching、2607.17171 VIDAR、2607.27194 VidMap
   - image-matching：2603.27542 MV-RoMa、2507.23371 VMatcher、2604.23670 Zero-Shot DINOv3-Match
   - vision-foundation-models：2506.09985 V-JEPA 2、2507.14137 Franca、2601.17237 C-RADIOv4
