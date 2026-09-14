@@ -4,7 +4,7 @@ title: "3D Reconstruction 方向判断沉淀"
 direction: [3d-reconstruction]
 status: living
 confidence: medium
-updated: 2026-08-04
+updated: 2026-09-09
 ---
 
 # 3D Reconstruction 方向判断沉淀
@@ -174,7 +174,24 @@ E3D-Bench 在统一协议下重跑了本方向多个方法，但它的口径**�
 
 核实手法见 skill [`open-source-tracking`](../../.claude/skills/open-source-tracking/SKILL.md)（四路核法、`false` vs `n/a` 判据、许可证双份检查）。
 
-## 9. 谱系断裂：本方向已知的承重节点缺口
+## 9. 一旦地图里存了非几何断言，后端优化就成了新的一致性问题
+
+本方向绝大多数工作只维护几何状态，这掩盖了一个结构性问题：**位姿被后端改写时，几何可以无痛重投影，离散断言不行。** 点图跟着新位姿重算即可；但「这个把手属于那个抽屉」这类断言一旦写死在世界坐标里，后端每次优化都可能让它悄悄失效——而且失效不报错，只是变成一条错边。
+
+[Functional-SLAM](../../papers/3d-reconstruction/2026-functional-slam.md) 是本库第一篇正面处理它的工作，答案有两层，都可移植：
+
+- **几何存在锚定关键帧的局部坐标系里**，全局位置每次从该锚帧最新位姿动态恢复，而不是一次写死世界坐标。这样后端一改历史位姿，存量语义节点的几何自动跟上。
+- **离散断言不靠单帧提交，靠跨帧证据累积**：单帧只产生「支持度」，累加到足够且近期最优选择一致才提交成边。这治的是另一半问题——单帧视角下遮挡/重叠导致的归属歧义。
+
+两层对应两种不同的失效源（后端改写 vs 单帧歧义），消融里因果分离得很干净：去掉时序边后验只影响边（triplet R@5 −9.59，node R@3 仅 −0.47），去掉节点稳定化则同时抬 ATE 和掉召回。
+
+**这条判断的适用面远超功能场景图**：任何在流式几何管线上挂开放词表实例、物体级 ID、语义标签或拓扑关系的方法都会遇到同一问题。本库已入库的 [IGGT4D](../../papers/3d-reconstruction/2026-iggt4d.md) 维护开放词表实例分支，但它没有后端，因此尚未暴露这个问题——一旦给它接上位姿图优化就会撞上。
+
+**同时记住一个负面证据**：附录 E 把基线统一换成 SAM3 前端后，离线方法的数字普遍**变差**（OpenFunGraph 在 SceneFun3D 上 node R@3 从 50.16 掉到 43.57），论文解释是离线管线与其原前端的输出分布（候选数量、框尺度、父子包含、尺寸过滤阈值）深度耦合。含义是**这一族方法的公开数字跨前端不可迁移**——本库任何「换前端做横向比较」的分析都得先验证这一点，不能默认换个更强的分割器就是公平升级。
+
+论证：[Streaming 对比 §4.9](streaming-3d-reconstruction.md) ｜ 证据强度：**单篇 + 论文自报消融**（anchor 锚定与证据累积的收益只有本篇一组数字，未经第三方复现；前端耦合那条是论文自己做的对照实验，方向可信但幅度需重跑）
+
+## 10. 谱系断裂：本方向已知的承重节点缺口
 
 按「缺它则已入库论文挂不上根」排序（两篇独立诊断一致）：
 
@@ -187,7 +204,7 @@ E3D-Bench 在统一协议下重跑了本方向多个方法，但它的口径**�
 
 缺口全表与补齐路线：[development-survey.md](development-survey.md)
 
-## 10. 优先级最高的自建实验
+## 11. 优先级最高的自建实验
 
 按「成本 ÷ 结论通用性」排序，均不需要训练：
 
@@ -203,8 +220,8 @@ E3D-Bench 在统一协议下重跑了本方向多个方法，但它的口径**�
 
 本文件不引一手论文，所有数字与论证均在以下 comparison 文件内，按 §x 索引：
 
-- [visual-geometry-foundation-models.md](visual-geometry-foundation-models.md) —— §1/§2/§3/§4/§5/§6/§7/§8/§10 的论证处
-- [streaming-3d-reconstruction.md](streaming-3d-reconstruction.md) —— §2/§4 的论证处
-- [development-survey.md](development-survey.md) —— §9 的缺口全表与时间轴
+- [visual-geometry-foundation-models.md](visual-geometry-foundation-models.md) —— §1/§2/§3/§4/§5/§6/§7/§8/§11 的论证处
+- [streaming-3d-reconstruction.md](streaming-3d-reconstruction.md) —— §2/§4/§9 的论证处
+- [development-survey.md](development-survey.md) —— §10 的缺口全表与时间轴
 - [scene-representation-paradigms.md](scene-representation-paradigms.md) —— 表示范式分类
 - 跨方向的工作方法（四路核法、arXiv id 核实、奖项核实）在 [`KB-MEMORY.md`](../../KB-MEMORY.md)

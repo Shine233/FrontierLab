@@ -2,10 +2,10 @@
 type: method-comparison
 title: "Streaming 3D Reconstruction Methods"
 direction: [3d-reconstruction, robotics-autonomous-driving]
-methods: [LingBot-Map, Stream3R, Wint3R, TTT3R, CUT3R, InfiniteVGGT, SLAM3R, Spann3R, StreamVGGT, MAGiSt3R, MUSt3R, MASt3R-SLAM, IGGT4D, R3, VidMap]
+methods: [LingBot-Map, Stream3R, Wint3R, TTT3R, CUT3R, InfiniteVGGT, SLAM3R, Spann3R, StreamVGGT, MAGiSt3R, MUSt3R, MASt3R-SLAM, IGGT4D, R3, VidMap, Functional-SLAM]
 status: initial-completed
 confidence: medium
-updated: 2026-08-03
+updated: 2026-09-09
 ---
 
 # Streaming 3D Reconstruction 方法横向对比
@@ -165,6 +165,18 @@ Streaming 3D reconstruction 的核心目标是：在视频帧持续到达时，�
 - **它的第二个支柱对本表方法可直接移植**：度量单目深度不作硬约束，而是配一个可优化的逐图尺度 $s\_i$ 当软先验，专治纯旋转、低视差、前向运动这类多视图几何本身欠定的退化配置。消融极干净——从全局定位里拿掉深度先验，LaMAR 100m 窗口 AUC 从 **89.3 崩到 13.6**。而这些退化配置正是本表因果方法漂移最厉害的地方。
 
 **两条必须一起记的限制**：(1) VidMap 的 Table 1 **两个区块跨列不可比**（LoGeR / VGGT-SLAM2 / Lingbot-Map / DA3-Long 标注 "cannot use calibration"，DPV-SLAM / DROID-W / MP-SfM 标注 "requires calibration"），上面引的数字只在同一区块内成立；(2) 官方 README 自承复现数值与论文不一致（"Results differ from the paper due to a newer COLMAP revision, higher loop-closure loss weights"）——代码 Apache-2.0、无需训练、可直接跑，但**跑出来对不上论文**。引用时必须标为论文自报值。
+
+## 4.9 正交补充：Functional-SLAM 维护的是语义状态，不是几何状态
+
+[Functional-SLAM](../../papers/3d-reconstruction/2026-functional-slam.md)（CoRL 2026）**不进本表主排名**——它不产出新的几何能力，几何后端直接就是本表已有的 [MASt3R-SLAM](../../papers/3d-reconstruction/2024-mast3r-slam.md)，跟踪目标一字未改。但它值得在此单列，因为它把 §4.7 那张「机制轴」表补上了一条**正交的轴**：表里四条轴（隐式压缩状态 / 显式缓存淘汰 / KV-cache / 显式优化后端）维护的都是**几何状态**，而它在线维护的是**语义-功能状态**（对象 - 交互元件 - 功能关系的三元组图）。
+
+它回答了本表所有方法共同回避的一个问题：**后端改写历史位姿时，存量的非几何状态怎么同步。** 纯几何方法没这个问题（位姿一改，点图跟着重投影即可）；一旦地图里存了「这个把手属于那个抽屉」这类离散断言，后端每次优化都可能让它失效。它的答案是 **anchor 关键帧局部坐标系**：每个功能节点的几何存在某个锚定关键帧的局部系里，全局位置每次从该锚帧的最新位姿动态恢复，而不是一次写死世界坐标。这个思路对本表任何想在流式管线上挂语义/实例状态的方法都直接可用——包括 [IGGT4D](../../papers/3d-reconstruction/2026-iggt4d.md) 的开放词表实例分支（它目前没有后端，也就没遇到这个问题）。
+
+反向的收益也成立：维护好的功能拓扑可以**反哺回环候选**。§4.7 判断「纯前馈方法都没有回环修正，要重访修正必须付优化层代价」，这篇给优化层本身加了一条新的候选来源——在视觉检索因外观重复/纹理退化而漏检时，用功能拓扑签名（graphlet + 语义兼容 + 形状一致）补候选。效果**强条件性**：FunGraph3D（有回环）上 ATE RMSE 比 MASt3R-SLAM 降 16.3%，SceneFun3D（纹理丰富、回环极少）上仅持平，论文自己把后者解释为"视觉线索已足够"。也就是说这条增益只在视觉检索本就吃力的场景兑现，不是普适改进。
+
+**必须一起记的代价**：它不是实时。语义感知（RAM++ + DeepSeek-V4-Flash + SAM3）单帧 2040 ms，占了整条管线的 83%，端到端 **0.377 FPS**；官方 RT 变体靠「非关键帧跳过语义 + SAM3 分辨率 1008→672」提到 **0.920 FPS**，仍在 1 FPS 以下。所以"online"在这篇里指的是**递归维护地图状态**（对得上本表的 causal 口径），不是本表 LingBot-Map 那种 20 FPS 意义上的实时。选型时这是两件事。
+
+分析笔记：[Functional-SLAM](../../papers/3d-reconstruction/2026-functional-slam.md)
 
 ## 5. 复现优先级
 

@@ -33,7 +33,7 @@
 | [Xiaomi Auto World Model / JointWM](.././papers/world-models/2026-xiaomi-auto-world-model.md) | 2026 | closed | closed | 2026-08-03 | — |
 | [Zero-Shot DINOv3-Based Image Matching via Many-to-Many Association](.././papers/image-matching/2026-zeroshot-dinov3-match.md) | 2026 | closed | closed | 2026-08-03 | [repo](https://github.com/LIAS-CUHKSZ/Zero-Shot-DINOv3-Image-Matching) |
 
-## 仅推理开源（15）
+## 仅推理开源（16）
 
 | Paper | Year | open_source | training | 上次核实 | Repo |
 |---|---:|---|---|---|---|
@@ -45,6 +45,7 @@
 | [RoMa v2](.././papers/image-matching/2025-romav2.md) | 2025 | open | closed | 2026-08-03 | [repo](https://github.com/Parskatt/romav2) |
 | [WinT3R](.././papers/3d-reconstruction/2025-wint3r.md) | 2025 | open | closed | 2026-08-03 | [repo](https://github.com/LiZizun/WinT3R) |
 | [C-RADIOv4 (Tech Report)](.././papers/vision-foundation-models/2026-c-radiov4.md) | 2026 | open | closed | 2026-08-03 | [repo](https://github.com/NVlabs/RADIO) |
+| [Functional-SLAM](.././papers/3d-reconstruction/2026-functional-slam.md) | 2026 | open | n/a | 2026-09-09 | [repo](https://github.com/Hbelief1998/Functional-SLAM-CoRL_2026) |
 | [LingBot-Map](.././papers/3d-reconstruction/2026-lingbot-map.md) | 2026 | open | closed | 2026-08-03 | [repo](https://github.com/robbyant/lingbot-map) |
 | [LoMa](.././papers/image-matching/2026-loma.md) | 2026 | open | closed | 2026-08-03 | [repo](https://github.com/davnords/LoMa) |
 | [MetricAnything](.././papers/3d-reconstruction/2026-metric-anything.md) | 2026 | open | closed | 2026-08-04 | [repo](https://github.com/metric-anything/metric-anything) |

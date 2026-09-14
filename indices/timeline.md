@@ -7,6 +7,7 @@
 - [DreamZero](.././papers/world-models/2026-dreamzero.md) — 
 - [FastForward](.././papers/visual-localization/2026-fastforward.md) — 把场景表示压成「几百到几千个带 3D 锚点的图像特征」的随机集合：从 posed mapping images 随机抽 N 个 ViT 特征、各自附上射线编码（相机位置 + 视线方向），query 与这个集合在一次前馈里做 self/cross attention 直接回归 query 的场景坐标，再 PnP-RANSAC 解位姿。建图时间从 SCR 的 5–25 分钟、SfM 的数小时压到只剩一次检索（3–8 秒）。
 - [FoundationGeo](.././papers/3d-reconstruction/2026-foundationgeo.md) — 两阶段单目度量几何：Stage-1 用 DINOv3 初始化的 ViT 在 10.2M 多域样本上训一个仿射不变（relative）点图模型；Stage-2 冻结/复用该 backbone，加一组逐像素空间标定场（scale field S + ray-direction 修正场 Δ）把 relative 几何显式桥接到 metric 尺度，产出度量一致的 3D point map。
+- [Functional-SLAM](.././papers/3d-reconstruction/2026-functional-slam.md) — 把功能场景图（对象 - 交互元件 - 功能关系）从离线后处理搬进 SLAM 的在线地图状态：节点几何锚定在 anchor 关键帧局部坐标系里随后端优化同步，功能边靠跨帧证据累积到稳定才提交，并把维护好的功能拓扑反哺回环候选生成。
 - [GenCeption: Video Generation Models are General-Purpose Vision Learners](.././papers/vision-foundation-models/2026-genception.md) — 把预训练的文本到视频生成扩散骨干直接当作前馈感知模型的基座，用文本指令驱动统一输出深度/法向/相机位姿/分割/3D 关键点，并论证视频生成预训练比 V-JEPA / VideoMAE 更适合作为通用视觉预训练范式。
 - [Glob3R](.././papers/3d-reconstruction/2026-glob3r.md) — 把 3D 基础模型的前馈几何预测接进全局 SfM 管线（MASt3R-SfM 路线的后继），用学习到的先验替代传统两视图几何初始化
 - [HD-VGGT](.././papers/3d-reconstruction/2026-hd-vggt.md) — 不改注意力机制、不把主干抬到高分辨率，而是拆成双分支：低分辨率分支（原版 VGGT 主干）在 518×518 上解全局几何与位姿，高分辨率分支用「高分辨率原图作为引导」的学习式特征上采样把粗特征抬到全分辨率，再接一个 6 层浅层 refiner 做局部注意力精化——从而拿到高分辨率的监督与细节而不付出全分辨率全局注意力的 16 倍代价；另加一个训练无关的 Feature Modulation，用跨视图 Gram 矩阵的时序方差找出重复纹理/弱纹理/高光处的不稳定 token，在浅层把它们的 Key 向量置零以阻断误差传播。
@@ -38,7 +39,7 @@
 - [Xiaomi Auto World Model / JointWM](.././papers/world-models/2026-xiaomi-auto-world-model.md) — 
 - [Zero-Shot DINOv3-Based Image Matching via Many-to-Many Association](.././papers/image-matching/2026-zeroshot-dinov3-match.md) — 不训练、直接用 DINOv3 特征做匹配：承认通用特征语义强但几何歧义大（最近邻常是错的几何对应），因此保留多对多关联并把估计写成极大似然推断，据此导出两阶段 LO-RANSAC，配合层选择与位置偏置校正形成零样本管线。
 
-方向分布：3d-reconstruction: 24, dense-vision: 7, depth-estimation: 1, efficient-training-inference: 2, evaluation-benchmarks: 8, generation-diffusion: 6, image-matching: 3, monocular-depth: 2, multi-agent: 1, online-streaming: 1, robotics-autonomous-driving: 12, vision-foundation-models: 3, visual-localization: 4, world-models: 7
+方向分布：3d-reconstruction: 25, dense-vision: 7, depth-estimation: 1, efficient-training-inference: 2, evaluation-benchmarks: 8, generation-diffusion: 6, image-matching: 3, monocular-depth: 2, multi-agent: 1, online-streaming: 1, robotics-autonomous-driving: 13, slam: 1, vision-foundation-models: 3, visual-localization: 4, world-models: 7
 
 ## 2025
 

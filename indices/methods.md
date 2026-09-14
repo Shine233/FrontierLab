@@ -191,6 +191,7 @@
 ## dense-visual-slam
 
 - [MASt3R-SLAM](.././papers/3d-reconstruction/2024-mast3r-slam.md) （2024）
+- [Functional-SLAM](.././papers/3d-reconstruction/2026-functional-slam.md) （2026）
 
 ## depth-camera-slam
 
@@ -259,6 +260,7 @@
 
 - [MASt3R-SLAM](.././papers/3d-reconstruction/2024-mast3r-slam.md) （2024）
 - [STream3R](.././papers/3d-reconstruction/2025-stream3r.md) （2025）
+- [Functional-SLAM](.././papers/3d-reconstruction/2026-functional-slam.md) （2026）
 
 ## dynamic-3d-reconstruction
 
@@ -381,6 +383,10 @@
 ## frozen-backbone-adapter
 
 - [AMB3R](.././papers/3d-reconstruction/2025-amb3r.md) （2025）
+
+## functional-scene-graph
+
+- [Functional-SLAM](.././papers/3d-reconstruction/2026-functional-slam.md) （2026）
 
 ## gaussian-process-match-decoder
 
@@ -657,6 +663,10 @@
 
 - [NoPo4D](.././papers/3d-reconstruction/2026-nopo4d.md) （2026）
 
+## online-scene-graph-mapping
+
+- [Functional-SLAM](.././papers/3d-reconstruction/2026-functional-slam.md) （2026）
+
 ## online-streaming-reconstruction
 
 - [Spann3R](.././papers/3d-reconstruction/2024-spann3r.md) （2024）
@@ -665,6 +675,10 @@
 - [TTT3R](.././papers/3d-reconstruction/2025-ttt3r.md) （2025）
 - [WinT3R](.././papers/3d-reconstruction/2025-wint3r.md) （2025）
 - [MAGiSt3R](.././papers/3d-reconstruction/2026-magist3r.md) （2026）
+
+## open-vocabulary-perception
+
+- [Functional-SLAM](.././papers/3d-reconstruction/2026-functional-slam.md) （2026）
 
 ## patchmatch-multi-view-stereo
 
@@ -723,6 +737,7 @@
 ## pose-graph-optimization
 
 - [MASt3R-SLAM](.././papers/3d-reconstruction/2024-mast3r-slam.md) （2024）
+- [Functional-SLAM](.././papers/3d-reconstruction/2026-functional-slam.md) （2026）
 - [MAGiSt3R](.././papers/3d-reconstruction/2026-magist3r.md) （2026）
 
 ## predicted-covariance

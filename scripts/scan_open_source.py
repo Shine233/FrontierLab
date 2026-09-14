@@ -28,7 +28,7 @@ def _norm(v):
     if v is False:
         return "closed"
     s = str(v or "").strip().lower()
-    if s in ("true", "yes"):
+    if s in ("true", "yes", "open"):
         return "open"
     if s in ("false", "no"):
         return "closed"

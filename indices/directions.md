@@ -42,6 +42,7 @@
 - [WinT3R](.././papers/3d-reconstruction/2025-wint3r.md) （2025）
 - [D4RT](.././papers/3d-reconstruction/2026-d4rt.md) （2026）
 - [FoundationGeo](.././papers/3d-reconstruction/2026-foundationgeo.md) （2026）
+- [Functional-SLAM](.././papers/3d-reconstruction/2026-functional-slam.md) （2026）
 - [Glob3R](.././papers/3d-reconstruction/2026-glob3r.md) （2026）
 - [HD-VGGT](.././papers/3d-reconstruction/2026-hd-vggt.md) （2026）
 - [IGGT4D](.././papers/3d-reconstruction/2026-iggt4d.md) （2026）
@@ -201,6 +202,7 @@
 - [OmniVGGT](.././papers/3d-reconstruction/2025-omnivggt.md) （2025）
 - [Reloc3r](.././papers/visual-localization/2025-reloc3r.md) （2025）
 - [DreamZero](.././papers/world-models/2026-dreamzero.md) （2026）
+- [Functional-SLAM](.././papers/3d-reconstruction/2026-functional-slam.md) （2026）
 - [LingBot-Map](.././papers/3d-reconstruction/2026-lingbot-map.md) （2026）
 - [MetricAnything](.././papers/3d-reconstruction/2026-metric-anything.md) （2026）
 - [Pi3](.././papers/3d-reconstruction/2026-pi3.md) （2026）
@@ -225,6 +227,7 @@
 - [MASt3R-SLAM](.././papers/3d-reconstruction/2024-mast3r-slam.md) （2024）
 - [AMB3R](.././papers/3d-reconstruction/2025-amb3r.md) （2025）
 - [MegaSaM](.././papers/3d-reconstruction/2025-megasam.md) （2025）
+- [Functional-SLAM](.././papers/3d-reconstruction/2026-functional-slam.md) （2026）
 
 ## video-4d
 
