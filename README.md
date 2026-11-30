@@ -4,6 +4,12 @@
 
 写作与维护约定见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
+## 网页工作台设计样例
+
+运行 `python3 scripts/serve_preview.py --port 8765`，打开 `http://127.0.0.1:8765`，可切换浅色知识工作台与深色探索图谱。样例读取真实论文、谱系、对比与 Git 历史；批注和实验说明仅保存为本浏览器草稿。
+
+[交互样例说明](.planning/sketches/001-knowledge-workspace/README.md) · [完整系统设计提案（待确认）](docs/superpowers/specs/2026-11-30-frontierlab-workspace-design.md)
+
 ## 按方向进入
 
 | 方向 | 论文 | 从这里开始 |
