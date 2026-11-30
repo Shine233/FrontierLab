@@ -1,0 +1,20 @@
+[
+  {
+    "file": "assets/image-matching/2026-geostereo/figure-1.jpg",
+    "url": "https://arxiv.org/html/2607.24024v2/image/output.jpg",
+    "caption": "Figure 1. Zero-shot predictions on diverse indoor scenes, including robotics setups, office, reflective surfaces, and large open interiors. Given a stereo image pair, our method predicts disparity, surface normals, and metric point cloud reconstructions.",
+    "figure_id": "S0.F1"
+  },
+  {
+    "file": "assets/image-matching/2026-geostereo/figure-2.png",
+    "url": "https://arxiv.org/html/2607.24024v2/test.png",
+    "caption": "Figure 2. GeoStereo jointly predicts disparity and surface normals from a stereo pair. The estimated geometry can be further used for metric point cloud and image relighting.",
+    "figure_id": "S1.F2"
+  },
+  {
+    "file": "assets/image-matching/2026-geostereo/figure-3.png",
+    "url": "https://arxiv.org/html/2607.24024v2/pipe.png",
+    "caption": "Figure 3. Overview of the proposed GeoStereo framework. A stereo pair is first\nprocessed by a weight-shared stereo encoder, followed by cost\naggregation and ConvGRU-based refinement to predict the initial and\nfinal disparities. The initial disparity is converted into a\ngeometry-aware normal prior and is also used to warp the right image\ninto the left view. The disparity to normal initialization and aligned\ncross-view condition guide the diffusion-based U-Net, whose refined\nlatent is decoded to produce the final normal map. Diagram showing the flow of stereo images through a shared encoder, aggregation, disparity prediction, ConvGRU refinement, and a diffusion-based U-Net to produce a normal map.",
+    "figure_id": "S1.F3"
+  }
+]

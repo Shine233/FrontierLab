@@ -9,7 +9,7 @@ code: ""
 github: ""
 open_source: unknown
 license: ""
-training_open_source: "unknown"  # true | false | unknown | "\\": 公开仓库主要是推理/demo/模型代码，未提供训练代码
+training_open_source: "unknown"  # true | partial | false | n/a | unknown；训练覆盖范围与缺口见复现判断
 direction: []
 method_family: []
 tasks: []

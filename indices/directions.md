@@ -30,6 +30,7 @@
 - [iLRM](.././papers/3d-reconstruction/2025-ilrm.md) （2025）
 - [MapAnything](.././papers/3d-reconstruction/2025-mapanything.md) （2025）
 - [MegaSaM](.././papers/3d-reconstruction/2025-megasam.md) （2025）
+- [MoGe-2](.././papers/3d-reconstruction/2025-moge2.md) （2025）
 - [MonST3R](.././papers/3d-reconstruction/2025-monst3r.md) （2025）
 - [MUSt3R](.././papers/3d-reconstruction/2025-must3r.md) （2025）
 - [OmniVGGT](.././papers/3d-reconstruction/2025-omnivggt.md) （2025）
@@ -40,12 +41,16 @@
 - [TTT3R](.././papers/3d-reconstruction/2025-ttt3r.md) （2025）
 - [VGGT](.././papers/3d-reconstruction/2025-vggt.md) （2025）
 - [WinT3R](.././papers/3d-reconstruction/2025-wint3r.md) （2025）
+- [Anchor3R](.././papers/3d-reconstruction/2026-anchor3r.md) （2026）
+- [ATSplat](.././papers/3d-reconstruction/2026-atsplat.md) （2026）
 - [D4RT](.././papers/3d-reconstruction/2026-d4rt.md) （2026）
 - [FoundationGeo](.././papers/3d-reconstruction/2026-foundationgeo.md) （2026）
 - [Functional-SLAM](.././papers/3d-reconstruction/2026-functional-slam.md) （2026）
+- [GenSplatCodec](.././papers/3d-reconstruction/2026-gensplatcodec.md) （2026）
 - [Glob3R](.././papers/3d-reconstruction/2026-glob3r.md) （2026）
 - [HD-VGGT](.././papers/3d-reconstruction/2026-hd-vggt.md) （2026）
 - [IGGT4D](.././papers/3d-reconstruction/2026-iggt4d.md) （2026）
+- [Instant NuRec](.././papers/3d-reconstruction/2026-instant-nurec.md) （2026）
 - [Latent Riemannian Flow Matching for Geometry-Grounded 3D Foundation Models](.././papers/3d-reconstruction/2026-latent-riemannian-fm.md) （2026）
 - [LingBot-Map](.././papers/3d-reconstruction/2026-lingbot-map.md) （2026）
 - [LoMa](.././papers/image-matching/2026-loma.md) （2026）
@@ -53,6 +58,7 @@
 - [MAGiSt3R](.././papers/3d-reconstruction/2026-magist3r.md) （2026）
 - [MetricAnything](.././papers/3d-reconstruction/2026-metric-anything.md) （2026）
 - [MoGe-3](.././papers/3d-reconstruction/2026-moge3.md) （2026）
+- [NoDrift3R](.././papers/3d-reconstruction/2026-nodrift3r.md) （2026）
 - [NoPo4D](.././papers/3d-reconstruction/2026-nopo4d.md) （2026）
 - [OmniX: Any-view and Any-time 4D Reconstruction via Feed-forward Trajectory Fields](.././papers/3d-reconstruction/2026-omnix.md) （2026）
 - [Pi3](.././papers/3d-reconstruction/2026-pi3.md) （2026）
@@ -144,6 +150,7 @@
 ## generation-diffusion
 
 - [DreamZero](.././papers/world-models/2026-dreamzero.md) （2026）
+- [τ0-VLA](.././papers/world-models/2026-tau0-vla.md) （2026）
 - [X-Cache](.././papers/efficient-training-inference/2026-x-cache.md) （2026）
 - [X-Foresight](.././papers/world-models/2026-x-foresight.md) （2026）
 - [X-Mind](.././papers/world-models/2026-x-mind.md) （2026）
@@ -157,8 +164,11 @@
 - [RoMa](.././papers/image-matching/2024-roma.md) （2024）
 - [RoMa v2](.././papers/image-matching/2025-romav2.md) （2025）
 - [VMatcher: State-Space Semi-Dense Local Feature Matching](.././papers/image-matching/2025-vmatcher.md) （2025）
+- [AnyMatch](.././papers/image-matching/2026-anymatch.md) （2026）
+- [GeoStereo](.././papers/image-matching/2026-geostereo.md) （2026）
 - [LoMa](.././papers/image-matching/2026-loma.md) （2026）
 - [MV-RoMa: From Pairwise Matching into Multi-View Track Reconstruction](.././papers/image-matching/2026-mv-roma.md) （2026）
+- [REDI-Match](.././papers/image-matching/2026-redi-match.md) （2026）
 - [Zero-Shot DINOv3-Based Image Matching via Many-to-Many Association](.././papers/image-matching/2026-zeroshot-dinov3-match.md) （2026）
 
 ## monocular-depth
@@ -208,6 +218,7 @@
 - [Pi3](.././papers/3d-reconstruction/2026-pi3.md) （2026）
 - [R3](.././papers/3d-reconstruction/2026-r3.md) （2026）
 - [Reloc-VGGT](.././papers/visual-localization/2026-reloc-vggt.md) （2026）
+- [τ0-VLA](.././papers/world-models/2026-tau0-vla.md) （2026）
 - [VGGT-Omega](.././papers/3d-reconstruction/2026-vggt-omega.md) （2026）
 - [X-Cache](.././papers/efficient-training-inference/2026-x-cache.md) （2026）
 - [X-Foresight](.././papers/world-models/2026-x-foresight.md) （2026）
@@ -242,10 +253,14 @@
 - [DINOv2](.././papers/vision-foundation-models/2023-dinov2.md) （2023）
 - [DINOv3](.././papers/vision-foundation-models/2025-dinov3.md) （2025）
 - [Franca: Nested Matryoshka Clustering for Scalable Visual Representation Learning](.././papers/vision-foundation-models/2025-franca.md) （2025）
+- [Meta CLIP 2](.././papers/vision-foundation-models/2025-metaclip2.md) （2025）
+- [OpenVision](.././papers/vision-foundation-models/2025-openvision.md) （2025）
 - [V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning](.././papers/vision-foundation-models/2025-vjepa2.md) （2025）
 - [C-RADIOv4 (Tech Report)](.././papers/vision-foundation-models/2026-c-radiov4.md) （2026）
+- [LingBot-Vision](.././papers/vision-foundation-models/2026-dense-spatial-pretraining.md) （2026）
 - [GenCeption: Video Generation Models are General-Purpose Vision Learners](.././papers/vision-foundation-models/2026-genception.md) （2026）
 - [VGGT-Omega](.././papers/3d-reconstruction/2026-vggt-omega.md) （2026）
+- [ViT Need More Than Registers](.././papers/vision-foundation-models/2026-vit-more-than-registers.md) （2026）
 
 ## visual-localization
 
@@ -255,22 +270,38 @@
 - [MASt3R](.././papers/3d-reconstruction/2024-mast3r.md) （2024）
 - [MASt3R-SLAM](.././papers/3d-reconstruction/2024-mast3r-slam.md) （2024）
 - [RoMa](.././papers/image-matching/2024-roma.md) （2024）
+- [ACE-G](.././papers/visual-localization/2025-ace-g.md) （2025）
+- [GRLoc](.././papers/visual-localization/2025-grloc.md) （2025）
 - [MUSt3R](.././papers/3d-reconstruction/2025-must3r.md) （2025）
 - [Reloc3r](.././papers/visual-localization/2025-reloc3r.md) （2025）
 - [RoMa v2](.././papers/image-matching/2025-romav2.md) （2025）
 - [FastForward](.././papers/visual-localization/2026-fastforward.md) （2026）
+- [L³](.././papers/visual-localization/2026-l3.md) （2026）
 - [LoMa](.././papers/image-matching/2026-loma.md) （2026）
 - [MultiLoc](.././papers/visual-localization/2026-multiloc.md) （2026）
+- [RIC-Loc](.././papers/visual-localization/2026-reference-induced-consensus.md) （2026）
 - [Reloc-VGGT](.././papers/visual-localization/2026-reloc-vggt.md) （2026）
 
 ## world-models
 
+- [Cosmos-Drive-Dreams](.././papers/world-models/2025-cosmos-drive-dreams.md) （2025）
 - [Epona](.././papers/world-models/2025-epona.md) （2025）
+- [FutureSightDrive](.././papers/world-models/2025-futuresightdrive.md) （2025）
 - [GeoDrive](.././papers/world-models/2025-geodrive.md) （2025）
+- [OmniNWM](.././papers/world-models/2025-omninwm.md) （2025）
 - [V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning](.././papers/vision-foundation-models/2025-vjepa2.md) （2025）
 - [World4Drive](.././papers/world-models/2025-world4drive.md) （2025）
 - [DreamZero](.././papers/world-models/2026-dreamzero.md) （2026）
+- [DriveWAM](.././papers/world-models/2026-drivewam.md) （2026）
+- [Genie Sim PanoWorld](.././papers/world-models/2026-genie-sim-panoworld.md) （2026）
+- [GeoWorldAD](.././papers/world-models/2026-geoworldad.md) （2026）
+- [M⁴World](.././papers/world-models/2026-m4world.md) （2026）
+- [OmniDreams](.././papers/world-models/2026-omnidreams.md) （2026）
+- [Orbis 2](.././papers/world-models/2026-orbis2.md) （2026）
+- [OWMDrive](.././papers/world-models/2026-owmdrive.md) （2026）
+- [τ0-VLA](.././papers/world-models/2026-tau0-vla.md) （2026）
 - [VGGT-World](.././papers/3d-reconstruction/2026-vggt-world.md) （2026）
+- [WCog-VLA](.././papers/world-models/2026-wcog-vla.md) （2026）
 - [X-Cache](.././papers/efficient-training-inference/2026-x-cache.md) （2026）
 - [X-Foresight](.././papers/world-models/2026-x-foresight.md) （2026）
 - [X-Mind](.././papers/world-models/2026-x-mind.md) （2026）

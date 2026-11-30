@@ -62,9 +62,9 @@ venue: ""
 arxiv: ""
 code: ""
 github: ""
-open_source: unknown      # open | closed | unknown
+open_source: unknown      # true | false | unknown；优先使用布尔值
 license: ""
-training_open_source: "unknown"  # open | closed | n/a | unknown
+training_open_source: "unknown"  # true | partial | false | n/a | unknown
 oss_last_checked: ""     # YYYY-MM-DD，开源状态核实日期
 direction: []
 method_family: []
@@ -102,6 +102,12 @@ updated: 2026-07-28
 
 落盘 SOP 见 [`skills/concept-note/SKILL.md`](skills/concept-note/SKILL.md)（**手动触发**：会话里喊「记下来」/`/concept-note`）。
 
+## Codex 技能发现
+
+`.agents/skills` 链接到本仓库的 `skills/`，与 Claude 复用同一份 SOP。Codex 按 `SKILL.md` 的描述自动选择匹配技能，也可用 `$paper-read`、`$deep-analysis` 等显式调用。自动选择只响应当前任务，不会启动后台定时扫描；`concept-note` 仍仅在用户要求「记下来 / 落盘」时执行。
+
+批量深度分析采用 `KB-MEMORY.md` 最新决策：核实来源和骨架后，单篇代理逐节直接编辑文件，独立核查读取磁盘；不运行已知会停滞的 `.superpowers/create-papers.js` / `deepen-papers.js`。新增或修改技能可自动发现；若当前客户端未刷新，在下一轮或重启 Codex 后查看 `/skills`。
+
 ## 工作流
 
 1. **新论文进入**：复制 [`papers/_template.md`](papers/_template.md) 到 `papers/<direction>/<year>-<slug>.md`。
@@ -135,7 +141,7 @@ rg "method_family:|feed-forward|3DGS|test-time" papers comparisons
 - **概念正文只写一处**：`learning/basics-*.md` 是唯一事实源，方向前置地图只做编排与链接，论文正文只写「这篇哪里用到它」。
 - **结论先行**：每份分析开头给出 3-5 条可复用结论，再展开证据。
 - **证据与推断分开**：明确哪些来自论文/代码/实验，哪些是个人判断。
-- **开源状态显式记录**：`open_source` / `training_open_source` / `oss_last_checked` 三个字段成组更新。公开仓库若只是推理/demo/模型代码而非训练代码，`training_open_source` 记 `closed`。
+- **开源状态显式记录**：`open_source` / `training_open_source` / `oss_last_checked` 三个字段成组更新。方法确实经过训练而只公开推理/demo/模型代码时，`training_open_source` 记 `false`；仅部分训练公开记 `partial`，无需训练的新方法记 `n/a`，证据不足记 `unknown`。
 - **复现诚实记录**：失败、环境不一致、指标无法对齐都要保留。
 - **对比维度稳定**：同方向对比复用相同维度，方便持续追加新方法。
 - **不提交大文件**：数据集、模型权重、缓存只记录路径、来源、hash、许可证。

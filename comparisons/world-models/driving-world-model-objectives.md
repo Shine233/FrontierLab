@@ -2,10 +2,10 @@
 type: method-comparison
 title: "驾驶世界模型的三种目标：生成器（Epona）/ 评分器（World4Drive）/ 可控编辑器（GeoDrive）"
 direction: [world-models, robotics-autonomous-driving, generation-diffusion]
-methods: [Epona, World4Drive, GeoDrive, Vista, DrivingWorld, LAW, X-World, JointWM]
+methods: [Epona, World4Drive, GeoDrive, Vista, DrivingWorld, LAW, X-World, JointWM, Cosmos-Drive-Dreams, OmniNWM, DriveWAM, OmniDreams, OWMDrive, WCog-VLA, M4World, GeoWorldAD]
 status: initial-completed
 confidence: medium
-updated: 2026-08-03
+updated: '2026-11-30'
 ---
 
 # 驾驶世界模型的三种目标：生成器 / 评分器 / 可控编辑器
@@ -22,7 +22,7 @@ updated: 2026-08-03
 | **评分器** | [World4Drive](../../papers/world-models/2025-world4drive.md) | 想象 K 个意图下的未来潜表示，用特征距离选轨迹。**不解码像素** | 观测 → 动作 | **Apache-2.0，训练+推理全开**（注意 `master` 分支） | 只要零标注规划、算力紧、不需要可视化 |
 | **可控编辑器** | [GeoDrive](../../papers/world-models/2025-geodrive.md) | 按给定轨迹渲染出「那条轨迹下会看到什么」 | 动作 → 观测 | **空壳仓库，不可复现** | counterfactual 分析 / 闭环渲染器；完全不能用来规划 |
 
-**一句话**：**要动手做 → Epona**（三篇里唯一 MIT + 训练码 + 训练数据全公开）；**只要规划且预算紧 → World4Drive**（不生成像素，链路便宜一个量级）；**要「如果当时向左避让会怎样」→ GeoDrive 的思路**（但代码不存在，14 个月未动）。
+**原三篇的任务入口**：Epona 联合视频与规划，World4Drive 潜空间选轨迹，GeoDrive 按动作编辑视频；代码状态保留 2026-08-03 核查时点。2026-11-30 新增的数据生成、流式闭环传感器仿真和占据规划路线见 §9，不把这些不同输出放入同一总排名。
 
 **三篇共同的时代特征，也是本文最该记住的一条**：**都不需要人工感知标注，都靠某个预训练大模型顶掉了标注的位置**（Metric3D v2 / 视频生成先验 / MonST3R + CogVideoX）。这不是巧合——2025 年的驾驶世界模型基本都在做同一件事：**把标注成本转移到通用基础模型的预训练上**。
 
@@ -65,7 +65,7 @@ updated: 2026-08-03
 **这组数字看起来 World4Drive 全面更好，但不能这么读**，原因有三条：
 1. **视角数不同**：Epona 是**单目前视**，World4Drive 是 **6 相机环视**。信息量本身差一个量级，L2 1.25 vs 0.50 里有多少来自视角、多少来自方法，无法从这两篇里分离。
 2. **GenAD 在两篇里的数字不一致**（0.91 vs 0.52），说明两篇的 nuScenes 开环协议不完全相同——这是一个明确的**跨篇不可比信号**。
-3. **PDMS 的 86.2 vs 85.1 差 1.1**，在两套不同实现、不同 backbone（Epona 2.5B from scratch vs World4Drive ResNet-50/34）下，这个差距落在噪声范围内。
+3. **PDMS 的 86.2 vs 85.1 差 1.1**，来自不同实现和 backbone（Epona 2.5B from scratch vs World4Drive ResNet-50/34）；缺少统一重测与重复实验，不能判断显著性或称其落在已知噪声范围内。
 
 **可以说的**：两篇都证明了「零感知标注也能达到甚至超过有标注方法」，这是共同结论且都有各自表内的公平对照支撑。**不能说的**：谁的规划更好。
 
@@ -172,3 +172,47 @@ GeoDrive 与 World4Drive 都用一个 3D 基础模型提供几何（[MonST3R](..
 - [ ] **待攒的条目**：Vista 是本方向被引最多的基线且在三篇里各报一套数字，补齐它能把 2.2 的「完全不可比」升级为「有共同锚点的可比」。优先级高于其他缺失条目。
 - [ ] 建议把「驾驶世界模型的三种目标」这条分类沉淀到 `learning/world-models.md`，作为读这个方向论文前的前置认知。
 - [ ] 与 [xpeng-x-series-world-models.md](./xpeng-x-series-world-models.md) 的关系：那份是工业线（多相机 + 蒸馏加速 + 不开源），本文是学术线（目标分野 + 可复现性）。X-World 与 JointWM 在本文只作为「三篇都做不到多相机」的对照出现，不重复展开。
+
+## 9. 2026-11-30 补充：数据生产、传感器仿真与动作策略
+
+旧文的三种目标可作为入口，但新增工作显示它们可以组合；应逐组件说明输入输出，不能因为统一称为世界模型就比较总分。
+
+| 工作及原文 | 在系统中的作用 | 输入 → 输出 | 必须保留的条件 |
+|---|---|---|---|
+| [Cosmos-Drive-Dreams](../../papers/world-models/2025-cosmos-drive-dreams.md) §2–4 | 合成训练数据生产 | 布局/框/相机/文本或视频 → 多视角带标签视频、可选 LiDAR | 下游策略是另训模型；自动标注、布局保持和 VLM 筛选仍可能错误；完整内部 RDS 不等于发布子集 |
+| [OmniNWM](../../papers/world-models/2025-omninwm.md) §3 | 多模态状态生成 + 占据奖励 + VLA 闭环 | 参考图、射线动作条件 → RGB/语义/度量深度 → 占据和轨迹奖励 | 占据来自独立学习模块；默认代码闭环未启用奖励，奖励实现与论文公式不同 |
+| [OmniDreams](../../papers/world-models/2026-omnidreams.md) §3–7 | 流式闭环传感器生成；另行后训练驾驶策略 | 仿真器更新的地图/动态状态、相机、文本、历史 → 下一块同步视频 | 其他车辆状态来自外部仿真设置；渲染器吞吐不等于闭环决策时延，也不等于模型独立学习交通反应 |
+| [DriveWAM](../../papers/world-models/2026-drivewam.md) §3–4 | 共享骨干世界-动作生成 | 前视、历史状态、路线/文本 → 未来视频，再条件生成动作 | 论文路线类别由未来真值派生，部署需独立导航输入；PhysicalAI 测试是作者筛选子集 |
+| [OWMDrive](../../papers/world-models/2026-owmdrive.md) §III–IV | 未来占据条件化扩散规划 + 奖励优化 | 当前/历史占据表示 → 未来场景 token → 轨迹 | NAVSIM 表用相机与 LiDAR，nuScenes 表用相机；“causality-aware”不等于经过因果干预验证 |
+
+### 9.1 数字放回各自任务与来源
+
+| 同一论文的证据 | 报告结果 | 可以支持的判断 |
+|---|---|---|
+| Cosmos-Drive-Dreams 表 1/3/4 | 雨天车道 F1 0.458→0.506；LiDAR mAP 0.289→0.297；定向增广 All minADE 0.920→0.923 | 合成数据有任务和配比依赖，不能由部分收益推成全任务单调提升；离线误差不是驾驶成功率 |
+| OmniNWM 表 3/6 | 射线归一化平移误差 9.75→1.18 m；201 帧 FVD 386.72→25.22 | 分别支持该设置的动作条件和历史噪声训练；不同帧数/分辨率 FVD 不可跨表混合；不能推成无条件相机/尺度不变 |
+| OmniDreams 表 2/3/6 | 单视角 1×GB300 68 FPS；四视角 16×GB300 每相机 105 FPS；长上下文教师末段 FVD 409.2→268.4 | 多视角“实时”依赖昂贵并行硬件；教师质量和加速学生必须分开列，不能组合最优质量与最优速度 |
+| DriveWAM 表 1/2/5 | NAVSIM v1 PDMS 90.1；筛选集 4 秒 ADE/FDE 0.83/2.47；full/FIFO/selective ADE 0.83/1.40/0.89 | 缓存以精度换内存，selective 不是比 full 更准；缓存 GB/GFLOPs 测 300 秒，精度测 20 秒，NAVSIM 主结果仅一块 |
+| OWMDrive 表 I–V | nuScenes 平均 L2 0.18 m、碰撞 0.05%；NAVSIM PDMS 90.8；奖励模块 PDMS 88.4→90.8 | 占据未来与奖励模块各有消融，但表 III 正文与表格冲突需先核；不与 DriveWAM 单前视 PDMS 直接排名 |
+
+OmniDreams §7.2 报告另训策略碰撞率 4.2% 对 6.9%；它不是传感器生成模型的直接输出指标。旧三篇缺反应式验证的结论仅限旧三篇；新增模型能接闭环也不自动证明生成交通参与者会按自车决策作出反应，需检查动态状态来源、控制分布及外推范围。
+
+### 9.2 代码、权重、训练链分别核查
+
+Cosmos-Drive-Dreams、OmniNWM、OmniDreams 与 DriveWAM 均查到官方实现，代码 Apache-2.0；完整训练覆盖均有缺口，详见各篇固定 commit 的 §7。Cosmos 权重受 NVIDIA Open Model License；OmniDreams 权重门控且具体条款/多视角覆盖未确认；OmniNWM 和 DriveWAM 未确认独立权重许可。OWMDrive 本次未找到可核验的官方仓库，源码树、权重与许可保持未知。这里的代码公开不等于已复现训练，也不等于底座、数据和 checkpoint 全部同许可。
+
+### 9.3 联合轨迹与多传感器编辑继续分型
+
+[WCog-VLA](../../papers/world-models/2026-wcog-vla.md) 的世界生成层输出自车与周车轨迹，不生成未来视频；语义层的 agent/BEV 表征、world head 和 85k Game-CoT 为联合轨迹扩散提供条件。NAVSIM v1 四阶段 PDMS 92.9 与 v2 三阶段 EPDMS 85.9 是不同配置和指标；Table 5 的三阶段 5 步 ADDT 为 89.3 / 0.106 秒，不能将四阶段最高分配上该速度。Game-CoT 训练标注由真值动作提示生成，属于事后辅助标注，不是驾驶者真实思考或因果忠实性的证据。官方仓库完整树只有 README 与框架图，无核心实现、训练数据、checkpoint 或 LICENSE（2026-11-30）。
+
+[M⁴World](../../papers/world-models/2026-m4world.md) 是对象图文外观、几何、地图及运动共同条件化的环视视频/LiDAR 生成器，不输出规划。双向教师 Table 2 FID/FVD 34.8/288.7，不能归到四步因果学生；八张 A100 上六相机加 LiDAR 的高分辨率吞吐为 0.7 FPS（§9.1），分钟级生成展示不等于实时闭环。VLM 表 3 的一致性是回答 yes 的比例，Oracle 亦不足 100%，且小于 100 px 的对象裁剪不覆盖。表 4 的稀有运树卡车召回 1.0%→69.7% 来自 99 个标注框，不能推广一般道路风险。未定位可确认的官方方法代码、权重或数据发布，许可未知。
+
+两者分别针对交互轨迹表示和传感器数据可控性；PDMS、FVD、VLM yes 比例与目标召回不应合并排名。共同值得验证的是输入条件是否在部署时可得、训练标签是否给出额外信息，以及生成或认知组件是否在相同训练预算下带来下游收益。
+
+### 9.4 GeoWorldAD：从当前几何到未来几何规划
+
+[GeoWorldAD](../../papers/world-models/2026-geoworldad.md) 将 StreamVGGT 改为每帧 ego-camera 参考系，当前多层几何与未来两秒 latent 一起细化 64 条、覆盖四秒的轨迹。它不用生成未来 RGB，未来深度头只作辅助训练；和 World4Drive 的潜空间评分、OWMDrive 的占据条件扩散分别代表不同表示与规划接口。
+
+其 Table 3 的 GeoAD→完整模型，NAVSIM v1 EP 82.6→85.9、PDMS 89.3→91.0；v2 EPDMS 87.6→90.4。不同训练阶段、容量也参与变化，不能把收益完全归因未来 token 本身。Table 1 的 iPad 为 91.7，高于本文 91.0；Table 4 的参考系/监督同时变化，亦非单变量证据。官方仓库固定提交只有 README、MIT LICENSE 和框架图，推理、训练和权重均待发布（2026-11-30），现有 MIT 文件不能代表未发布权重许可。
+
+**NAVSIM 版本边界**：v1 使用日志回放的非反应式交通；v2 支持 IDM 反应车辆，但自车规划器不会接收更新环境并再次决策，仍一次提交整段计划，行人/静态等代理继续回放。必须明确具体交通策略和版本，不能把 v2 一概写作无反应，也不能把它称为完整滚动闭环。来源：官方 `navsim/docs/traffic_agents.md` 与 `docs/metrics.md`，检查于 2026-11-30（https://github.com/autonomousvision/navsim/blob/main/docs/traffic_agents.md）。

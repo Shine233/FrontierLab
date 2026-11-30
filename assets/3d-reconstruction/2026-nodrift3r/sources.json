@@ -1,0 +1,20 @@
+[
+  {
+    "file": "assets/3d-reconstruction/2026-nodrift3r/figure-1.png",
+    "url": "https://arxiv.org/html/2607.07168v2/figures/problem.png",
+    "caption": "Figure 1 : Overview of our synergistic pose-free framework for feed-forward 3D reconstruction. Our method effectively suppresses the pose drift problem, especially in long-sequence settings. Left: representative failure cases of existing methods under pose drift. Right: our pipeline and outputs (camera poses and 3D Gaussians).",
+    "figure_id": "S0.F1"
+  },
+  {
+    "file": "assets/3d-reconstruction/2026-nodrift3r/figure-2.png",
+    "url": "https://arxiv.org/html/2607.07168v2/figures/problem_formulation_epark.png",
+    "caption": "Figure 2 : Our synergistic framework for \"Rendering-to-Geometry Gain\".",
+    "figure_id": "S1.F2"
+  },
+  {
+    "file": "assets/3d-reconstruction/2026-nodrift3r/figure-3.png",
+    "url": "https://arxiv.org/html/2607.07168v2/figures/pipeline.png",
+    "caption": "Figure 3 : Overview of the Synergistic Framework. (a) Ray-Based Feed-Forward GS Model. We employ a single transformer (Vallina DINOv2 model), followed by Gaussian Head, Depth Head, Ray-Map Head, and Camera Head. (b) A Raymap-Guided Coupling Module for \"Rendering-to-Geometry Gain\". (c) Our Replay & Overlap Scheduler leads to robust performance across arbitrary intervals.",
+    "figure_id": "S3.F3"
+  }
+]

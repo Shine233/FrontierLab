@@ -1,0 +1,20 @@
+[
+  {
+    "file": "assets/visual-localization/2025-ace-g/figure-1.jpg",
+    "url": "https://arxiv.org/html/2510.11605v1/figures/teaser/teaser-mapping-1.jpg",
+    "caption": "Mapping Images Query Image ACE ACE-G Figure 1 : ACE-G is trained with separate mapping and query splits explicitly optimizing scene coordinate regression for unseen views including changing conditions. The estimated scene coordinates for the query image and the estimated and ground-truth camera poses are shown. ACE-G estimates less noisy coordinates resulting in a more accurate pose estimate compared to ACE, which degrades for larger viewpoint or scene condition changes.",
+    "figure_id": "S0.F1"
+  },
+  {
+    "file": "assets/visual-localization/2025-ace-g/figure-2.svg",
+    "url": "https://arxiv.org/html/2510.11605v1/noto_fire.svg",
+    "caption": "Map Codes Mapping Buffers f θ f_{\\theta} 𝒚 ~ , σ ~ 𝒚 \\tilde{\\bm{y}},\\tilde{\\sigma}_{\\bm{y}} 𝒚 \\bm{y} 3D Error (a) Pre-Training ( Sec. 4.2 ): Mapping Iteration Map Codes Query Buffers f θ f_{\\theta} 𝒚 ~ , σ ~ 𝒚 \\tilde{\\bm{y}},\\tilde{\\sigma}_{\\bm{y}} 𝒚 \\bm{y} 3D Error (b) Pre-Training ( Sec. 4.2 ): Query Iteration f θ f_{\\theta} Map Code Mapping Buffer 𝒚 ~ , σ ~ 𝒚 \\tilde{\\bm{y}},\\tilde{\\sigma}_{\\bm{y}} 𝒙 \\bm{x} Reprojection Error (c) Novel Scene Mapping ( Sec. 4.3 ) f θ f_{\\theta} DINO v2 Map Code 𝒚 ~ \\tilde{\\bm{y}} σ ~ 𝒚 \\tilde{\\sigma}_{\\bm{y}} (d) Image Relocalization ( Sec. 4.4 ) Figure 3 : Overview of ACE-G . The scene-agnostic coordinate regressor f θ f_{\\theta} is pre-trained by alternating between mapping iterations (a) and query iterations (b). (a) During pre-training mapping iterations, both map codes and network weights are optimized using precomputed buffers storing shuffled DINOv2 features and meta data necessary for supervision ( cf . [ brachmann2023accelerated ] ). For each mapping buffer a corresponding map code is optimized.  (b) During pre-training query iterations, the map codes are frozen and the network is trained to estimate scene coordinates for query buffers made up of viewpoints or scene conditions different from the mapping buffers’.  (c) Once the regressor has been pre-trained, a novel scene can be encoded in a new map code by minimizing the reprojection error.  (d) Given such an optimized map code and a new query image, scene coordinates and uncertainty can be estimated via a forward pass. The resulting 2D-3D correspondences can then be used to estimate the camera pose.",
+    "figure_id": "S3.F3"
+  },
+  {
+    "file": "assets/visual-localization/2025-ace-g/figure-3.svg",
+    "url": "https://arxiv.org/html/2510.11605v1/noto_fire.svg",
+    "caption": "Map Codes Mapping Buffers f θ f_{\\theta} 𝒚 ~ , σ ~ 𝒚 \\tilde{\\bm{y}},\\tilde{\\sigma}_{\\bm{y}} 𝒚 \\bm{y} 3D Error (a) Pre-Training ( Sec. 4.2 ): Mapping Iteration",
+    "figure_id": "S3.F3.sf1"
+  }
+]

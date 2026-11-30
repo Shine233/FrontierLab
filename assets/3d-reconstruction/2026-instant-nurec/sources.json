@@ -1,0 +1,20 @@
+[
+  {
+    "file": "assets/3d-reconstruction/2026-instant-nurec/figure-1.png",
+    "url": "https://arxiv.org/html/2607.14203v3/method.png",
+    "caption": "Figure 2 : Pipeline overview. Multi-view driving images are tokenized into patches and processed by an alternating-attention ViT encoder. Several decoder heads share the resulting latent features and produce depth maps, semantic labels, motion estimates, a sky cubemap, and 3DGS attributes. Optionally, the output can be further optimized on a per-scene basis and used for downstream simulation tasks.",
+    "figure_id": "S3.F2"
+  },
+  {
+    "file": "assets/3d-reconstruction/2026-instant-nurec/figure-2.png",
+    "url": "https://arxiv.org/html/2607.14203v3/waymo.png",
+    "caption": "Figure 3 : Qualitative comparison on the Waymo Open Dataset. Novel-view synthesis results for held-out target frames from the validation set. Compared with recent feed-forward baselines, Instant NuRec produces sharper imagery and better-preserved thin structures.",
+    "figure_id": "S5.F3"
+  },
+  {
+    "file": "assets/3d-reconstruction/2026-instant-nurec/figure-3.png",
+    "url": "https://arxiv.org/html/2607.14203v3/ncore.png",
+    "caption": "Figure 4 : Single-camera reconstruction. From a single front-camera input, Instant NuRec reconstructs a navigable 3DGS scene in one forward pass. The re-posed and top-down renderings remain geometrically consistent and preserve thin structures such as poles and traffic lights.",
+    "figure_id": "S5.F4"
+  }
+]

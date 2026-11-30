@@ -2,10 +2,10 @@
 type: method-comparison
 title: "Any-view Visual Geometry Foundation Models"
 direction: [3d-reconstruction, dense-vision, robotics-autonomous-driving]
-methods: [Depth-Anything-3, VGGT-Omega, VGGT, Pi3, MapAnything, LingBot-Map, Depth-Anything-2, DUSt3R, MASt3R, CUT3R, MoGe, MoGe-3, FoundationGeo, D4RT, R3, AMB3R, Glob3R, Dens3R, HD-VGGT, Trust3R, OmniX, VidMap, VIDAR, LRFM]
+methods: [Depth-Anything-3, VGGT-Omega, VGGT, Pi3, MapAnything, LingBot-Map, Depth-Anything-2, DUSt3R, MASt3R, CUT3R, MoGe, MoGe-3, FoundationGeo, D4RT, R3, AMB3R, Glob3R, Dens3R, HD-VGGT, Trust3R, OmniX, VidMap, VIDAR, LRFM, MoGe-2]
 status: initial-completed
 confidence: medium
-updated: 2026-08-03
+updated: '2026-11-30'
 ---
 
 # Any-view Visual Geometry Foundation Models 横向对比
@@ -440,3 +440,17 @@ LRFM 的几何证据也值得记，因为**它是在用更少相机信息的前�
 - VidMap analysis note: [`../../papers/3d-reconstruction/2026-vidmap.md`](../../papers/3d-reconstruction/2026-vidmap.md)；paper: <https://arxiv.org/abs/2607.27194>；GitHub（Apache-2.0，README 自承复现与论文不一致）: <https://github.com/cvg/vidmap>
 - VIDAR analysis note: [`../../papers/3d-reconstruction/2026-vidar.md`](../../papers/3d-reconstruction/2026-vidar.md)；paper（无代码、无项目页）: <https://arxiv.org/abs/2607.17171>
 - LRFM analysis note: [`../../papers/3d-reconstruction/2026-latent-riemannian-fm.md`](../../papers/3d-reconstruction/2026-latent-riemannian-fm.md)；paper: <https://arxiv.org/abs/2607.19120>；project page（code 标 coming soon）: <https://lisaweijler.github.io/geometry-grounded-rfm/>
+
+
+## 2026-11-30 补充：MoGe-2 的度量尺度与标签精修
+
+[MoGe-2](../../papers/3d-reconstruction/2025-moge2.md) 接在MoGe之后：单幅RGB先预测仿射不变局部点图，再由CLS分支给正的全局尺度；合成先验、局部过滤和对数泊松补全修复真实深度标签。输入仅单图，不能把它与多视图位姿/点图系统直接列成同任务优胜关系。
+
+| 维度 | MoGe | MoGe-2 | MoGe-3 / FoundationGeo 的对照边界 |
+|---|---|---|---|
+| 输出与尺度 | 仿射不变几何主线 | 点图、深度、mask与内参；学习度量尺度 | 输出结构与标定表示不同，需按实际消费接口选择 |
+| 新增监督 | 见前作分析 | 全局度量尺度与修复后的稠密几何 | 不能仅看模型代数假定所有能力单调改善 |
+| 数据处理 | 前作配方 | 真实场景多样性+合成边界先验 | 标签质量与模型结构收益需拆开 |
+| 代码/训练 | 官方MoGe仓库 | 推理、权重、训练入口存在；未定位完整标签精修管线，partial | 新版开源状态另查，不以主仓库总文件数代替 |
+
+**原文同表证据**：[MoGe-2 v1](https://arxiv.org/html/2507.02546v1) Table 2七数据集平均度量点误差8.19%，UniDepth V2为10.1%；Table 3边界F1并非各集第一。尺度来自视觉统计先验，不能据此保证未知镜头/距离分布的无偏测量。优先在目标相机上测尺度、局部边界、空洞和异常距离，再决定用于建图约束。开源核实日期2026-11-30；未运行复现。

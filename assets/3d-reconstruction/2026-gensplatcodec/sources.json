@@ -1,0 +1,20 @@
+[
+  {
+    "file": "assets/3d-reconstruction/2026-gensplatcodec/figure-1.png",
+    "url": "https://arxiv.org/html/2607.24403v1/imgs/fig_overview_v5.png",
+    "caption": "Fig. 1: Overview of GenSplatCodec. Given sparse input views, the feed-forward encoder produces a Gaussian structural bitstream B G B_{G} and a reference appearance bitstream B R B_{R} , both of which are included in the total bitrate. At the decoder, the reconstructed Gaussians provide a coarse query-view anchor and query/reference geometry cues, while the decoded reference latent supplies complementary appearance information. These codec-derived conditions are jointly processed by a geometry-guided one-step generative decoder to reconstruct the target view I ~ q \\tilde{I}_{q} . The bottom panel summarizes the three-stage optimization strategy, including feed-forward Gaussian pretraining, entropy-constrained Gaussian compression, and codec-aware generative adaptation.",
+    "figure_id": "S3.F1"
+  },
+  {
+    "file": "assets/3d-reconstruction/2026-gensplatcodec/figure-2.png",
+    "url": "https://arxiv.org/html/2607.24403v1/imgs/fig_prune.png",
+    "caption": "Fig. 2: Architecture of the dual-stream coding scheme.\n(a) The Gaussian structural stream combines rate-distortion-guided pruning\nwith geometry-attribute decoupled coding to produce B G = { B μ , B m , B h } B_{G}=\\{B_{\\mu},B_{\\mathrm{m}},B_{\\mathrm{h}}\\} .\n(b) The reference appearance stream quantizes and entropy-codes a selected reference image in the VAE latent domain to produce B R B_{R} .\nThe two streams provide complementary structural and appearance information for generative decoding.",
+    "figure_id": "S3.F2"
+  },
+  {
+    "file": "assets/3d-reconstruction/2026-gensplatcodec/figure-3.png",
+    "url": "https://arxiv.org/html/2607.24403v1/imgs/rd.png",
+    "caption": "Fig. 3: Rate-distortion curves on the DL3DV and RealEstate10K datasets.\nThe RD curves demonstrate the superiority of GenSplatCodec over existing Gaussian compression pipelines and highlight its effectiveness in achieving high reconstruction quality under extremely limited storage budgets.",
+    "figure_id": "S4.F3"
+  }
+]

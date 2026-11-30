@@ -1,0 +1,20 @@
+[
+  {
+    "file": "assets/vision-foundation-models/2025-openvision/figure-1.png",
+    "url": "https://arxiv.org/html/2505.04601v1/openvision_teaser_v1.3.png",
+    "caption": "Figure 1 : The top table compares our OpenVision series to OpenAI’s CLIP and Google’s SigLIP. The bottom figure showcases that OpenVision attain competitive or even superior multimodal performance than OpenAI’s CLIP and Google’s SigLIP.",
+    "figure_id": "S0.F1"
+  },
+  {
+    "file": "assets/vision-foundation-models/2025-openvision/figure-2.svg",
+    "url": "https://arxiv.org/html/2505.04601v1/openvision_decoder_cap_ablation_v1.svg",
+    "caption": "Figure 2 : Ablations on the impact of an auxiliary decoder and synthetic captions. Results show that both contribute to better performance across multimodal benchmarks. We present performance gaps between different variants and our setting.",
+    "figure_id": "S3.F2"
+  },
+  {
+    "file": "assets/vision-foundation-models/2025-openvision/figure-3.svg",
+    "url": "https://arxiv.org/html/2505.04601v1/efficiency_llava1.5_vs_next_resolution_size.svg",
+    "caption": "Figure 3 : Comparison of training time and average multimodal performance between our OpenVision and OpenAI-CLIP on both LLaVA-1.5 and LLaVA-Next. Larger markers correspond to vision encoders with higher input resolutions. As a fully open and cost-effective vision encoder, OpenVision achieves higher performance with significantly less pre-training time.",
+    "figure_id": "S4.F3"
+  }
+]

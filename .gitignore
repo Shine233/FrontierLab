@@ -1,6 +1,7 @@
 .vscode
 
 .omx/
+.omc/
 __pycache__/
 *.pyc
 

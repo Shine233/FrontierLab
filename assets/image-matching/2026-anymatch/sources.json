@@ -1,0 +1,20 @@
+[
+  {
+    "file": "assets/image-matching/2026-anymatch/figure-1.png",
+    "url": "https://arxiv.org/pdf/2606.31077",
+    "caption": "AnyMatch Fig. 1; cropped from original PDF page 2",
+    "figure_id": "Figure 1"
+  },
+  {
+    "file": "assets/image-matching/2026-anymatch/figure-2.png",
+    "url": "https://arxiv.org/pdf/2606.31077",
+    "caption": "AnyMatch Fig. 2; cropped from original PDF page 7",
+    "figure_id": "Figure 2"
+  },
+  {
+    "file": "assets/image-matching/2026-anymatch/figure-3.png",
+    "url": "https://arxiv.org/pdf/2606.31077",
+    "caption": "AnyMatch Fig. 3; cropped from original PDF page 10",
+    "figure_id": "Figure 3"
+  }
+]

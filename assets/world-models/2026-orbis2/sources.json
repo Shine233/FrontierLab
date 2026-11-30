@@ -1,0 +1,20 @@
+[
+  {
+    "file": "assets/world-models/2026-orbis2/figure-1.png",
+    "url": "https://arxiv.org/html/2607.15898v2/Framework.png",
+    "caption": "Figure 1 : Orbis 2: a hierarchical driving world model. The abstract predictor operates over a long temporal context to forecast a future state in latent space, capturing abstract scene dynamics over long horizons, and enabling steering control.\nThe detail predictor is conditioned on this abstract prediction and generates fine-grained short-horizon frames, enabling high-fidelity local prediction grounded in long-range temporal context.",
+    "figure_id": "S1.F1"
+  },
+  {
+    "file": "assets/world-models/2026-orbis2/figure-2.svg",
+    "url": "https://arxiv.org/html/2607.15898v2/bubblechart_miou.svg",
+    "caption": "Figure 2 : Comparison of driving world models over model scale (parameters), FVD (6s rollouts) and representation quality based on probing for semantic segmentation. FVD evaluated on Waymo and segmentation on Cityscapes.",
+    "figure_id": "S1.F2"
+  },
+  {
+    "file": "assets/world-models/2026-orbis2/figure-3.svg",
+    "url": "https://arxiv.org/html/2607.15898v2/fvd_chunked.svg",
+    "caption": "Figure 3 : Performance (FVD) of long-horizon rollouts on nuPlan-turns over consecutive 4s windows.\nModels with good initial video quality can quickly degrade over time.\nFVD-slope captures this progressive fidelity loss.",
+    "figure_id": "S4.F3"
+  }
+]

@@ -2,10 +2,10 @@
 type: method-comparison
 title: "图像匹配方法横向对比：RoMa / RoMa v2 / LightGlue / GIM / LoMa"
 direction: [image-matching, visual-localization, 3d-reconstruction, evaluation-benchmarks]
-methods: [RoMa, RoMa-v2, LightGlue, GIM, LoMa]
+methods: [RoMa, RoMa-v2, LightGlue, GIM, LoMa, REDI-Match, GeoStereo, AnyMatch]
 status: initial-completed
 confidence: medium
-updated: 2026-06-24
+updated: '2026-11-30'
 ---
 
 # 图像匹配方法横向对比：RoMa / RoMa v2 / LightGlue / GIM / LoMa
@@ -176,3 +176,38 @@ updated: 2026-06-24
 - [x] 更新 `indices/methods.md`
 - [ ] 读 LoMa 全文补齐 to verify 项与绝对数字
 - [ ] 若确定复现，优先 `reproductions/image-matching/{romav2,lightglue,gim}/README.md`
+
+
+## 2026-11-30 补充：旋转鲁棒匹配与校正双目几何分开选型
+
+[REDI-Match](../../papers/image-matching/2026-redi-match.md) 是双RGB的稠密对应前端；[GeoStereo](../../papers/image-matching/2026-geostereo.md) 是已校正双目的视差/法线联合预测。前者可估相对位姿，后者依赖已知双目标定与极线整齐条件，不能用相同“matching”标签混入一张AUC榜。
+
+| 固定维度 | REDI-Match | GeoStereo |
+|---|---|---|
+| 输入→输出 | 双RGB→dense warp+置信度 | 已校正左右图→视差与表面法线 |
+| 核心机制 | DINOv3蒸馏C4等变学生；最小熵选四方向，GP+细化 | 视差诱导几何法线先验与右图对齐，引导法线分支 |
+| 几何约束 | 离散C4严格等变，连续旋转靠经验泛化 | 已校正双目关系；不是任意相机的无姿态对应 |
+| 监督与训练 | 特征蒸馏+对应监督；发布版不含训练 | 发布训练冻结双目分支，与正文联合训练的覆盖不一致 |
+| 成本 | 576² / RTX4090，论文24.05ms、85.4M；不等于仅2.7M编码器 | 根据法线与双目联合管线计成本，不能拿另一任务时延换算 |
+| 开源核验 | 推理/评测/indoor-outdoor权重存在；训练未开 | 推理与权重存在，训练partial；权重Apache-2.0不覆盖无顶层许可的代码 |
+
+**REDI表内可比证据**：[v2 Table1/3/4](https://arxiv.org/html/2606.24330v2)，SatAst AUC@5°41.32%，LoMa-R27.43%；MegaDepth常规59.75略低于RoMa v2的60.02，ScanNet30.21低于33.27。去掉熵方向模块SatAst降至16.42。这支持其旋转场景选型，不支持“所有普通匹配都更强”。
+
+**GeoStereo表内可比证据**：[原文Table1/2](https://arxiv.org/html/2607.24024)，Hypersim视差EPE0.3979，FoundationStereo0.4618；ScanNet法线平均角误差14.21°。视差像素误差与法线角度需要分别报告，也不能与REDI位姿AUC直接排序。
+
+**选型**：大面内旋转的SfM/配准前端加入REDI；已标定双目且还要表面方向时考虑GeoStereo；跨模态数据问题另看AnyMatch。上述均为原论文结果和2026-11-30代码检查，未独立复跑。
+
+## 2026-11-30 补充：AnyMatch 是数据轴，不能作为新匹配网络排名
+
+[AnyMatch](../../papers/image-matching/2026-anymatch.md) 从单张 RGB 预测深度，采样相机运动、渲染/补洞，再生成伪红外、深度、法线与事件，利用投影提供监督；SGCV 用 RoMa 检查 RGB 原图与修复视图的样本级一致性。它与 GIM 一样作用于已有匹配器，但 GIM 依靠互联网视频的多视图关系，AnyMatch 依靠单图几何和模态生成。
+
+| 比较条件与来源 | 原始/对照 | AnyMatch 微调 | 能说明什么 |
+|---|---:|---:|---|
+| Table 1，合成 Any-syn RGB-IR，RoMa 位姿 AUC@10° | 原始 48.65；MINIMA 60.62 | 69.88 | 该合成域有效，不能直接当真实传感器收益 |
+| Table 2，真实 METU-VisTIR，RoMa AUC@10° | 原始 48.12；MINIMA 60.70 | 62.61 | 相对 MINIMA +1.91 点；@20° 为 78.00 对 77.76，增幅不一 |
+| Table 2，同真实数据，LoFTR AUC@10° | MINIMA 30.84 | 25.83 | 数据方案并非对每个骨干均有收益 |
+| Table 4，同 METU-VisTIR，EDM AUC@10° | 三模态无过滤 31.24 | 三模态过滤 35.80 | 支持该设置下筛选收益，亦需考虑有效训练样本变化 |
+
+**训练与测量边界**：50 万训练对来自 GLDv2，1 万合成测试对来自 SA-1B。伪红外不含真实温度测量，单目深度给的是合成几何自洽标签；RGB 阶段的 SGCV 不能保证后续模态逐像素正确。论文式 5 用平方距离配“5 像素”阈值，官方 `SGVC/SGVC_pck.py` 却用普通欧氏距离，复现实验必须先固定解释。论文称包含修复区域监督，生成内容与几何标签可能冲突。
+
+**发布状态（2026-11-30）**：合成/评测源码与权重下载入口存在，完整 Any-syn 数据及本方法训练代码仍待发布；第三方训练文件不等于方法 recipe。顶层代码许可未确认，权重说明限学术、商业需联系作者，未下载校验。因此可把它作为数据策略研究线索，当前不能宣称完整训练已可复现。版本、命名不一致和文件树依据见单篇 §7。

@@ -1,6 +1,6 @@
 # FrontierLab
 
-前沿视觉论文的深度阅读、方法谱系与横向对比库。**61 篇**逐篇分析（每篇含架构解析、关键公式、训练推理、性能对比与原文插图）、**9 份**横向对比、**8 条**学习路线、**3 篇**跨方向基础文档。
+前沿视觉论文的深度阅读、方法谱系与横向对比库。截至 **2026-11-30**，共 **112 篇**论文分析、**11 份**方法横向对比、**1 份**方向综述、**5 份**方向判断、**8 条**学习路线、**3 篇**跨方向基础文档。
 
 写作与维护约定见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
@@ -8,14 +8,16 @@
 
 | 方向 | 论文 | 从这里开始 |
 |---|---:|---|
-| **3D 重建** | 44 | [发展全景 2000→2026](comparisons/3d-reconstruction/development-survey.md) · [学习路线](learning/3d-reconstruction.md) |
-| **世界模型** | 5 | [Robot WAM 对比](comparisons/world-models/robot-world-action-models.md) · [学习路线](learning/world-models.md) |
-| **图像匹配** | 5 | [方法横向对比](comparisons/image-matching/image-matching-methods.md) · [学习路线](learning/image-matching.md) |
-| **视觉基础模型** | 3 | [DINO 家族对比](comparisons/vision-foundation-models/dino-family.md) · [学习路线](learning/vision-foundation-models.md) |
-| **视觉重定位** | 3 | [前馈重定位对比](comparisons/visual-localization/feed-forward-visual-relocalization.md) · [学习路线](learning/visual-localization.md) |
+| **3D 重建** | 60 | [发展全景 2000→2026](comparisons/3d-reconstruction/development-survey.md) · [学习路线](learning/3d-reconstruction.md) |
+| **世界模型** | 20 | [驾驶世界模型目标对比](comparisons/world-models/driving-world-model-objectives.md) · [Robot WAM 对比](comparisons/world-models/robot-world-action-models.md) · [学习路线](learning/world-models.md) |
+| **图像匹配** | 11 | [方法横向对比](comparisons/image-matching/image-matching-methods.md) · [学习路线](learning/image-matching.md) |
+| **视觉基础模型** | 11 | [预训练范式对比](comparisons/vision-foundation-models/visual-pretraining-paradigms.md) · [学习路线](learning/vision-foundation-models.md) |
+| **视觉重定位** | 9 | [前馈重定位对比](comparisons/visual-localization/feed-forward-visual-relocalization.md) · [学习路线](learning/visual-localization.md) |
 | **高效训练推理** | 1 | [学习路线](learning/efficient-training-inference.md) |
 
 另有一条不挂在具体方向下的 [自监督学习学习路线](learning/self-supervised-learning.md)：DINO 系列的自蒸馏机制、防塌缩（centering + sharpening）、以及「无需显式负样本也能稳定训练」这条线的来龙去脉。
+
+上表按论文所在目录计数；跨方向标签见 [方向索引](indices/directions.md)。
 
 ## 前置知识
 
@@ -33,7 +35,7 @@
 
 ## 方向发展脉络
 
-3D 重建这条主线从经典多视图几何走到前馈式几何基础模型，[发展全景](comparisons/3d-reconstruction/development-survey.md) 里有完整的 Mermaid 时间轴和 44 篇逐篇状态表：
+3D 重建这条主线从经典多视图几何走到前馈式几何基础模型，[发展全景](comparisons/3d-reconstruction/development-survey.md) 提供 Mermaid 时间轴与历史状态表；后续增补见 [论文索引](indices/papers.md) 和下面的专题对比：
 
 ```text
 SIFT(2004) → COLMAP(2016) → NeRF(2020) → 3DGS(2023)
@@ -59,25 +61,30 @@ SIFT(2004) → COLMAP(2016) → NeRF(2020) → 3DGS(2023)
 | [场景表示范式](comparisons/3d-reconstruction/scene-representation-paradigms.md) | 经典几何 / 神经渲染 / 显式高斯 |
 | [3D 重建发展全景](comparisons/3d-reconstruction/development-survey.md) | 2000→2026 方向 survey |
 | [图像匹配方法](comparisons/image-matching/image-matching-methods.md) | RoMa / RoMa v2 / LightGlue / GIM / LoMa |
+| [多视图、效率与零样本匹配](comparisons/image-matching/multiview-efficiency-zeroshot-axes.md) | MV-RoMa / VMatcher / Zero-Shot DINOv3-Match |
 | [DINO 家族](comparisons/vision-foundation-models/dino-family.md) | DINO v1 / v2 / v3 |
+| [视觉预训练范式](comparisons/vision-foundation-models/visual-pretraining-paradigms.md) | V-JEPA 2 / Franca / C-RADIOv4 / GenCeption / OpenVision / Meta CLIP 2 / LazyStrike / LingBot-Vision |
 | [前馈式视觉重定位](comparisons/visual-localization/feed-forward-visual-relocalization.md) | Reloc-VGGT / Reloc3r / MARePo / FastForward / ACE / MASt3R |
+| [驾驶世界模型目标](comparisons/world-models/driving-world-model-objectives.md) | 数据生成 / 传感器仿真 / 占据预测 / 轨迹规划 / 联合轨迹生成 |
 | [Robot WAM / video-diffusion 策略](comparisons/world-models/robot-world-action-models.md) | DreamZero / GR00T N1.x / π₀ / V-JEPA 2 / Genie |
 | [XPeng X 系列世界模型](comparisons/world-models/xpeng-x-series-world-models.md) | X-World / X-Cache / X-Foresight / X-Mind |
 | [前馈式三维重建报告](reports/feedforward_3d_reconstruction_compare.md) | MapAnything / Pi3 / HunyuanWorld-Mirror / OmniVGGT |
 
 ## 想跑代码
 
-[indices/open-source.md](indices/open-source.md) 把 61 篇按可用度分三档，含核实日期与仓库地址：
+[indices/open-source.md](indices/open-source.md) 把 112 篇按代码发布情况分三档，含核实日期与仓库地址：
 
-- **训练开源** 32 篇 — 有训练代码，可复现或微调
-- **仅推理开源** 12 篇 — 有权重和推理代码，无训练代码
-- **未开源** 17 篇 — 只有论文（多为 2026 年工业界工作）
+- **训练（含部分）开源** 57 篇 — 训练实现全部或部分公开；完整训练仍可能缺数据、配方或权重
+- **仅推理开源** 21 篇 — 代码公开但未公开本方法训练，或方法无需训练；权重需逐篇确认
+- **未开源** 34 篇 — 未按完整方法确认公开，含未定位实现、占位仓库或仅公开非核心部分
+
+这些档位表示代码发布范围，不等于复现实验已通过，也不保证代码、权重和数据具有相同许可。
 
 ## 全部索引
 
 | 索引 | 内容 |
 |---|---|
-| [papers.md](indices/papers.md) | 61 篇总表：方向、方法族、状态、机构、一句话核心、仓库 |
+| [papers.md](indices/papers.md) | 112 篇总表：方向、方法族、状态、机构、一句话核心、仓库 |
 | [timeline.md](indices/timeline.md) | 按年份排列，★ 标记 landmark |
 | [directions.md](indices/directions.md) | 按方向标签分组 |
 | [methods.md](indices/methods.md) | 按方法族分组 |

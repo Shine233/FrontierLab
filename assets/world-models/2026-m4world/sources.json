@@ -1,0 +1,20 @@
+[
+  {
+    "file": "assets/world-models/2026-m4world/figure-1.png",
+    "url": "https://arxiv.org/html/2607.14005v1/teaser-bg.png",
+    "caption": "Figure 1: M 4 {}^{\\text{4}} World is a few-step autoregressive video diffusion world model for controllable driving simulation. Conditioned on time-evolving control signals as well as global scene and sensor context, it progressively denoises streaming latent chunks and jointly rolls out synchronized multi-view camera videos and LiDAR observations over long horizons, enabling fine-grained object-level control with stable cross-view consistency.",
+    "figure_id": "S1.F1"
+  },
+  {
+    "file": "assets/world-models/2026-m4world/figure-2.svg",
+    "url": "https://arxiv.org/html/2607.14005v1/transformer-block.svg",
+    "caption": "Figure 2: Architecture overview. The M 4 {}^{\\text{4}} World model adopts a shared DiT backbone with two cross-attention pathways to integrate control signals and cross-sensor context, enabling unified multi-view and multimodal generation under heterogeneous driving conditions.",
+    "figure_id": "S3.F2"
+  },
+  {
+    "file": "assets/world-models/2026-m4world/figure-3.svg",
+    "url": "https://arxiv.org/html/2607.14005v1/data-polar-bar-chart.svg",
+    "caption": "Figure 3: Distribution of curated training data across clip-level attributes. The polar bar chart reports the proportion of clips selected by each curation criterion, covering dense traffic participants, challenging weather, and high-speed ego motion.",
+    "figure_id": "S7.F3"
+  }
+]

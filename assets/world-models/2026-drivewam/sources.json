@@ -1,0 +1,20 @@
+[
+  {
+    "file": "assets/world-models/2026-drivewam/figure-1.png",
+    "url": "https://arxiv.org/html/2605.28544v1/pipeline2.png",
+    "caption": "Figure 1: Overview of DriveWAM, which adapts a pretrained video generation backbone into a unified video-action policy. Building on this backbone, DriveWAM uses a frozen VLM to provide chunk-specific scene-evolving guidance for high-level scene reasoning and introduces selective KV memory to preserve compact prediction-relevant history for long-horizon rollout.",
+    "figure_id": "S3.F1"
+  },
+  {
+    "file": "assets/world-models/2026-drivewam/figure-2.svg",
+    "url": "https://arxiv.org/html/2605.28544v1/pipeline_attmap.svg",
+    "caption": "Figure 2: Attention mask used during DriveWAM training. Colored entries indicate allowed attention; blank entries are masked. Figure 3: Video-token retention under selective KV memory. Columns 2 and 3 visualize the tokens retained after query chunks 4 and 5.",
+    "figure_id": "S3.SS2.SSS0.Px2.fig3"
+  },
+  {
+    "file": "assets/world-models/2026-drivewam/figure-3.svg",
+    "url": "https://arxiv.org/html/2605.28544v1/pipeline_attmap.svg",
+    "caption": "Figure 2: Attention mask used during DriveWAM training. Colored entries indicate allowed attention; blank entries are masked.",
+    "figure_id": "S3.F2"
+  }
+]

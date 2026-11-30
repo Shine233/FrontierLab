@@ -1,0 +1,20 @@
+[
+  {
+    "file": "assets/visual-localization/2026-l3/figure-1.png",
+    "url": "https://arxiv.org/html/2603.07937v1/introduction.png",
+    "caption": "Figure 2 : Comparison of dense and sparse scenes. Green denotes ground truth query poses and references are cyan. The predicted poses by different methods are shown in different colors: red for ACE [ 4 ] , magenta for ACE+GS-CPR [ 27 ] , and blue for our proposed L 3 L^{3} . Dense Scene: Localization using all 1000 reference images. Sparse Scene: We sampled the 1000 reference images and retain only 20. Our L 3 L^{3} significantly outperforms other baselines in this challenging case.",
+    "figure_id": "S0.F2"
+  },
+  {
+    "file": "assets/visual-localization/2026-l3/figure-2.png",
+    "url": "https://arxiv.org/html/2603.07937v1/Pipeline.png",
+    "caption": "Figure 3 : Overview of L 3 L^{3} . Coarse Localization: Given a query image I q I_{q} and retrieved references { I r , i } i = 1 K \\{I_{r,i}\\}_{i=1}^{K} , we first perform feed-forward 3D reconstruction to predict local point clouds 𝒫 r l ​ o ​ c ​ a ​ l \\mathcal{P}_{r}^{local} , query pose 𝐏 q l ​ o ​ c ​ a ​ l \\mathbf{P}_{q}^{local} and reference poses 𝐏 r l ​ o ​ c ​ a ​ l \\mathbf{P}_{r}^{local} . A scale estimation module then computes the scale factor S S via a two-stage strategy to initialize the pose 𝐏 q init \\mathbf{P}_{q}^{\\text{init}} . Pose Refinement: The pose is refined via structure optimization and PnP to yield the final 6-DoF pose 𝐏 q \\mathbf{P}_{q} . Output: We compare the query image (top-left) with its rendering under the predicted pose (bottom-right), separated by a diagonal line.",
+    "figure_id": "S3.F3"
+  },
+  {
+    "file": "assets/visual-localization/2026-l3/figure-3.png",
+    "url": "https://arxiv.org/html/2603.07937v1/scale_estimation.png",
+    "caption": "Figure 4 : Scale Estimation Strategy. Stage 1: Absolute depths are triangulated using ground truth (GT) reference poses. If the median ratio S t ​ r ​ i S_{tri} between GT and local depths (from 𝒫 r l ​ o ​ c ​ a ​ l \\mathcal{P}_{r}^{local} ) has a deviation d t ​ r ​ i d_{tri} below a threshold, S t ​ r ​ i S_{tri} is adopted. Stage 2: Otherwise, we align the predicted trajectory P r l ​ o ​ c ​ a ​ l \\textbf{P}^{local}_{r} with the GT trajectory P r G ​ T \\textbf{P}^{GT}_{r} via rotation R align R_{\\text{align}} . A RANSAC scheme then yields the scale S t ​ r ​ a ​ j S_{traj} by minimizing Euclidean distance error. S t ​ r ​ a ​ j S_{traj} is accepted if d t ​ r ​ a ​ j d_{traj} < d t ​ r ​ i d_{tri} (fallback to S t ​ r ​ i S_{tri} otherwise).",
+    "figure_id": "S3.F4"
+  }
+]

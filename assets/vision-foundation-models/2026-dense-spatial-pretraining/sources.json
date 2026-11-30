@@ -1,0 +1,20 @@
+[
+  {
+    "file": "assets/vision-foundation-models/2026-dense-spatial-pretraining/figure-1.jpg",
+    "url": "https://arxiv.org/html/2607.05247v1/figures/teaser/ILSVRC2012_val_00001114_input.jpg",
+    "caption": "Figure 1 : LingBot-Vision learns dense representations via boundary-centric masked modeling. Each row, from left to right: the input image; the PCA projection of the frozen teacher’s patch tokens; boundary tokens (pink) obtained by a-contrario validation of dense line proposals decoded from the model’s own boundary-field prediction, overlaid on the accumulated response of the validated proposals; and cosine-similarity maps between nine boundary-token queries (red crosses, selected by farthest-point sampling in feature space) and all patch tokens.\nThe learned representations carry both semantic grouping and geometric structures.\nInput images are at 1024px for the short side.",
+    "figure_id": "S0.F1"
+  },
+  {
+    "file": "assets/vision-foundation-models/2026-dense-spatial-pretraining/figure-2.png",
+    "url": "https://arxiv.org/html/2607.05247v1/figures/overview/cube_render_grid.png",
+    "caption": "(a) input image (b) random masking (c) boundary-forcing (ours) (d) boundary field (target) Figure 2 : Boundary-centric masked modeling on a toy scene. (a) An input image and its patch grid. (b) Random masking is content-agnostic:\nmost hidden patches are flat and recoverable from context, while the\nboundary-bearing patches largely escape the mask. (c) Boundary-forcing masking\nadds every boundary-bearing patch to the random mask, so the structure of the\nscene is exactly what the student must reconstruct. (d) The boundary field that\nsupervises boundary tokens, encoded as per-pixel categorical distributions over\ndiscretized distance and orientation bins. During pretraining the boundary\nfield is predicted online by the teacher itself, without human labels or\nexternal detectors; every masked token follows the semantic self-distillation\nobjective, and boundary tokens additionally match the categorical boundary\ntarget.",
+    "figure_id": "S3.F2"
+  },
+  {
+    "file": "assets/vision-foundation-models/2026-dense-spatial-pretraining/figure-3.png",
+    "url": "https://arxiv.org/html/2607.05247v1/figures/overview/cube_render_grid.png",
+    "caption": "(a) input image",
+    "figure_id": "S3.F2.sf1"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "file": "assets/image-matching/2026-redi-match/figure-1.png",
+    "url": "https://arxiv.org/html/2606.24330v2/figs/figure1.png",
+    "caption": "Figure 1 : Radar comparison of REDI-Match against SOTA methods. All axes except FPS report AUC scores (higher is better). REDI-Match achieves the best overall accuracy–efficiency trade-off across all benchmarks.",
+    "figure_id": "S0.F1"
+  },
+  {
+    "file": "assets/image-matching/2026-redi-match/figure-2.png",
+    "url": "https://arxiv.org/html/2606.24330v2/figs/figure2.png",
+    "caption": "Figure 2 : Qualitative comparison of REDI-Match against SOTA methods under severe in-plane rotations. We evaluate across outdoor (MegaDepth-C4), indoor (ScanNet-C4), and remote sensing (SatAst) datasets. All input images are resized to 576 × 576 576\\times 576 . The reported inliers indicate the number of points after RANSAC, and orange lines visualize their one-to-one correspondences. For dense matchers (RoMa v2 and REDI-Match), visualizations are based on a fixed sampling of 10,000 points; for the sparse matcher (LoMa-R), the sample count reflects the detected keypoints. Notably, while existing SOTA methods suffer from catastrophic failure on the highly challenging SatAst dataset, REDI-Match consistently maintains dense and highly accurate alignments, demonstrating its robust zero-shot rotation generalization.",
+    "figure_id": "S0.F2"
+  },
+  {
+    "file": "assets/image-matching/2026-redi-match/figure-3.png",
+    "url": "https://arxiv.org/html/2606.24330v2/figs/arich.png",
+    "caption": "Figure 3 : Overview of the REDI-Match framework. (Left) Stage 1: Rotation-Equivariant Distillation (REDI). A frozen VFM (DINOv3-L) is distilled into a lightweight G-CNN. Optimized via Mean Squared Error (MSE) loss to strictly preserve geometric phase information, this process projects non-equivariant semantics onto an S ​ E ​ ( 3 ) SE(3) manifold. (Right) Stage 2: REDI-Match. Given rotated image pairs, the frozen REDI encoder extracts equivariant features for the Entropy-Driven Rotation Decoder . Within this decoder, a training-free canonicalization module utilizes information entropy to evaluate discrete hypotheses, explicitly locking onto the canonical orientation ( k b k_{b} ). This eliminates global ambiguity early, allowing the trainable coarse matcher and multi-scale refiners to establish robust dense correspondences without rotation-augmented data.",
+    "figure_id": "S2.F3"
+  }
+]

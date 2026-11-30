@@ -1,0 +1,20 @@
+[
+  {
+    "file": "assets/3d-reconstruction/2026-anchor3r/figure-1.png",
+    "url": "https://arxiv.org/html/2606.05035v2/infinite3r_editable_redraw.png",
+    "caption": "Figure 2: Overview of Anchor3R. Given the current frame I t I_{t} , Anchor3R extracts DINOv2 patch tokens and instantiates grouped pose-query tokens for frames in 𝒲 t \\mathcal{W}_{t} , using I t I_{t} as the local reference. A sliding-window pose-query Transformer alternates between decoupled frame attention and current-centric window attention. The camera head decodes window-relative poses, while the point head predicts the current-frame pointmap.",
+    "figure_id": "S3.F2"
+  },
+  {
+    "file": "assets/3d-reconstruction/2026-anchor3r/figure-2.png",
+    "url": "https://arxiv.org/html/2606.05035v2/global_attention_map_comparison0806.png",
+    "caption": "Figure 3: Attention-score comparison. The first-centric baseline exhibits persistent attention to the first frame\nthroughout the sequence, while Anchor3R shifts its attention support forward\nwith the current-centric sliding window. Figure 4: Qualitative comparison on KITTI. Loop-closure constraints make the offline trajectories of sequences 00 and 05 more globally consistent and closer to the ground truth.",
+    "figure_id": "S4.SS3.SSS0.Px2.fig3"
+  },
+  {
+    "file": "assets/3d-reconstruction/2026-anchor3r/figure-3.png",
+    "url": "https://arxiv.org/html/2606.05035v2/global_attention_map_comparison0806.png",
+    "caption": "Figure 3: Attention-score comparison. The first-centric baseline exhibits persistent attention to the first frame\nthroughout the sequence, while Anchor3R shifts its attention support forward\nwith the current-centric sliding window.",
+    "figure_id": "S4.F3"
+  }
+]

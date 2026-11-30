@@ -1,0 +1,14 @@
+[
+  {
+    "file": "assets/vision-foundation-models/2026-vit-more-than-registers/figure-1.svg",
+    "url": "https://arxiv.org/html/2602.22394v2/mask_inside_outside_distribution.svg",
+    "caption": "Figure 2 : Patch - score distribution and masking probe on ImageNet - 1k. (a) Normalized distributions of patch scores for foreground vs. background. (b) Removing top- k k high - score patches (up to 70 % 70\\% ) does not hurt accuracy and even can improve it.",
+    "figure_id": "S4.F2"
+  },
+  {
+    "file": "assets/vision-foundation-models/2026-vit-more-than-registers/figure-2.png",
+    "url": "https://arxiv.org/html/2602.22394v2/vis_fig2v2.png",
+    "caption": "Figure 5 : Where does the CLS token in LaSt-ViT “look at\"? For each image, patches whose vote count exceeds 50%, 30%, or 20% of the largest vote count within the image are visualized in red from left to right, respectively.\nAfter the application of LaSt-ViT , highly voted patches consistently correspond to foreground regions,\nshowing that the CLS token primarily aggregates foreground tokens rather than background ones.",
+    "figure_id": "S5.F5"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "file": "assets/world-models/2026-omnidreams/figure-1.png",
+    "url": "https://arxiv.org/html/2606.03159v4/teaser.png",
+    "caption": "Figure 1 : Closed-loop simulation workflow. A policy model (here, Alpamayo 1 ( NVIDIA, 2026a ) ) or user sends an action to the AlpaSim simulation runtime. AlpaSim updates the simulation state and forwards the context to OmniDreams , which synthesizes the next camera frames and returns them to the policy, completing the loop.",
+    "figure_id": "S1.F1"
+  },
+  {
+    "file": "assets/world-models/2026-omnidreams/figure-2.png",
+    "url": "https://arxiv.org/html/2606.03159v4/figures/frame_0085_c0.png",
+    "caption": "(a) Front-wide camera (b) Front-wide world scenario (abstract state) (c) Rear-tele camera (d) Rear-tele world scenario (abstract state) Figure 2 : Example for world-scenario map rendering: lane lines (yellow), crosswalks (purple), cars (blue cuboids), and signs/signals (gray).",
+    "figure_id": "S2.F2"
+  },
+  {
+    "file": "assets/world-models/2026-omnidreams/figure-3.png",
+    "url": "https://arxiv.org/html/2606.03159v4/figures/frame_0085_c0.png",
+    "caption": "(a) Front-wide camera",
+    "figure_id": "S2.F2.sf1"
+  }
+]

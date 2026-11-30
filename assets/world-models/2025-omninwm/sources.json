@@ -1,0 +1,20 @@
+[
+  {
+    "file": "assets/world-models/2025-omninwm/figure-1.png",
+    "url": "https://arxiv.org/html/2510.18313v6/figures/teaser.png",
+    "caption": "Figure 1 : Versatile capabilities of OmniNWM. (a) Comprehensive State. OmniNWM generates pixel-aligned panoramic RGB, semantics, metric depth, and 3D occupancy.\n(b) Canonical Action Control. We introduce normalized panoramic Plücker ray-maps to enable precise control that generalizes across novel trajectories ( e.g . , reversing, turning).\n(c) Intrinsic Reward. OmniNWM enables long-term navigation (beyond GT length) through a closed-loop pipeline: the future trajectory produced from the planning agent ( e.g . , OmniNWM-VLA) guides the multi-modal generation, while dense rewards are natively derived from the generated 3D semantic occupancy.",
+    "figure_id": "S1.F1"
+  },
+  {
+    "file": "assets/world-models/2025-omninwm/figure-2.png",
+    "url": "https://arxiv.org/html/2510.18313v6/overall.png",
+    "caption": "Figure 2 : Architecture overview of OmniNWM. Our framework functions as a unified probabilistic simulation loop. State: it jointly forecasts panoramic RGB, semantic, and metric depth videos via a PDiT, facilitating cross-modal consistency for 3D occupancy generation (Sec. 3.1 ). Reward & Plan: the generated states provide intrinsic dense rewards and serve as the multi-modal context for the integrated OmniNWM-VLA to reason and plan future trajectories (Sec. 3.1 ). Action: these planning trajectories are encoded into canonical normalized panoramic Plücker ray-maps (Sec. 3.2 ), closing the loop by guiding the next stage of generation. All components are stabilized by a structured panoramic forcing strategy to ensure long-horizon robustness (Sec. 3.3 ).",
+    "figure_id": "S3.F2"
+  },
+  {
+    "file": "assets/world-models/2025-omninwm/figure-3.png",
+    "url": "https://arxiv.org/html/2510.18313v6/figures/reward_gen.png",
+    "caption": "Figure 3 : Average rewards of different trajectories, computed using the proposed 3D occupancy-grounded reward function. The rewards effectively evaluate the feasibility of planning trajectories in the presence of obstacles ( e.g . , the oncoming truck, drivable area boundaries of median strips).",
+    "figure_id": "S3.F3"
+  }
+]

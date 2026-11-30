@@ -14,16 +14,17 @@ description: 扫描仓库已分析论文的开源程度（未开源/仅推理/�
 - **仅推理开源**：`open_source: true`，但 `training_open_source` 关闭/占位（`false` / `n/a` / `unknown`）。
 - **训练(部分)开源**：`open_source: true` 且 `training_open_source` 为 `true`/`partial`。
 
-### `training_open_source` 该填哪个值：四分，不是二分
+### `training_open_source` 该填哪个值
 
 `scan_open_source.py` 把 `false`/`n/a`/`unknown` 归同一档，所以这个区分**不影响统计口径，只影响读者会不会误判复现障碍**——这正是它值得做对的理由。
 
 | 值 | 含义 | 判据 |
 |---|---|---|
-| `true` | 本方法自身的训练脚本已发布 | 仓库有 `train.py` / `train_*.py` / `docs/train.md` 且**属于本方法**，不是继承来的 |
-| `partial` | 训练在**独立官方仓库** | 主仓库仅推理，训练在同组织另一个 repo（实例：LightGlue → `cvg/glue-factory`） |
+| `true` | 本方法的训练实现和配方已发布 | 检查完整树、训练循环、论文命名核心组件及配置；不是只看到继承的 `train.py`。数据/许可缺口另记，不宣称已复现 |
+| `partial` | 本方法训练仅部分公开，或在独立官方仓库 | 写明已覆盖阶段和缺失组件；另仓如 LightGlue → `cvg/glue-factory` 需实际核对，不能仅凭 README 链接 |
 | `false` | 训练码存在但未发布 —— **真实复现障碍** | 论文确实训练了网络（读正文/摘要确认），但仓库无对应脚本 |
 | `n/a` | **方法本身无可学习参数** —— 不适用而非缺失 | 正文明确说不训练（实例：VidMap 2.4「这篇论文没有训练」、MASt3R-SLAM「不训练新网络」），所有神经模块是冻结的现成模型 |
+| `unknown` | 证据不足 | 未定位官方仓库或无法确认覆盖范围；不把搜索失败写成已证实全球无实现 |
 
 **⚠️ 辨别 `false` 与 `n/a` 要读论文正文，不能只看仓库有没有 train.py。** 反例对照：MegaSaM 与 MASt3R-SLAM 仓库表现相同（都无自身训练脚本，train 脚本全在 `thirdparty/` 下）但结论相反——MegaSaM 摘要明写 "careful modifications to **training** and inference"，即确实重训了网络只是不发布（`false`）；MASt3R-SLAM 正文明写把 MASt3R 冻结权重当黑盒调用（`n/a`）。同理要警惕**继承来的训练脚本**：WinT3R 只有 `croco/pretrain.py`（继承自 CroCo），本方法自身脚本缺失 → `false` 而非 `true`。
 

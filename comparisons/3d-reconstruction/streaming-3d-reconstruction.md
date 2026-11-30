@@ -2,10 +2,10 @@
 type: method-comparison
 title: "Streaming 3D Reconstruction Methods"
 direction: [3d-reconstruction, robotics-autonomous-driving]
-methods: [LingBot-Map, Stream3R, Wint3R, TTT3R, CUT3R, InfiniteVGGT, SLAM3R, Spann3R, StreamVGGT, MAGiSt3R, MUSt3R, MASt3R-SLAM, IGGT4D, R3, VidMap, Functional-SLAM]
+methods: [LingBot-Map, Stream3R, Wint3R, TTT3R, CUT3R, InfiniteVGGT, SLAM3R, Spann3R, StreamVGGT, MAGiSt3R, MUSt3R, MASt3R-SLAM, IGGT4D, R3, VidMap, Functional-SLAM, Anchor3R]
 status: initial-completed
 confidence: medium
-updated: 2026-09-09
+updated: '2026-11-30'
 ---
 
 # Streaming 3D Reconstruction 方法横向对比
@@ -211,3 +211,21 @@ Streaming 3D reconstruction 的核心目标是：在视频帧持续到达时，�
 - IGGT4D paper: <https://arxiv.org/abs/2607.19228>；analysis note: [`../../papers/3d-reconstruction/2026-iggt4d.md`](../../papers/3d-reconstruction/2026-iggt4d.md)；GitHub（README-only 空壳）: <https://github.com/HorizonRobotics/IGGT4D>
 - R³ analysis note: [`../../papers/3d-reconstruction/2026-r3.md`](../../papers/3d-reconstruction/2026-r3.md)
 - VidMap analysis note（§4.8 的非因果边界/反例）: [`../../papers/3d-reconstruction/2026-vidmap.md`](../../papers/3d-reconstruction/2026-vidmap.md)；paper: <https://arxiv.org/abs/2607.27194>；GitHub: <https://github.com/cvg/vidmap>
+
+
+## 2026-11-30 补充：Anchor3R 的局部测量与闭环后端
+
+[Anchor3R](../../papers/3d-reconstruction/2026-anchor3r.md) 将当前帧作为短暂参考，窗口只缓存图像状态，每步重建 pose query；输出相对边后由在线鲁棒聚合恢复轨迹，可选离线检索、重插与运动平均。相对边是与 R³ 共享的设计关注点，但它不是“不需要后端也无漂移”的证明。
+
+| 固定维度 | Anchor3R | 既有流式路线的区分 |
+|---|---|---|
+| 输入 / 输出 | 顺序RGB→局部点图、窗口相对位姿图；全局轨迹另恢复 | VGGT全视图联合预测不属于相同在线协议 |
+| 状态 / gauge | 当前帧参考；图像侧KV缓存，位姿查询重建 | 需要区分固定首帧、recurrent state、相对边、显式bank等设计 |
+| 全局修正 | 在线中位聚合；可选离线闭环+IRLS/ADMM | 必须分别报告网络、检索、图优化收益 |
+| 尺度 | 共同尺度训练，评估作Sim(3)对齐 | 不证明无对齐的米制尺度准确 |
+| 内存 / 延迟 | 论文完整模型12.7 FPS / 11.9GB；图和点图CPU/磁盘随序列增长 | 不能仅以GPU缓存恒定声称全系统常数内存 |
+| 可复现性 | 推理和发布权重可用；训练未公开；SALAD替代论文NetVLAD，query配置不同 | 发布版与论文checkpoint/后端差异需记录 |
+
+**同论文表内证据**：[原文v2](https://arxiv.org/html/2606.05035v2) Table 1 的KITTI平均ATE：在线40.89m、LongStream51.90m、离线25.03m；Table 2的VBR在线76.21m、离线19.60m、Pi3-Chunk63.38m。平均值存在失败样本排除，不能只看均值判优；在线在VBR并非全部路线最优，离线改善受重访机会影响。这里没有与LingBot-Map统一的Oxford Spires协议，故不并入旧表跨论文排名。
+
+**场景选择**：需要显式相对边和闭环后端接口时加入候选；需要从第一帧严格逐帧输出时，检查发布版首10帧chunk初始化。部署先验收错误闭环、尺度变化和总内存。开源核实到2026-11-30，未运行模型。

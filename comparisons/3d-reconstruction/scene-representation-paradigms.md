@@ -2,10 +2,10 @@
 type: method-comparison
 title: "场景表示范式对比：经典几何 / 神经渲染 / 显式高斯"
 direction: [3d-reconstruction, novel-view-synthesis, dense-vision]
-methods: [COLMAP, NeRF, 3DGS, 4D-LRM]
+methods: [COLMAP, NeRF, 3DGS, 4D-LRM, NoDrift3R, Instant NuRec, ATSplat, GenSplatCodec]
 status: initial-completed
 confidence: medium
-updated: 2026-08-03
+updated: '2026-11-30'
 ---
 
 # 场景表示范式对比：COLMAP / NeRF / 3D Gaussian Splatting
@@ -110,3 +110,26 @@ updated: 2026-08-03
 - 前馈几何模型对比：[`visual-geometry-foundation-models.md`](visual-geometry-foundation-models.md)
 - 发展全景：[`development-survey.md`](development-survey.md)
 - 4D-LRM 分析：[`../../papers/3d-reconstruction/2025-4d-lrm.md`](../../papers/3d-reconstruction/2025-4d-lrm.md)；paper: <https://arxiv.org/abs/2506.18890>（NeurIPS 2025，无官方仓库）
+
+
+## 2026-11-30 补充：前馈高斯的四个不同目标
+
+本批四篇都输出或使用高斯，但分别优化几何耦合、驾驶仿真、紧凑预算与传输压缩。**选择顺序应先匹配相机条件与目标，再看本论文同协议表内结果**。
+
+| 方法 | 输入 / 输出 | 核心改动 | 监督 / 数据口径 | 复现状态与适用边界 |
+|---|---|---|---|---|
+| [NoDrift3R](../../papers/3d-reconstruction/2026-nodrift3r.md) | 无姿态图像→相机、深度、可渲染高斯 | 射线图与深度共同确定高斯中心，渲染损失反馈几何；重叠课程 | DL3DV、RE10K；含目标位姿优化的评估要单列 | 代码/4权重存在，replay实现未定位；代码非商用，权重许可未明确 |
+| [Instant NuRec](../../papers/3d-reconstruction/2026-instant-nurec.md) | 驾驶序列/标定条件→静态/动态高斯及仿真场景 | ViT几何感知、多头、dense/selective和场景分块合并 | 公开Waymo及内部驾驶数据；深度逐帧尺度对齐 | 推理/3权重/部分训练公开；完整多相机和point-query训练未开 |
+| [ATSplat](../../papers/3d-reconstruction/2026-atsplat.md) | 带相机多视图→紧凑高斯 | 粗深度锚点+渲染误差训练的自适应token扩展 | RE10K双视图、DL3DV六视图；高斯数量随设置变化 | 官方Code/Models仍soon；当前无法运行原方法 |
+| [GenSplatCodec](../../papers/3d-reconstruction/2026-gensplatcodec.md) | 带相机稀疏图像→结构/外观码流→生成新视角 | 显式高斯结构+参考latent+几何引导单步生成 | DL3DV/RE10K，码率包含两流；训练代理未包含所有实际字节 | 未找到官方实现；生成纹理真实性、参考缓存和查询计费待核 |
+
+### 同表证据与跨论文禁区
+
+- NoDrift3R [v2 Table 1/2](https://arxiv.org/html/2607.07168v2)：DL3DV24视图PSNR24.242 vs YoNoSplat22.174；位姿AUC@5为0.949 vs0.778。收益关联几何/渲染耦合，但须保持视图数和目标位姿优化协议。
+- Instant NuRec [v3 Table 1](https://arxiv.org/html/2607.14203v3)：Waymo PSNR28.26 vs DGGT26.25；深度经逐帧尺度对齐，不能写成原始米制误差。内部约1.5秒重建与NuRec约75分钟的对照未充分给计时边界，不能直接作为本机加速比。
+- ATSplat [v2 Table 1](https://arxiv.org/html/2607.20417v2)：RE10K双视图28.46dB/23K高斯，iLRM28.65dB/131K，体现预算折中而非PSNR全面支配；Table2 DL3DV六视图27.28dB/120K，DepthSplat24.19dB/688K。
+- GenSplatCodec [v1 Table I/V](https://arxiv.org/html/2607.24403v1)：DL3DV Mid20.02dB/0.376MB，YoNoSplat+SOGS20.04dB/1.199MB；不同码率点，不能视为严格等码率。累计消融朴素生成到完整方法LPIPS0.343→0.332，并非隔离每项机制。
+
+DL3DV标签相同也不足以跨这四篇PSNR排名：视角数、分辨率、选帧、已知相机、优化与压缩条件不同。高斯数量少、码流小、前向快是三个不同轴；生成输出的感知分数也不能替代几何测量真实性。
+
+**选型**：无姿态NVS优先考察NoDrift3R；闭环驾驶仿真考察Instant NuRec的动态支持和数据接口；固定渲染预算跟踪ATSplat发布；低带宽传输关注GenSplatCodec双流成本。若目标是地图测量，先验收几何和尺度，不以生成细节充当观测。资源状态核查于2026-11-30，均未独立运行。

@@ -2,10 +2,10 @@
 type: method-comparison
 title: "视觉预训练范式对比：自蒸馏 / 联合嵌入预测 / 掩码重建 / 生成式 / 多教师聚合"
 direction: [vision-foundation-models, self-supervised-learning, dense-vision]
-methods: [DINOv3, Franca, V-JEPA 2, GenCeption, C-RADIOv4, VideoMAE V2, SigLIP 2]
+methods: [DINOv3, Franca, V-JEPA 2, GenCeption, C-RADIOv4, VideoMAE V2, SigLIP 2, OpenVision, Meta-CLIP-2, LazyStrike, LingBot-Vision]
 status: initial-completed
 confidence: medium
-updated: 2026-08-03
+updated: '2026-11-30'
 ---
 
 # 视觉预训练范式对比：预训练信号该选什么
@@ -24,9 +24,9 @@ updated: 2026-08-03
 | **生成式** | GenCeption（WAN 2.1 基座） | 文生视频扩散预训练 | 同源数据下几何**最好**（AbsRel 0.122）；一套权重七类输出 | **代码不存在**；强版本论断证据不足 | **否**（Code TBA 占位） |
 | **多教师聚合蒸馏** | [C-RADIOv4](../../papers/vision-foundation-models/2026-c-radiov4.md) | 同时蒸 SigLIP2 + DINOv3 + SAM3 | **部署经济性**：1/10.6 参数打到教师 98.7% 分割精度 | 每项单独能力不必然超对应教师；**零消融、训练不可复现** | 权重商用可 / **训练 Coming Soon** |
 
-**一句话**：**要稠密语义基线 → DINOv3**；**要部署经济性 → C-RADIOv4**（631M 打 6716M）；**要机器人世界模型 → V-JEPA 2**（且是唯一训练全开的）；**生成式预训练这条线的证据是真的但代码不可得**，GenCeption 目前只能当立场论文读。
+**任务入口**：稠密语义基线可考察 DINOv3；教师能力聚合可考察 C-RADIOv4；机器人视频预测可考察 V-JEPA 2。新增的 MLLM 接入、多语策展、全局聚合与边界预训练见 §9，分别回答不同问题；这里的旧模型发布状态保留 2026-08-03 检查时点。
 
-**本文最该记住的一条**：GenCeption 的 Table 2 是这个方向**目前唯一一组同源微调数据下的跨范式受控对照**，结论是生成式 > 掩码式 > 联合嵌入式（几何任务）。但它的强版本论断「不需要几何专用预训练」**证据不足**——见 §3。
+**证据边界**：GenCeption Table 2 给出同源微调数据的跨骨干对照，在报告的几何任务上 WAN 2.1-S 优于 VideoMAE V2-G 和 V-JEPA-H；架构、容量、预训练数据仍不同，不能据此证明范式本身的普遍排序。其「不需要几何专用预训练」强论断也需限定——见 §3。
 
 ## 1. 一页总表
 
@@ -46,7 +46,7 @@ updated: 2026-08-03
 | 许可证 | DINOv3 License | 代码 Apache-2.0 / **权重 Research-Only RAIL-AMS 禁商用** | **MIT** | — | 权重 NVIDIA Open Model（**商用可**）/ 代码 NC |
 | 2026-08-03 复核 | — | 279 stars，7.4MB，push 2026-07-31 | 4424 stars，7.9MB，push 2026-03-23 | GitHub 搜索 2 结果**均非本文** | 1909 stars，96 blobs，唯一 train 脚本是 `mmseg/train.py` |
 
-## 2. ⭐ 唯一的跨范式受控对照：GenCeption Table 2
+## 2. 跨骨干对照：GenCeption Table 2
 
 这是本文存在的理由。**在完全同源的微调数据（7.5K 视频 / 0.9M 帧）下**，只换预训练骨干：
 
@@ -56,9 +56,9 @@ updated: 2026-08-03
 | VideoMAE V2-G | 掩码重建（像素） | 1B | 0.154 |
 | **WAN 2.1-S** | **生成式（文生视频扩散）** | 1.3B | **0.122** |
 
-**为什么这是强证据**：微调数据完全同源、下游头相同、任务相同，只有预训练骨干这一个变量。**生成式比联合嵌入式好 2.3 倍**，这个幅度远超实现噪声。
+**可以支持什么**：同源微调数据、下游头与任务减少了下游协议混杂；报告的两个 AbsRel 比值约 2.3。这里替换的是整个预训练骨干系统，不能排除容量、架构和预训练数据造成的差异，亦未报告足以判断实现噪声的重复实验。
 
-**必须打的折**：**模型规模没完全对齐**（0.6B / 1B / 1.3B）。V-JEPA-H 是三者中最小的，所以 0.281 vs 0.122 里有一部分来自规模。但规模差距（2.2×）远小于性能差距（2.3× AbsRel），**方向性结论仍然成立，精确幅度不可信**。
+**必须打的折**：模型规模未对齐（0.6B / 1B / 1.3B），规模贡献未被隔离；参数量之比不能与误差之比相减或据此排除规模解释。方向性结果只适用于表中具体系统，不能推广为目标函数的单独因果效应。
 
 **一个必须指出的口径问题**：这里用的是 **V-JEPA-H 0.6B**，而 V-JEPA 2 的旗舰是 **ViT-g 1B**，且 V-JEPA 2 自己的 Figure 3 显示 **ViT-L→ViT-g 单项贡献 +1.5 点，是四条 scaling 轴里最大的一条**。所以拿 0.6B 的 V-JEPA 代表整个 JEPA 路线，对该路线是不利的口径。**这条 unknown 值得记住：JEPA 在 1B 规模下的几何表现，从现有材料无法判断。**
 
@@ -143,8 +143,9 @@ updated: 2026-08-03
 ## 7. 证据与不确定性
 
 **证据强度分层**：
-- **强（同源数据/同超参单变量）**：GenCeption Table 2（只换骨干）；Franca 的 † 基线对照（同数据同超参都不蒸馏）；Franca Figure 6 的位置熵测量；C-RADIOv4 的「H 变体参数量与前代完全相同」。
-- **中（同表跨方法，规模未对齐）**：§2 的 0.6B / 1B / 1.3B 三档对照——方向可信、幅度不可信。
+- **受控方法证据**：Franca 的 † 基线对照（同数据同超参都不蒸馏）；新增 LingBot-Vision Table 1 的同配置消融（§9）。
+- **诊断或系统证据**：Franca Figure 6 的位置熵测量；C-RADIOv4 固定参数量对比仍同时改变教师与算法，不能拆解每项贡献。
+- **跨骨干系统证据**：GenCeption Table 2 同源下游数据，但 0.6B / 1B / 1.3B 及预训练条件不同，只支持具体系统的报告结果。
 - **弱（不能支撑所声称的结论）**：GenCeption Figure 9 是**训练损失曲线而非下游指标**，不能支撑「几何先验来自生成预训练」的归因。
 
 **已知缺口与 unknown**：
@@ -164,3 +165,18 @@ updated: 2026-08-03
 - [ ] 追踪 GenCeption 是否发布代码（当前项目页 Code 是注释掉的 TBA 占位）。ECCV 2026 已接收，发布概率中等。
 - [ ] **在 [dino-family.md](./dino-family.md) 里补 Franca**：它是 DINOv2 配方的公开数据重跑 + 两处实质改动（Matryoshka 聚类头 + RASA 去位置偏置），且给出了「DINOv2 的强度很大程度来自蒸馏」这个诊断结论——这条对理解 DINO 家族的代际归因很关键。
 - [ ] **在 [robot-world-action-models.md](../world-models/robot-world-action-models.md) 里补 V-JEPA 2 的世界模型侧**（该文件 methods 已列 V-JEPA 2，需核对内容是否已展开）。本文只从预训练范式角度覆盖它，不重复机器人侧细节。
+
+## 9. 2026-11-30 补充：目标、数据、聚合与几何监督是不同轴
+
+新增四篇的作用层级不同，不能用一个分类榜单判断优劣。以下数字均回到各自原文同表，发布状态按 2026-11-30 实际代码树检查；详证及版本见各单篇 §7。
+
+| 工作 | 改变的轴与输出 | 原文可核对的证据 | 复现边界 |
+|---|---|---|---|
+| [OpenVision](../../papers/vision-foundation-models/2025-openvision.md) | 图文多正例对比 + caption 解码 + 渐进分辨率；部署保留视觉 token 给 MLLM | Table 2，L/14-336 同 LLaVA-1.5 配置 TextVQA 61.2，CLIP 59.1；换全量微调的 Open-LLaVA-Next 后为 68.3 对 69.4 | 原代次训练主体、配置及权重入口可得；当前仓库含 2/3 代，须固定论文代次；只检查了原代 B/16-224 权重 Apache-2.0 卡 |
+| [Meta CLIP 2](../../papers/vision-foundation-models/2025-metaclip2.md) | 按语言的元数据/长尾阈值与容量、曝光联合扩展；输出图文共享嵌入 | Table 1，H/14 全球 29B seen pairs 的 ImageNet/Babel-IN 为 81.3/50.2；L/14 英文到全球却由 79.5 降至 78.8 | 训练主体与权重公开，但策展脚本变量/字段不一致、完整数据快照缺失；代码及已查权重 CC-BY-NC-4.0 |
+| [LazyStrike](../../papers/vision-foundation-models/2026-vit-more-than-registers.md) | 在预训练中以通道 FFT 稳定性选 Top-K patch 聚合；不是无训练替换器 | Table 2，窗口注意力对照 PiB 50.1→59.8，同时 top-1 72.3→63.9；Table 1 中加 Register 的 ViT PiB 42.7→41.5 | 标签监督训练部分可得，DINO/图文完整训练缺口；论文稳定性公式与公开实现差异需核实；MIT 代码不代表权重许可已确认 |
+| [LingBot-Vision](../../papers/vision-foundation-models/2026-dense-spatial-pretraining.md) | DINO/iBOT 语义自蒸馏加在线验证的边界场和强制掩码；输出稠密特征而非度量 3D | Table 1，同配置 NYUv2 RMSE 0.474→几何目标 0.446→完整含 RoPE 0.440；仅强制掩码为 0.481 | Apache-2.0 骨干及四种权重可得；边界 head、角点/统计验证、融合目标生成和 EMA 训练链未公开 |
+
+**机制联系**：OpenVision 和 Meta CLIP 2 都借助语言监督，但前者研究视觉 token 对 MLLM 的迁移，后者研究全球图文覆盖。LazyStrike 与 LingBot-Vision 都关注局部信息，却分别修改全局训练聚合和逐位置几何目标；PiB 的框内最高分 patch 命中率与深度 RMSE 不是同一评价。Register 的高范数问题与高 CLS 相似度背景问题也不等价。
+
+**对原有结论的修正**：分类或多语检索强不能替代 MLLM、稠密边界或深度验证；同分辨率、同骨干亦不足以隔离预训练数据和算力。LingBot-Vision 的小模型消融比其跨数据大模型榜单更适合解释目标函数；OpenVision 则显示冻结与全量微调会改变相对结果。代码可见、训练链完整、数据可得和权重许可应分别记录，不能由一个 LICENSE 或 `train.py` 概括。

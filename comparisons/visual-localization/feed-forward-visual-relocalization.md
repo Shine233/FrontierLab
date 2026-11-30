@@ -2,10 +2,10 @@
 type: method-comparison
 title: "Feed-forward Visual Relocalization"
 direction: [visual-localization, robotics-autonomous-driving, evaluation-benchmarks]
-methods: [Reloc-VGGT, Reloc3r, MARePo, FastForward, MultiLoc, ACE, Map-Free, ExReNet, MASt3R]
+methods: [Reloc-VGGT, Reloc3r, MARePo, FastForward, MultiLoc, ACE, Map-Free, ExReNet, MASt3R, ACE-G, GRLoc, L3, RIC-Loc]
 status: initial-completed
 confidence: medium
-updated: 2026-08-03
+updated: '2026-11-30'
 ---
 
 # 前馈式视觉重定位方法横向对比
@@ -18,7 +18,7 @@ updated: 2026-08-03
 
 | 推荐排序 | Method | 推荐场景 | 主要理由 | 主要风险 |
 |---:|---|---|---|---|
-| 1 | Reloc3r | 当前唯一可跑的 scene-agnostic RPR baseline | 代码、训练脚本、eval scripts、weights 已公开；不需要新场景训练；速度快。**也是 FastForward 与 MultiLoc 共同的直接对照对象**，做基线选它信息量最大 | Late fusion / motion averaging 对共线、弱 overlap、retrieval outlier 和尺度退化敏感；已被 2026 两篇明显超越 |
+| 1 | Reloc3r | 已有训练/推理公开的 scene-agnostic RPR baseline | 代码、训练脚本、eval scripts、weights 已公开；不需要新场景训练；速度快。也是 FastForward 与 MultiLoc 的直接对照对象 | Late fusion / motion averaging 对共线、弱 overlap、retrieval outlier 和尺度退化敏感；比较需固定参考与检索协议 |
 | 2 | FastForward | 建图成本是硬约束、且怕偶发大错的场景 | 把地图压成几百到几千个带 3D 锚点的 ViT 特征，**建图只剩一次检索（3–30 秒）**；输出 2D-3D correspondences + PnP，几何可解释、尺度自然。Wayspots 中位平移 0.17m 把所有对手（≥0.5m）甩开一个数量级 | **代码仍未发布**（项目页已预留 `nianticspatial/fastforward` 但在 HTML 注释里、仓库 404）；严格阈值下不如密集覆盖的 SCR；动态变化室内（RIO10）是结构性短板 |
 | 3 | MultiLoc | 追求重定位精度上限、可接受未开源 | 多视图联合回归 + 逐层位姿注入，把 RPR 的精度天花板抬高一档：Cambridge 平均 0.302m/0.334°、WaySpots 0.639m/4.322°、Indoor6 3.5cm/0.42°，**三个数据集全零样本**。参数翻倍到 1.1B 却比 Reloc3r 快约 2×（瓶颈是前向次数不是模型大小） | **代码承诺未兑现**；3.25–4.68 FPS 与自称 real-time 有距离；冻结版已拿走大部分增益，自训价值有限 |
 | 4 | MARePo | 有 scene map / ACE head 的 map-conditioned pose regression | 直接 metric pose，训练/测试代码与模型公开；7-Scenes 上显著强于传统 APR | 需要每个场景 ACE-style coordinate map；非商用许可证；不是 zero-shot/no-scene-training |
@@ -210,3 +210,27 @@ updated: 2026-08-03
 - 本地深度分析：[FastForward](../../papers/visual-localization/2026-fastforward.md)、[MultiLoc](../../papers/visual-localization/2026-multiloc.md)、[Reloc-VGGT](../../papers/visual-localization/2026-reloc-vggt.md)
 - Map-Free paper/repo: <https://arxiv.org/abs/2210.05494>, <https://github.com/nianticlabs/map-free-reloc>
 - MASt3R paper/repo: <https://arxiv.org/abs/2406.09756>, <https://github.com/naver/mast3r>
+
+## 7. 2026-11-30 补充：场景参数、度量锚点和拒绝机制
+
+新增四篇后，“前馈”必须拆开表述：骨干一次前向，不等于免建图、免求解器或免每场景学习。下表以实际输入和部署准备分型，不沿用旧表的全局推荐顺序；旧方法代码核查仍保留各自 2026-08-03 时点。
+
+| 方法 | 新场景准备与查询条件 | 位姿形成方式 | 公开状态（2026-11-30） |
+|---|---|---|---|
+| [ACE-G](../../papers/visual-localization/2025-ace-g.md) | 用带位姿 RGB 优化地图码；查询只需图像与地图码 | DINOv2 + 共享回归器预测场景坐标，筛选后 PnP/RANSAC | 建图/定位和预训练头公开，跨场景预训练未公开；代码非商业，权重独立许可未知 |
+| [GRLoc](../../papers/visual-localization/2025-grloc.md) | 本场景真实/3DGS 合成图训练；查询单图；精修另需场景模型 | 射线与规范点图双分支 + 两个 Kabsch；GRLoc-ref 另加 3DGS 精修 | 本次未找到可确认的官方仓库/权重，许可未知；不据搜索缺失推断全球不存在 |
+| [L³](../../papers/visual-localization/2026-l3.md) | 无新场景参数训练；需要已知内参及度量位姿参考图，查询也需内参 | 冻结 π³ 在线点云；参考三角化和轨迹一致性恢复尺度，结构优化 + PnP | 方法官方代码/权重未确认；基础骨干开放不等于本方法训练或推理实现开放 |
+| [RIC-Loc](../../papers/visual-localization/2026-reference-induced-consensus.md) | 无新场景训练；检索地图系带位姿/标定参考图；轨迹重投影用预测内参 | 冻结 VGGT；逐参考诱导位姿，稳健旋转/中心共识；协方差与离散度只作筛选 | 方法核心源码、评估及测试公开，未见仓库 LICENSE；VGGT/MegaLoc 权重与许可需分别检查；无方法训练阶段 |
+
+### 同一论文中的证据与资源条件
+
+- **ACE-G 表 1/4**：Indoor-6 五分钟组，25 cm/5° 成功率 95%，ACE 70%；但 Cambridge 平均场景中位平移为 35.1 cm，ACE 25.1 cm。强编码器、回归头和跨场景预训练共同改变，不能把收益全部归因地图码设计。地图码容量也不等于包括共享模型、参考资源在内的总存储。
+- **GRLoc 表 1–3**：7-Scenes 2.75 cm/0.75°，ACE 1.1 cm/0.34°；GRLoc-ref 0.45 cm/0.14° 包含额外精修。Cambridge 四场景平均 37 cm/0.68°，与包含 Court 的五场景平均不可直接混合。Shop 去掉域适配为 33 cm/1.25°，完整为 15 cm/0.48°；未隔离场景建模成本。
+- **L³ 表 1/4**：稠密 7Scenes 为 1.3 cm/0.41°，ACE 1.1 cm/0.34°；12Scenes 仅五参考图为 16.9 cm/2.56°，显示参考稀疏度会改变比较。表中失败横线不提供失败帧数，不能转换成召回率。Cambridge 2.1 s/查询测于 H20，不能与不同硬件的网络前向时间直接排名。
+- **RIC-Loc 表 3**：全量严格成功率 7-Scenes 76.5%，同参考 Reloc3r 67.0%；Cambridge 31.1% 对 23.3%，而 hloc 68.8%。它优于某前馈基线不等于优于结构化定位。各数据集严格阈值不同，详见单篇 §4。
+
+### RIC-Loc 的覆盖率不能从表中省去
+
+NAVER-B2/B1 协方差可用率仅 47.3%/74.7%（Table S5），在可用样本内的 AUROC、风险或中位误差不能当作全部查询性能。Table 4 全量 0.25 m/2° 召回分别 24.0%/40.5%，不合格和拒绝计失败；中位误差列却只取可用子集，分母不同。联合可靠性分数也非总是优于单协方差：NAVER 上配对结果为负；其绝对协方差仍过度自信约 4–6 倍，不能解释为已校准安全置信区间。
+
+这些工作共同表明：参考位姿、尺度、相机标定及参考共视性是资源；把它们放在查询输入而不写进模型权重，没有消除其获取成本。报告时至少同时列新场景准备、总查询耗时、全量成功率、拒绝率与条件集精度，再谈方法取舍。

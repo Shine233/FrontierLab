@@ -6,7 +6,7 @@ description: 按仓库深度模板（架构/原理/公式/性能+配图）分析
 # 深度分析 SOP（已沉淀的多次实践）
 
 ## 何时用
-给定 1+ 篇论文（链接/arXiv id/PDF），要在 `papers/<direction>/` 产出**深度**分析——不是摘要，是架构解析 + 核心原理 + 逐符号公式 + 训练推理 + 性能解读 + 嵌入 arXiv 配图。单篇也可直接用 `paper-read`；**≥2 篇或要并行核查时用本 skill 的 workflow**。
+给定 1+ 篇论文（链接/arXiv id/PDF），要在 `papers/<direction>/` 产出**深度**分析——不是摘要，是架构解析 + 核心原理 + 逐符号公式 + 训练推理 + 性能解读 + 嵌入 arXiv 配图。单篇也可直接用 `paper-read`；**多篇或需要独立核查时使用本 skill 的批量流程**。
 
 ## 深度标准（每篇必须达到）
 对齐 `papers/_template.md`：
@@ -17,36 +17,17 @@ description: 按仓库深度模板（架构/原理/公式/性能+配图）分析
 - **4.1 效果与性能解析**：解读结果（非搬数字）+ 速度/显存/参数量 + 消融关键因素 + 可比性。
 - 结论先行 3-5 条；证据与推断分开标注；中文。
 
-## 首选路径：workflow（起草→核查 两段 pipeline）
-新建用 `.superpowers/create-papers.js`，加深已有用 `.superpowers/deepen-papers.js`。两者都是 `pipeline(draft→verify)`，各 agent effort=high，schema 强制返回 `{slug,dir,markdown,figures,uncertainties}`。
+## 执行路径：骨架先行、逐篇落盘、独立核查
 
-1. 先读 `KB-MEMORY.md`（命名约定、方向缺口、对比口径）。
-2. 确定每篇的 `dir`（README 方向 slug）与 `slug_hint = <year>-<short>`。
-3. 编辑脚本顶部：把 `REPO_SLUGS` 更新为当前 `papers/<那个方向>/` 真实 slug 列表（`ls papers/<dir>/*.md`），`updated:` 改今天日期——**谱系链接只许指向真实存在的 slug**。
-4. 运行（ultracode 下）：`Workflow({scriptPath: ".superpowers/create-papers.js", args: [{name, dir, slug_hint, note}, ...]})`。`note` 写清背景（核心思想、org、arXiv、GitHub、开源状态待核实）。
-5. 完成后从 `journal.jsonl` 取每个 agent 的 result dict（**不要**读被截断的 .output）；按 slug 去重，保留 verify（后出现）那份，加长度守卫 `len(markdown) >= 0.6*len(prev)` 防止拿到占位稿。
-6. 落盘每篇 markdown 到 `papers/<dir>/<slug>.md`；核对 agent 下载的图片确实在 `assets/<dir>/<slug>/`（`test -f && file`），删掉编造/放错年份的孤儿目录。
+按 `KB-MEMORY.md` 的最新流程执行；本节适用于 Codex，也可供其他支持文件编辑的代理使用。
 
-### ⚠️ workflow stall：不要重试，换路径
+1. 读 `KB-MEMORY.md`、`CONTRIBUTING.md` 和模板，核实 arXiv 标题/id/版本、方向与唯一 slug；谱系只引用已存在条目。
+2. 先取原文和真实插图，再建立 frontmatter 与全部小节的磁盘骨架。原文无架构图时说明，不能把结果图冒充架构。
+3. 单篇直接完成；多篇可用 Codex 原生子代理分配独立单篇，显式设 `agent_type: executor`，最多 6 个并发。每个代理只编辑分配的论文和专属 assets；不改共享对比、索引或 KB。
+4. 增量编辑各节，保留每次磁盘进展，不以全文覆盖骨架；代理返回简短证据/unknown/完成报告，不返回完整 markdown。
+5. 核查代理直接读取最终文件与原始来源，检查公式、数字、图注、完整代码树/核心组件、权重及许可；不把起草全文塞入 prompt 要求重写。主控处理发现的问题并统一收尾。
 
-`create-papers.js` 的 verify 阶段把完整 markdown 塞进 prompt 并要求逐字返回。论文一大就 stall，且**重试无用**：2026-07-27 分析 D4RT 时 6 次尝试全部 `no progress for 180000ms`，`result: []`，烧掉 375k tokens / 223 tool uses / ~9080s，磁盘零产出。
-
-症状（任一出现即判定，立刻停手）：
-
-- `pipeline[0] failed: agent stalled on all N attempts`
-- `agents_done: 0` 且 `agents_error: 1`
-- journal 里 result 为空数组
-
-**换成单 agent 落盘路径**（D4RT 用这条一次成功，240 行达标）：派一个 `executor`，prompt 里必须写明
-
-1. 用 Write 直接写 `papers/<dir>/<slug>.md`，**不要把完整 markdown 作为返回值**；
-2. 只返回 ≤500 字报告（做了什么、开源状态核实结论、留了哪些 unknown、遗留待办）；
-3. 附上深度模板小节清单、公式规范、已下载好的图片路径（复用可省一轮抓图）。
-
-单 agent 不会自己收尾——它只动那一个文件。对比文件、索引、KB-MEMORY 全部要主控自己按下面「收尾」补完。
-
-## 手动路径（单篇/无 workflow）
-直接走 `paper-read` skill 的步骤 1-10（同样的深度模板 + 取图 + 公式规范 + 横向对比 + 索引重建）。
+不要运行 `.superpowers/create-papers.js` / `deepen-papers.js`：项目已记录多次起草→全文回传核查导致停滞，重试无效。无需依赖旧 `Workflow` API；缺少子代理时逐篇直接完成同样流程。
 
 ## GitHub 公式渲染规范（务必，收尾必跑）
 1. 行内 `$...$` 与中文之间留 ASCII 空格（`：$x$` 不渲染 → `： $x$`）。

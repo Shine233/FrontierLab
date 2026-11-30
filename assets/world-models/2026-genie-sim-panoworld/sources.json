@@ -1,0 +1,20 @@
+[
+  {
+    "file": "assets/world-models/2026-genie-sim-panoworld/figure-1.png",
+    "url": "https://arxiv.org/html/2607.26646v1/pipline.png",
+    "caption": "Figure 2 : Overview of Genie Sim PanoWorld. Stage 1 (Environment Perception & Trajectory Construction): A raw ERP panorama is\nprocessed by a depth estimator to build a dense point cloud and 3D mesh; a NavMesh is\nextracted from the traversable floor region and used to plan a collision-free SE ⁡ ( 3 ) \\mathrm{SE}(3) camera trajectory. Stage 2 (Latent Video Diffusion): For each planned pose, a geometry-warped ERP\nframe and its disocclusion mask are encoded by a frozen 3D VAE and concatenated with the\nnoisy latent along the channel axis. A Latent Rectified-Flow DiT (Wan2.2-TI2V-5B + LoRA)\ndenoises the sequence in 4 CFG-free steps via shortcut-model sampling; the\nfrozen VAE decoder produces the final T T -frame panoramic video. Stage 3 (Feed-Forward 3D Reconstruction & Voxel-Based Gaussian Splatting): The\ngenerated panoramic frames are fed to PanoVGGT, a geometry transformer that jointly\nestimates camera poses, dense depth maps, and high-resolution image features.\nObservations are lifted into world coordinates, aggregated into occupied voxels via\nmulti-view attention and KNN attention blocks, and decoded per voxel into 3D Gaussian\nprimitives for real-time free-viewpoint rendering.",
+    "figure_id": "S3.F2"
+  },
+  {
+    "file": "assets/world-models/2026-genie-sim-panoworld/figure-2.png",
+    "url": "https://arxiv.org/html/2607.26646v1/figures/panovideo/longrange_s4_0148_840066/gt_f00.png",
+    "caption": "Frame 0 Frame 20 Frame 40 Frame 60 Frame 80 Ground Truth Matrix-3D Ours (4-step) Figure 3 : Qualitative comparison on a long-range ( r = 4 r{=}4 ) indoor traversal.\nMatrix-3D degrades into blurry, structurally inconsistent content in disoccluded regions\nas the camera travels farther, while our full model remains sharp and geometrically\ncoherent. GT shown for reference; per-component ablation in Table 4 .",
+    "figure_id": "S4.F3"
+  },
+  {
+    "file": "assets/world-models/2026-genie-sim-panoworld/figure-3.png",
+    "url": "https://arxiv.org/html/2607.26646v1/figures/panovideo/omniroam_s1_0082_839951/gt_f00.png",
+    "caption": "Frame 0 Frame 20 Frame 40 Frame 60 Frame 80 Ground Truth OmniRoam Matrix-3D Ours (4-step) Figure 4 : Qualitative comparison at 480 × 960 480\\times 960 ( r = 1 r{=}1 ) including OmniRoam.\nOmniRoam produces blurry, trajectory-inconsistent frames that diverge progressively\nfrom the intended path, while our model remains sharp and geometrically faithful.\nGT shown for reference; additional scenes in the supplement.",
+    "figure_id": "S4.F4"
+  }
+]

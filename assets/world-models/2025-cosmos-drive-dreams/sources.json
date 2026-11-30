@@ -1,0 +1,20 @@
+[
+  {
+    "file": "assets/world-models/2025-cosmos-drive-dreams/figure-1.png",
+    "url": "https://arxiv.org/html/2506.09042v3/data_flywheel.png",
+    "caption": "Figure 1 : Left: Autonomous Vehicle Data Flywheel enabled by Cosmos-Drive-Dreams. The cycle illustrates a continuous feedback loop for improving autonomous driving models with synthetic data generation. Right: Cosmos-Drive generates high-quality and diverse synthetic videos with multi-view and LiDAR modality support.",
+    "figure_id": "S0.F1"
+  },
+  {
+    "file": "assets/world-models/2025-cosmos-drive-dreams/figure-2.png",
+    "url": "https://arxiv.org/html/2506.09042v3/fig2_pipeline.png",
+    "caption": "Figure 2 : Overview of our Cosmos-Drive-Dreams pipeline. Starting from either structured labels or in-the-wild video, we generated pixel-aligned HDMap condition video (Step ➊). Then we leverage a prompt rewriter to generate diverse prompts and synthesize single-view videos (Step ➋). Each single-view video is then expanded into multiple views (Step ➌). Finally, a Vision-Language Model (VLM) filter performs rejection sampling to automatically discard low-quality samples, yielding a high-quality, diverse SDG dataset (Step ➍).",
+    "figure_id": "S0.F2"
+  },
+  {
+    "file": "assets/world-models/2025-cosmos-drive-dreams/figure-3.png",
+    "url": "https://arxiv.org/html/2506.09042v3/fig3_model_suite.png",
+    "caption": "Figure 3 : Cosmos-Drive ’s model suite. Top Left: We begin with a pretrained world foundation model (WFM) and post-train it on RDS dataset to obtain driving-specific WFMs. This model is further post-trained into three models, which constitute Cosmos-Drive . Top Right: Precise layout control model ( Cosmos-Transfer1-7B-Sample-AV ), which generates single-view driving videos from HDMap and optional LiDAR depth videos; Bottom Left: Multi-view expansion model ( Cosmos-7B-Single2Multiview-Sample-AV ), which synthesizes consistent multi-view videos from a single view; Bottom Right: In-the-wild video annotation model ( Cosmos-7B-Annotate-Sample-AV ), which predicts HDMap and depth from in-the-wild driving videos. Right: LiDAR generation model ( Cosmos-7B-LiDAR-GEN-Sample-AV ), which synthesizes high-quality LiDAR points conditioned on HDMap or RGB images.",
+    "figure_id": "S2.F3"
+  }
+]

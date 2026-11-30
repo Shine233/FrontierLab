@@ -2,36 +2,57 @@
 
 ## 2026
 
+- [Anchor3R](.././papers/3d-reconstruction/2026-anchor3r.md) — 以当前帧为临时锚点预测窗口相对位姿和局部点图，再用运动图恢复全局轨迹。
+- [AnyMatch](.././papers/image-matching/2026-anymatch.md) — 单图深度重投影、修复和模态变换生成带几何监督的跨模态训练数据，并过滤低一致性样本。
+- [ATSplat](.././papers/3d-reconstruction/2026-atsplat.md) — 从粗深度初始化三维锚点，以渲染误差监督不确定度并自适应扩展 token，生成紧凑高斯场景。
 - [C-RADIOv4 (Tech Report)](.././papers/vision-foundation-models/2026-c-radiov4.md) — 多教师聚合式蒸馏的第四代：用 SigLIP2 + DINOv3 + SAM3 三个教师蒸出统一学生骨干（SO400M 412M / H 631M），在同等算力下改进任意分辨率支持并重新引入 ViTDet 选项，且给出商业友好许可。
 - [D4RT](.././papers/3d-reconstruction/2026-d4rt.md) — 把动态 4D 场景重建重构成一个统一的编码器-解码器查询接口：编码器把视频压成一个固定的 Global Scene Representation，解码器对任意 (2D 点, 源时刻, 目标时刻, 参考相机) 组成的查询独立解码出 3D 位置，用同一套权重通过改变查询模式覆盖点云、深度图、点跟踪、内外参五类任务，从而摆脱按任务定制 dense decoder 的架构负担，换来数量级的推理加速。
+- [LingBot-Vision](.././papers/vision-foundation-models/2026-dense-spatial-pretraining.md) — 在线自生成并验证边界场，强制掩码边界 token，同时蒸馏语义与几何。
 - [DreamZero](.././papers/world-models/2026-dreamzero.md) — 
+- [DriveWAM](.././papers/world-models/2026-drivewam.md) — 用视频生成先验联合生成未来场景和驾驶动作，并以分块语义引导及选择性缓存支持滚动预测。
 - [FastForward](.././papers/visual-localization/2026-fastforward.md) — 把场景表示压成「几百到几千个带 3D 锚点的图像特征」的随机集合：从 posed mapping images 随机抽 N 个 ViT 特征、各自附上射线编码（相机位置 + 视线方向），query 与这个集合在一次前馈里做 self/cross attention 直接回归 query 的场景坐标，再 PnP-RANSAC 解位姿。建图时间从 SCR 的 5–25 分钟、SfM 的数小时压到只剩一次检索（3–8 秒）。
 - [FoundationGeo](.././papers/3d-reconstruction/2026-foundationgeo.md) — 两阶段单目度量几何：Stage-1 用 DINOv3 初始化的 ViT 在 10.2M 多域样本上训一个仿射不变（relative）点图模型；Stage-2 冻结/复用该 backbone，加一组逐像素空间标定场（scale field S + ray-direction 修正场 Δ）把 relative 几何显式桥接到 metric 尺度，产出度量一致的 3D point map。
 - [Functional-SLAM](.././papers/3d-reconstruction/2026-functional-slam.md) — 把功能场景图（对象 - 交互元件 - 功能关系）从离线后处理搬进 SLAM 的在线地图状态：节点几何锚定在 anchor 关键帧局部坐标系里随后端优化同步，功能边靠跨帧证据累积到稳定才提交，并把维护好的功能拓扑反哺回环候选生成。
 - [GenCeption: Video Generation Models are General-Purpose Vision Learners](.././papers/vision-foundation-models/2026-genception.md) — 把预训练的文本到视频生成扩散骨干直接当作前馈感知模型的基座，用文本指令驱动统一输出深度/法向/相机位姿/分割/3D 关键点，并论证视频生成预训练比 V-JEPA / VideoMAE 更适合作为通用视觉预训练范式。
+- [Genie Sim PanoWorld](.././papers/world-models/2026-genie-sim-panoworld.md) — 轨迹条件全景视频生成与前馈全景高斯重建结合，从单张全景合成可漫游室内场景。
+- [GenSplatCodec](.././papers/3d-reconstruction/2026-gensplatcodec.md) — 双码流压缩高斯结构和参考外观，以几何引导单步扩散恢复新视角。
+- [GeoStereo](.././papers/image-matching/2026-geostereo.md) — 以双目视差构造法线先验和右图对齐条件，结合扩散模型预测表面法线。
+- [GeoWorldAD](.././papers/world-models/2026-geoworldad.md) — 以自车坐标系多层几何和未来几何 token 逐步细化驾驶轨迹。
 - [Glob3R](.././papers/3d-reconstruction/2026-glob3r.md) — 把 3D 基础模型的前馈几何预测接进全局 SfM 管线（MASt3R-SfM 路线的后继），用学习到的先验替代传统两视图几何初始化
 - [HD-VGGT](.././papers/3d-reconstruction/2026-hd-vggt.md) — 不改注意力机制、不把主干抬到高分辨率，而是拆成双分支：低分辨率分支（原版 VGGT 主干）在 518×518 上解全局几何与位姿，高分辨率分支用「高分辨率原图作为引导」的学习式特征上采样把粗特征抬到全分辨率，再接一个 6 层浅层 refiner 做局部注意力精化——从而拿到高分辨率的监督与细节而不付出全分辨率全局注意力的 16 倍代价；另加一个训练无关的 Feature Modulation，用跨视图 Gram 矩阵的时序方差找出重复纹理/弱纹理/高光处的不稳定 token，在浅层把它们的 Key 向量置零以阻断误差传播。
 - [IGGT4D](.././papers/3d-reconstruction/2026-iggt4d.md) — 在流式 4D 几何重建里显式引入实例级语义接地（instance grounding），让几何与物体身份在时间上共同一致
+- [Instant NuRec](.././papers/3d-reconstruction/2026-instant-nurec.md) — 从标定多相机驾驶序列一次前馈预测静态与动态高斯、天空和相机颜色校正，用于驾驶仿真。
+- [L³](.././papers/visual-localization/2026-l3.md) — 利用已知相机参数的参考图在线重建，通过两阶段尺度恢复和几何优化求取查询位姿。
 - [Latent Riemannian Flow Matching for Geometry-Grounded 3D Foundation Models](.././papers/3d-reconstruction/2026-latent-riemannian-fm.md) — 在冻结 VGGT 编码器的潜空间里做黎曼流匹配：让生成过程沿几何结构诱导的流形而非欧氏直线插值，从稀疏无位姿 RGB 观测生成几何自洽的新视角与 3D 扫描。
 - [LingBot-Map](.././papers/3d-reconstruction/2026-lingbot-map.md) — 用 Geometric Context Attention 把流式状态拆成 anchor / local window / trajectory memory 三级上下文，在保持因果 streaming 的同时把每帧新增上下文从整图 token 压到少量 context token，实现万帧级实时在线 3D 重建。
 - [LoMa](.././papers/image-matching/2026-loma.md) — 
 - [LSRM](.././papers/3d-reconstruction/2026-lsrm.md) — 把 LLM 的 Native Sparse Attention 搬进前馈 3D 重建，用「粗稠密 + 细稀疏残差」两段式把有效上下文窗口撑到 20× object token / 2× image token，并用几何距离（而非注意力分数）做 KV block 路由，把前馈重建的纹理保真度推到接近稠密视角优化
+- [M⁴World](.././papers/world-models/2026-m4world.md) — 以对象几何和外观条件控制多视角视频与 LiDAR，通过多阶段蒸馏实现长时自回归生成。
 - [MAGiSt3R](.././papers/3d-reconstruction/2026-magist3r.md) — 把 VGGT 这类前馈 3R 模型放进多智能体框架：逐 submap 前馈回归局部点图，用可学习的 MAGMA 合并模块在智能体内 (intra) 与智能体间 (inter) 统一坐标系，再用 pose graph optimization 抑制累积漂移，约 10 FPS 完成协作式重建与跟踪。
 - [MetricAnything](.././papers/3d-reconstruction/2026-metric-anything.md) — 用「随机掩掉深度图得到稀疏度量 prompt」当统一接口，把 SfM/LiDAR/渲染等异质噪声 3D 源全部拉进同一个预训练任务：prompt 提供带真实单位的锚点，网络负责把它传播成稠密度量深度并顺手纠正 prompt 自身的噪声，从而首次在度量深度赛道上跑出清晰的数据 scaling 曲线；再把 teacher 的稠密伪标签蒸馏成无 prompt 学生模型
 - [MoGe-3](.././papers/3d-reconstruction/2026-moge3.md) — 把单目几何细化从 2D 图像空间搬到 3D 稀疏体素空间：coarse point map lift 成 voxel shell，用 sparse conv 按 3D 局部性聚合特征，避免跨深度不连续处特征混合，恢复细结构、输出 metric-scale point map
 - [MultiLoc](.././papers/visual-localization/2026-multiloc.md) — 把 RPR 从「逐对回归」升级成「多视图联合回归」：一次前馈吃进 k 张带位姿的参考图 + 1 张 query，参考图外参经 MLP 编码成 camera token 并在每层 frame attention 后反复注入，让 query token 直接被全局几何上下文接地；参考图用共视性检索（MegaLoc）而非传统 VPR 选取，因为位姿估计要的是 3D 表面重叠而非地理相近。
 - [MV-RoMa: From Pairwise Matching into Multi-View Track Reconstruction](.././papers/image-matching/2026-mv-roma.md) — 把成对稠密匹配升级为「一张源图对多张共视目标图」的联合估计：用成对匹配结果当几何先验的多视图编码器 + 像素级注意力精化器，避开全交叉注意力的算力代价，输出可直接当 SfM 高质量轨迹的一致多视图对应。
+- [NoDrift3R](.././papers/3d-reconstruction/2026-nodrift3r.md) — 用射线图与深度确定高斯中心，让渲染监督反向影响几何，并以重叠课程与短间隔回放训练。
 - [NoPo4D](.././papers/3d-reconstruction/2026-nopo4d.md) — 把高斯运动拆成「像素平面 2D 位移 + 深度变化」两部分，使 2D 光流伪标签能直接监督运动分量而无需可微渲染、也无需 3D 运动真值，从而首次在单次前馈里同时吃下动态内容、多视角输入与未知相机位姿三个约束。
+- [OmniDreams](.././papers/world-models/2026-omnidreams.md) — 场景地图条件驱动的因果多视角视频扩散，结合自回归蒸馏和流式推理用于闭环驾驶仿真。
 - [OmniX: Any-view and Any-time 4D Reconstruction via Feed-forward Trajectory Fields](.././papers/3d-reconstruction/2026-omnix.md) — 把 4D 重建改写成「前馈预测轨迹场」：在 DepthAnything3 之上同时输出深度、光线图与相机参数，用任意视角/任意时刻的稠密 3D 点轨迹统一表达动态场景，绕开逐帧重建再串联的误差累积。
+- [Orbis 2](.././papers/world-models/2026-orbis2.md) — 以低频抽象预测引导高频细节生成，并结合 diffusion forcing 预训练与 teacher forcing 微调。
+- [OWMDrive](.././papers/world-models/2026-owmdrive.md) — 以多尺度时空占据 token 自回归预测未来场景，条件化扩散轨迹规划，并用安全奖励强化。
 - [Pi3](.././papers/3d-reconstruction/2026-pi3.md) — 去掉参考帧偏置，用置换等变架构 + 仿射不变位姿 + 尺度不变局部点图，实现任意视图 feed-forward 几何重建
 - [R3](.././papers/3d-reconstruction/2026-r3.md) — 放弃全局坐标系回归，用轻量 MLP 在 DA3 相机 token 上预测成对相对位姿 + 旋转/平移解耦置信度，把绝对位姿降级为下游置信度加权装配，同一 checkpoint 兼顾有界内存流式与全上下文推理
 - [RayDer](.././papers/3d-reconstruction/2026-rayder.md) — 把自监督 NVS 的三网络流水线（相机估计 / 场景重建 / 渲染）合并进单个 transformer，再用一个「只在训练期存在」的动态状态向量吸收视频里的运动内容，从而能直接在无约束真实视频上稳定训练，使自监督 NVS 首次表现出干净的数据/算力幂律缩放
+- [REDI-Match](.././papers/image-matching/2026-redi-match.md) — 将视觉基础模型蒸馏到旋转等变编码器，以匹配熵选择离散方向后细化稠密对应。
+- [RIC-Loc](.././papers/visual-localization/2026-reference-induced-consensus.md) — 冻结几何模型产生参考图诱导位姿，通过稳健共识求解并结合轨迹协方差与离散度筛选失败。
 - [Reloc-VGGT](.././papers/visual-localization/2026-reloc-vggt.md) — 
+- [τ0-VLA](.././papers/world-models/2026-tau0-vla.md) — 以置信度路由按需展开候选子任务，用世界模型预测后果、价值打分与反思选择高层指令，再交由低层 VLA 执行。
 - [Trust3R](.././papers/3d-reconstruction/2026-trust3r.md) — 把前馈重建里当损失加权用的启发式 confidence head 换成有概率解释的证据分布头：冻结 MASt3R backbone，外挂一个 Normal-Inverse-Wishart 证据头（输出 κ、ν、Cholesky 因子 L）得到逐点闭式多元 Student-t 预测分布，再用门控残差头微调均值；不确定性可解析分解为 aleatoric 与 epistemic，单次前向即可给出可排序、可传播的可靠性信号。
 - [VGGT-Omega](.././papers/3d-reconstruction/2026-vggt-omega.md) — 把 VGGT 类 feed-forward 视觉几何 Transformer 从静态场景推向可扩展的 foundation model：用 register attention 降低跨帧全局注意力开销，用单 dense head + 多任务损失简化架构，再靠大规模动态视频标注与 teacher-student 自监督把模型和数据都推大一个量级，让 reconstruction token 本身成为可复用的空间表征。
 - [VGGT-World](.././papers/3d-reconstruction/2026-vggt-world.md) — 把 VGGT 从「观测到的多视图 → 几何」的重建器改造成自回归的几何世界模型，能对尚未观测的视图/时刻做几何预测
 - [VIDAR: Visual-Inertial Dense Alignment and Reconstruction via a Geometric Foundation Model](.././papers/3d-reconstruction/2026-vidar.md) — 把 VIO 的度量位姿与几何基础模型的稠密预测拼起来：SVO+IMU 提供带真实尺度的轨迹，DepthAnything3 提供稠密几何，靠前者给后者定尺度、后者给前者补稠密结构，解决无位姿基础模型只能恢复局部结构、拿不到度量尺度的问题。
 - [VidMap: Exploiting Temporal Structure for Video-Based Structure-from-Motion](.././papers/3d-reconstruction/2026-vidmap.md) — 把「视频是有时序的」这件事当一等公民用进 SfM：用光流选关键帧、按来源区分顺序匹配与回环匹配的轨迹（provenance-aware），在旋转平均与全局定位阶段区别对待，从而在视觉对称与长序列漂移下仍恢复正确全局结构。
+- [ViT Need More Than Registers](.././papers/vision-foundation-models/2026-vit-more-than-registers.md) — 预训练时以通道频率稳定性选择 patch 聚合全局表示，缓解背景伪影。
+- [WCog-VLA](.././papers/world-models/2026-wcog-vla.md) — 用三维智能体 token 和 Game-CoT 构建语义世界认知，再以对齐的解耦扩散模型联合生成多智能体轨迹。
 - [X-Cache](.././papers/efficient-training-inference/2026-x-cache.md) — 
 - [X-Foresight](.././papers/world-models/2026-x-foresight.md) — 把预测式世界模型嵌入 VLA，用 chunk-wise 自回归同时预测未来视觉与动作，以'预见未来'提升驾驶规划的安全性与长期因果。
 - [X-Mind](.././papers/world-models/2026-x-mind.md) — 把预测式世界模型内化为 VLA 的 Visual Chain-of-Thought：先在 BEV+驾驶先验的抽象 sketch 上'脑补'12 帧未来（DC-AE 压成 96 token），再由此规划动作；用 recurrent block diffusion 把去噪折叠进大模型一次前向。
@@ -39,12 +60,14 @@
 - [Xiaomi Auto World Model / JointWM](.././papers/world-models/2026-xiaomi-auto-world-model.md) — 
 - [Zero-Shot DINOv3-Based Image Matching via Many-to-Many Association](.././papers/image-matching/2026-zeroshot-dinov3-match.md) — 不训练、直接用 DINOv3 特征做匹配：承认通用特征语义强但几何歧义大（最近邻常是错的几何对应），因此保留多对多关联并把估计写成极大似然推断，据此导出两阶段 LO-RANSAC，配合层选择与位置偏置校正形成零样本管线。
 
-方向分布：3d-reconstruction: 25, dense-vision: 7, depth-estimation: 1, efficient-training-inference: 2, evaluation-benchmarks: 8, generation-diffusion: 6, image-matching: 3, monocular-depth: 2, multi-agent: 1, online-streaming: 1, robotics-autonomous-driving: 13, slam: 1, vision-foundation-models: 3, visual-localization: 4, world-models: 7
+方向分布：3d-reconstruction: 30, dense-vision: 7, depth-estimation: 1, efficient-training-inference: 2, evaluation-benchmarks: 8, generation-diffusion: 7, image-matching: 6, monocular-depth: 2, multi-agent: 1, online-streaming: 1, robotics-autonomous-driving: 14, slam: 1, vision-foundation-models: 5, visual-localization: 6, world-models: 16
 
 ## 2025
 
 - [4D-LRM](.././papers/3d-reconstruction/2025-4d-lrm.md) — 把 LRM 式大重建模型推广到时空联合：从任意视角任意时刻的稀疏输入，前馈预测任意视角任意时刻的 4D 表示
+- [ACE-G](.././papers/visual-localization/2025-ace-g.md) — 用跨场景 mapping/query 预训练学习共享坐标回归器，新场景优化地图码并结合几何求位姿。
 - [AMB3R](.././papers/3d-reconstruction/2025-amb3r.md) — 指出 pointmap 范式默认的「像素到 3D 点一一对应」不成立（实为多对一），于是在冻结的 VGGT 前端之上挂一个稀疏体素 Transformer 后端：落进同一体素的像素特征被强制均值聚合，把多视图一致性从优化目标降级为表示层硬约束（spatial compactness），再 Zero Conv 注入回冻结解码器；同一份权重零微调支撑度量尺度重建、在线 VO 与大规模 SfM 三种模式。
+- [Cosmos-Drive-Dreams](.././papers/world-models/2025-cosmos-drive-dreams.md) — 以布局控制、多视角视频生成与筛选构建驾驶合成数据，增强下游感知和策略训练。
 - [CUT3R](.././papers/3d-reconstruction/2025-cut3r.md) — 用一个带持久状态的循环模型在线处理图像流，每来一帧就更新内部状态并读出度量尺度点图，把前馈 pointmap 重建从离线成对处理推进到流式在线累积。
 - [Dens3R](.././papers/3d-reconstruction/2025-dens3r.md) — 单一前馈基础模型统一预测多种稠密几何量（点图 / 深度 / 法向 / 匹配），强调几何量之间的内在一致性
 - [Depth Anything 3](.././papers/3d-reconstruction/2025-depth-anything-3.md) — 用单个预训练 plain transformer + depth-ray 双目标，把任意视角视觉几何压成两张 dense map
@@ -54,14 +77,20 @@
 - [Fast3R](.././papers/3d-reconstruction/2025-fast3r.md) — 把 DUSt3R 的成对点图回归 + 全局对齐，改成一个「所有视图并行进同一个融合 Transformer、一次前向直接输出全局对齐点图」的架构，从而在单次前向里重建 1000+ 张无序无位姿图像。
 - [Feed-Forward 3D Survey](.././papers/3d-reconstruction/2025-feedforward-3d-survey.md) — 系统性梳理前馈式 3D 重建与视图合成的分类学、代表方法与开放问题
 - [Franca: Nested Matryoshka Clustering for Scalable Visual Representation Learning](.././papers/vision-foundation-models/2025-franca.md) — 首个数据/代码/权重全开源且对标 DINOv2 的视觉基础模型：用嵌套 Matryoshka 表示构造参数高效的多头聚类投影器逐级细化簇语义，并显式解耦稠密特征中的位置偏置。
+- [FutureSightDrive](.././papers/world-models/2025-futuresightdrive.md) — 使用包含未来场景、车道线和三维框的统一视觉思维链引导自回归轨迹规划。
 - [GeoDrive](.././papers/world-models/2025-geodrive.md) — 不让扩散模型自己从 ego action 里悟出几何，而是把几何显式喂给它：先用 MonST3R 从首帧重建度量尺度点云，按用户给定的相机轨迹投影渲染出一段「几何正确但画质破碎」的引导视频，再用冻结的 CogVideoX-5B-I2V 通过一个轻量 condition encoder（仅占总参数 6%）把它精修成照片级视频。训练时额外用 2D 检测框把渲染里的车辆位置改成动态的（dynamic editing），弥合静态点云渲染与真实动态场景的差距。只用 5 小时 nuScenes 数据，就在轨迹跟随精度上大幅超过用 1740 小时数据的 Vista。
+- [GRLoc](.././papers/visual-localization/2025-grloc.md) — 单图回归世界坐标系射线与单位距离点图，以可微几何配准分别恢复旋转和平移。
 - [HunyuanWorld-Mirror](.././papers/3d-reconstruction/2025-hunyuanworld-mirror.md) — 一个前馈 Transformer 用「任意先验提示（Any-Prior Prompting）」把内参/位姿/深度等可选几何先验编码成 token 注入网络，单次前馈同时输出稠密点云、多视深度、相机参数、表面法向与 3D Gaussians；有先验则精度进一步提升，无先验退化为纯 RGB 重建。
 - [iLRM](.././papers/3d-reconstruction/2025-ilrm.md) — 把前馈 3DGS 从「图像 token 到像素对齐高斯」的一次性 seq2seq 改成「视角 embedding 被图像证据逐层反馈修正」的迭代精化：场景表示与输入图像分辨率解耦，全局多视角交互拆成 per-view cross-attention + 低分辨率 viewpoint self-attention 两级，把复杂度从 O((NHW)^2) 降到可扩展量级
 - [MapAnything](.././papers/3d-reconstruction/2025-mapanything.md) — 一个统一前馈 Transformer 接收任意数量图像及可选先验（内参/位姿/深度/部分重建），用「射线方向 + 逐像素深度 + 相机位姿 + 单一度量尺度因子」的因子化表示，单次前馈直接回归全局一致的度量 3D 几何与相机。
 - [MegaSaM](.././papers/3d-reconstruction/2025-megasam.md) — 把 DROID-SLAM 式深度视觉 SLAM 用单目深度先验初始化、加不确定性感知的可微 BA 与运动概率图，做成能处理随手拍动态视频的快速鲁棒 SfM+一致视频深度系统，无需已知焦距。
+- [Meta CLIP 2](.././papers/vision-foundation-models/2025-metaclip2.md) — 按语言构造元数据和长尾采样阈值，联合扩大训练样本与模型容量，实现全球多语种图文对比预训练。
+- [MoGe-2](.././papers/3d-reconstruction/2025-moge2.md) — 仿射不变点图与全局度量尺度解耦，并以合成先验修复真实训练标签细节。
 - [MonST3R](.././papers/3d-reconstruction/2025-monst3r.md) — 把 DUSt3R 的成对点图表示直接搬到动态场景——每帧输出一张 per-timestep 点图，用极少量以合成动态数据为主的微调唤醒模型对运动物体的几何先验，再配一个含光流/平滑约束的全局对齐求解相机位姿与视频深度，无需显式运动建模。
 - [MUSt3R](.././papers/3d-reconstruction/2025-must3r.md) — 把 DUSt3R 的非对称孪生架构改成对称共享解码器 + 每层都有的多层记忆（逐层缓存已处理帧的解码特征，类似因果 Transformer 的 KV-cache）+ 末层到浅层的全局 3D 反馈，让多视图 pointmap 预测从 DUSt3R 的 O(N²) 成对 + 全局对齐，变成 O(N) 序贯前馈，同时天然支持离线批处理与在线因果流式两种模式。
+- [OmniNWM](.././papers/world-models/2025-omninwm.md) — 联合生成全景视觉状态，以归一化 Plücker 射线控制并用三维占用提供闭环奖励。
 - [OmniVGGT](.././papers/3d-reconstruction/2025-omnivggt.md) — 在冻结的 VGGT 主干上挂一个零初始化的几何先验适配器（GeoAdapter），随机丢弃/组合任意数量的深度、相机内外参先验，让同一模型在纯 RGB 与「任意先验组合」下都能前馈重建，并按先验多寡单调涨点。
+- [OpenVision](.././papers/vision-foundation-models/2025-openvision.md) — 用原始与合成描述的多正例对比学习、辅助caption解码和渐进分辨率训练，构建可复现的多模态视觉编码器。
 - [Reloc3r](.././papers/visual-localization/2025-reloc3r.md) — 
 - [RoMa v2](.././papers/image-matching/2025-romav2.md) — 
 - [STream3R](.././papers/3d-reconstruction/2025-stream3r.md) — 把多视图 pointmap 预测重构成 decoder-only 因果 Transformer，用 causal attention 顺序处理帧，边到达边重建，兼容 LLM 风格训练基建。
@@ -73,7 +102,7 @@
 - [WinT3R](.././papers/3d-reconstruction/2025-wint3r.md) — 用「大小为 4、步长 2、50% 重叠」的滑动窗口做局部帧间交互，配一个只存紧凑相机 token 的可扩展 camera token pool 做全局位姿，把流式前馈重建的质量-速度权衡推到 17 FPS 下的在线 SOTA。
 - [World4Drive](.././papers/world-models/2025-world4drive.md) — 不做显式感知标注，也不像 LAW 那样直接把相机特征当世界潜表示：先用视觉基础模型给潜表示注入物理先验（Metric3D v2 的度量深度前投影成 3D 位置图做位置编码 + Grounded-SAM 伪语义标签做辅助监督），再让世界模型在 K 个驾驶意图下分别想象未来潜表示，用「预测潜表示与真实未来潜表示的特征距离」自监督地选出最合理的那条轨迹。世界模型从「生成器」变成了「多模态轨迹的评分器」。
 
-方向分布：3d-reconstruction: 22, dense-vision: 11, depth-estimation: 3, dynamic-scene: 1, evaluation-benchmarks: 4, image-matching: 2, novel-view-synthesis: 2, online-streaming: 1, online-streaming-reconstruction: 1, robotics-autonomous-driving: 3, self-supervised-learning: 1, slam: 2, video-4d: 4, vision-foundation-models: 3, visual-localization: 3, world-models: 4
+方向分布：3d-reconstruction: 23, dense-vision: 11, depth-estimation: 3, dynamic-scene: 1, evaluation-benchmarks: 4, image-matching: 2, novel-view-synthesis: 2, online-streaming: 1, online-streaming-reconstruction: 1, robotics-autonomous-driving: 3, self-supervised-learning: 1, slam: 2, video-4d: 4, vision-foundation-models: 5, visual-localization: 5, world-models: 7
 
 ## 2024
 

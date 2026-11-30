@@ -16,6 +16,8 @@ updated: 2026-07-29
 - **证据强项在真实机器人泛化**：DreamZero 论文报告 DROID unseen task 49% task progress / 22.5% success，优于 GR00T N1.6 和 pi_0.5；AgiBot unseen task 也显著高于 pretrained VLA baseline。
 - **最大风险不是代码不可得，而是复现范围**：公开 DROID 分支可做 inference / fine-tune sanity check；AgiBot 500h internal data、真实机器人 rollout 环境和 GB200 低延迟路径仍难外部复刻。
 - **研究判断**：如果目标是机器人策略泛化，DreamZero 应和 pi_0.5 / GR00T 一起作为策略 baseline；如果目标是世界模型机制，则应和 V-JEPA 2、Genie、X-Foresight 这类“未来预测/交互世界”路线对照。
+- **新增（2026-08-04）：τ0-VLA 引入了一个此前这张表没有的区分维度 —— 世界模型是当「生成条件」还是当「评估器」**，见下面单独一节。DreamZero / π0.7 是条件式（想好一步照着走，让**执行更稳**），τ0-VLA 是评估式（动手前各演一遍再挑，让**决策更对**）。这两件事不是同一个瓶颈，放同一个成功率榜单排序会掩盖它。
+- **τ0-VLA 的工程可用性要拆开看**：低层 VLA 真能跑（Apache-2.0、权重非 gated、有示例数据与 post-training recipe，短程任务上已优于 π0.5）；但**论文的全部核心贡献（TTC / beam search / 可修正记忆）零代码零权重**，Issue #1 就是问高层代码，2026-07-29 提出至今零回复。**拿它当「开源版 π0.7」是拿低层换低层，高层那半边并不存在。**
 
 ## 方法定位
 
@@ -27,6 +29,25 @@ updated: 2026-07-29
 | V-JEPA 2 | latent predictive world model for robotics | 图像/视频上下文、任务相关条件 | latent future / representation，结合控制头使用 | 自监督 latent predictive learning | 世界模型表征路线参照；不是 pixel video-action joint denoising |
 | Genie / video world models | 从视频学习可交互环境动态 | 视频/动作或 latent interaction condition | 未来视频/交互世界 rollout | generative interactive world model | 世界模拟和交互预测参照；通常不直接输出真实机器人动作 |
 | X-Foresight | 自动驾驶 VLA/LDM 内部预测式世界模型 | 多相机历史、指令、动作/状态 tokens | 未来动作、camera tokens、未来图像 | chunk-wise AR foresight、CLEF、TIS、diffusion renderer | 自动驾驶 future-prediction policy 参照，不是机械臂 manipulation 主线 |
+| [τ0-VLA](../../papers/world-models/2026-tau0-vla.md) | 长程操作里「下一个子任务选哪个」 | 任务指令、多视角观测、可修正执行记忆 | **子任务文本**（高层）→ action chunk（低层） | world model 想象候选后果 + value model 打分 + beam search + reflective 拍板；置信度自适应路由；跨本体统一 40 维空间 | 分层 robot foundation model 主参照；**世界模型在此只做评估不做条件** |
+
+## 世界模型放在链路的哪一环 —— 本对比新增的区分维度（2026-08-04）
+
+前面那张表按「主问题/输入/输出」排，会把 DreamZero 和 τ0-VLA 排得很近（都用生成式未来预测、都是机器人基础模型）。但它们的生成模型**接在完全不同的位置**，而这个位置决定了失败模式怎么传导：
+
+| 方法 | 世界模型的角色 | 预测结果流向哪里 | 低层动作生成是否看想象内容 | 失败传导路径 |
+|---|---|---|---|---|
+| [DreamZero](../../papers/world-models/2026-dreamzero.md) | 联合去噪未来视频与动作 | 视频=视觉计划，动作=从计划反推控制 | **是**（同一模型内联合去噪） | 视频计划错 → **动作忠实执行错误计划**（论文 Figure 16 记录） |
+| π0.7（本仓未收） | 生成目标图 | 当动作专家的**条件** | **是** | 目标图失真 → 直接污染动作 |
+| [τ0-VLA](../../papers/world-models/2026-tau0-vla.md) | 预测候选子任务的**终态图** | 只给 value model **打分** | **否**（低层只吃真实观测 + 子任务文本） | 想象图失真 → **只导致选错子任务**，不直接进动作 |
+| [X-Foresight](../../papers/world-models/2026-x-foresight.md) | 预测式世界模型接入 VLA/LDM | 条件 | 是 | 预测偏差进入动作与渲染 |
+
+**这个维度比「用不用世界模型」有区分度得多**，而且给出了一条可选型的规则：
+
+- 想让**执行更稳**（动作跟随一个明确的视觉目标）→ 生成条件式（DreamZero / π0.7）。代价是**上限被生成模型的保真度锁死**，且失真直接进动作。
+- 想让**决策更对**（在动手前比较几个方案）→ 评估式（τ0-VLA）。代价是要多养三个模型（proposal / value / reflective），且**深度 ≥ 2 的分支是在想象图上继续想象**，误差累积未被量化。
+
+**「执行更稳」和「决策更对」不是同一个瓶颈**——这是 τ0-VLA 论文 §II-B 自己点明的分岔，也是本条的依据。τ0-VLA 的 Milk Tea 那一列（分层后 SR 5/10 → 5/10，progress 96.15% → 91.92%）正是「瓶颈在执行不在决策」时评估式无收益的实例。
 
 ## 开源与复现状态
 
@@ -38,6 +59,7 @@ updated: 2026-07-29
 | V-JEPA 2 | [facebookresearch/vjepa2](https://github.com/facebookresearch/vjepa2)（4.4k★，最后推送 2026-03） | 是 | 是（`app/vjepa`、`app/vjepa_2_1`、`app/vjepa_droid` 三套 + `configs/` + `main_distributed.py`） | `facebook/vjepa2-vitl-fpc64-256` 等，MIT，未 gated | 预训练用大规模公开视频；`vjepa_droid` 对接 DROID | MIT（代码与权重一致） | baseline-only（**注意**：主体不输出机器人动作，指标与 action model 不可等价比较） |
 | Genie / video world models | 无官方开源实现（DeepMind Genie 系列未放代码/权重） | 否 | 否 | 未公开 | 未公开 | Unknown | **triage —— 名称指代多个不同工作**（Genie 1/2/3、Genie-Envisioner 等），引用前须先拆到具体论文与 arXiv id，否则数字无归属 |
 | X-Foresight | [project](https://x-foresight-1.github.io/en/)（无公开 GitHub） | 否 | 否 | 未公开 | XPeng internal | Unknown | blocked-code-unavailable |
+| τ0-VLA | [sii-research/tau-0-vla](https://github.com/sii-research/tau-0-vla)（295★，2026-07-27 推送后无更新） | **partial —— 只有低层 VLA** | partial（低层 post-training 可跑；**高层四个模型零代码**） | 仅 low-level checkpoint（HF `sii-research/tau-0-vla`，Apache-2.0，非 gated）；proposal/world/value/reflective **权重全部未发布** | 40,115h 中仅 9.25K UMI 公开；内部 23.4K（94% 为 AGIBOT G1）不可得；仓库只捆绑一个 AgiBot World Beta「Strike the gong」子集 | 代码+权重 Apache-2.0；**示例数据单列 CC BY-NC-SA 4.0**（NC 是这条链上最严约束）；backbone Qwen3.5-2B/9B 与 Step1X-Edit 需另核 | **partial —— 低层可跑，论文主结果不可复现** |
 
 ## 关键指标和证据强度
 
@@ -49,6 +71,7 @@ updated: 2026-07-29
 | [V-JEPA 2](../../papers/vision-foundation-models/2025-vjepa2.md) | 新实验室**零样本**：grasp cup 65%、pick-and-place cup 80%（Octo 对照仅 15%）；仅用 **< 62 小时无标注机器人视频**后训练，encoder 全程冻结 | 中高：有真实机器人主表与 Octo 对照，训练代码与全套 yaml 开源（MIT） | **任务是桌面单物体原子技能**；pick-and-place **依赖人给两张子目标图**；目标只能是图像不能是语言；**相机位置需人工试出**（Figure 16 旋转误差随相机角度近似线性）。与 DreamZero 的 AgiBot / DROID 协议不同，指标不可等价比较 |
 | Genie / video world models | 可交互视频世界建模思想与 DreamZero 有方法关联 | 待补 | 多数不是直接机器人 action policy，需要拆具体论文和任务 |
 | X-Foresight | 自动驾驶 predictive world model 报告 collision rate 0.228% -> 0.191% | 高：原论文有规划/渲染表格 | 内部数据、代码、权重未公开；任务域和机器人 manipulation 不同 |
+| [τ0-VLA](../../papers/world-models/2026-tau0-vla.md) | **控制变量的分层增益**：低层/观测/动作接口全固定，只换「整条指令」→「有界子任务」，四任务平均 SR 27.5% → 45.0%（progress 80.10% → 87.85%）。**TTC 三方对照**：Book Organization OOD next-subtask acc. Plan Once 50.0% / Best-of-N 57.5% / **TTC 74.0%**（Best-of-N 用同一套 world+value model，只差多步展开）。低层单独看 Collect Laundry 10/10（π0.5 9/10） | 高：真机、每格 10 次独立试验、控制变量干净，且 Best-of-N 这个中间对照把「递归展开后果」与「有个打分器」区分开了 | **主页有两个数字在论文里核不到**（「TTC +15–24pp」勉强可从 Fig. 4 反推，「revisable memory +11.0pp」**完全无出处**——PDF 共 6 表 5 图，实验章节只有 A–D，无记忆消融定量表）；accuracy 全依赖 **GPT-5.4** 判定，跨论文不可比；无 arXiv 编号故无版本史可查；每格仅 10 次试验，单任务 1/10 差异无统计意义 |
 
 ## 方法差异
 

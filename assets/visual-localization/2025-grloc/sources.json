@@ -1,0 +1,20 @@
+[
+  {
+    "file": "assets/visual-localization/2025-grloc/figure-1.jpg",
+    "url": "https://arxiv.org/html/2511.13864v2/figs/comp_twosides.jpg",
+    "caption": "Figure 1 : Left: Our Geometric Representation Regression (GRR) paradigm is inspired by Novel View Synthesis (NVS). While NVS performs the forward rendering process, GRR learns the inverse. Right: Localization errors on the 7-Scenes [ 50 ] and Cambridge [ 28 ] datasets. Our GRLoc outperforms prior APR (green) methods and demonstrates competitive performance against leading RPR (orange) and PPR (blue) approaches. Our refined model GRLoc ref achieves comparable results with SOTA PPR methods.",
+    "figure_id": "S1.F1"
+  },
+  {
+    "file": "assets/visual-localization/2025-grloc/figure-2.jpg",
+    "url": "https://arxiv.org/html/2511.13864v2/figs/modeling.jpg",
+    "caption": "Figure 2 : Geometric representations for an example 4 × 4 4\\times 4 grid: (1) a raymap of view directions and (2) a pointmap of 3D points.",
+    "figure_id": "S3.F2"
+  },
+  {
+    "file": "assets/visual-localization/2025-grloc/figure-3.jpg",
+    "url": "https://arxiv.org/html/2511.13864v2/figs/overview.jpg",
+    "caption": "Figure 3 : An overview of our proposed architecture. Left: the query image is fed into a decoupled dual-branch network. Each branch’s feature extractor produces spatial features for a prediction head and a global feature for a domain classifier. The ray head and point head predict their respective geometric representations. The final pose components are then analytically recovered from these representations using differentiable deterministic solvers. Right: The feature extractor fuses multi-level features from the backbone via 1 × 1 1\\times 1 convolutions, resizing, and concatenation to produce the spatial feature, while the backbone’s original final output is used as the global feature.",
+    "figure_id": "S3.F3"
+  }
+]

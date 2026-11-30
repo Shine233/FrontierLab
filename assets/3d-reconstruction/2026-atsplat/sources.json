@@ -1,0 +1,20 @@
+[
+  {
+    "file": "assets/3d-reconstruction/2026-atsplat/figure-1.png",
+    "url": "https://arxiv.org/html/2607.20417v2/figure_teaser_v2.png",
+    "caption": "Figure 1 . ATSplat reconstructs compact 3D Gaussians from multi-view captures in a single forward pass.\nUnlike dense pixel-aligned feed-forward methods that place Gaussians according to input image grids, ATSplat starts from sparse 3D anchor tokens and adaptively expands tokens associated with challenging regions.\nThis sparse-to-adaptive allocation concentrates representational capacity according to scene complexity, enabling high-quality novel-view rendering with only 311K Gaussians.\nWith 12 images at 512 × 960 512\\times 960 resolution, ATSplat completes reconstruction in less than a second, which can be rendered at 1136 FPS.",
+    "figure_id": "S0.F1"
+  },
+  {
+    "file": "assets/3d-reconstruction/2026-atsplat/figure-2.png",
+    "url": "https://arxiv.org/html/2607.20417v2/figure_method.png",
+    "caption": "Figure 2 . (a) Framework overview. Given posed multi-view images, a multi-view image encoder extracts coarse patch features and estimates patch-level depths.\nThe predicted depths and patch features are used to initialize a sparse set of 3D anchor tokens, serving as a sparse scene scaffold.\nAn image-to-3D decoder refines these anchors through L d L_{d} decoder blocks, with an Adaptive Token Expansion (ATE) module that allocates additional capacity to under-reconstructed regions.\nA Gaussian head then decodes each refined anchor into a set of local 3D Gaussians. (b) Adaptive Token Expansion. At each decoder block, a lightweight MLP predicts a per-anchor uncertainty score, supervised by 2D error maps computed from intermediate Gaussians. Anchors with high uncertainty scores are expanded into multiple tokens, increasing representational capacity where needed. (c) Anchors to local Gaussians. Each refined anchor token is regressed into K local Gaussians whose centers are placed as 3D offsets relative to the anchor, decoupling primitive positions from the input pixel grid.",
+    "figure_id": "S2.F2"
+  },
+  {
+    "file": "assets/3d-reconstruction/2026-atsplat/figure-3.png",
+    "url": "https://arxiv.org/html/2607.20417v2/figure_child_behaviors.png",
+    "caption": "Figure 3 . Visualization of expanded tokens. The coordinate of each expanded token is computed as the mean center of its decoded Gaussians.",
+    "figure_id": "S7.F3"
+  }
+]

@@ -55,7 +55,7 @@ python3 scripts/frontier_scan.py diff --direction video-generation < candidates.
 
 **id 必须经 arXiv API 核实**：`curl "http://export.arxiv.org/api/query?id_list=ID1,ID2"`。记录假 id 会永久压制真论文（差分把它当已见）。畸形 id（非 `\d{4}\.\d{4,5}`）剔除不记录。
 
-## 未处理的欠账
+## 欠账与完成记录
 
 - ~~4 篇无 arXiv id 未 record~~ → **2026-07-29 已清**：VGGT-Motion 定位到 2602.05508；Track3R / UniMapping 经 arXiv API 双路检索确认无 arXiv 版本，用 `neurips2025-track3r` / `icml2026-unimapping` 占位 record；SAM 3D 那条是审计报告自身的重复条目（奖项表里已带 2511.16624 并 record 过），不是欠账。
 - 2 篇标题不匹配但 id 正确（副标题级差异）：2504.05692 POMATO、2506.02265 Rig3R。
@@ -73,7 +73,7 @@ python3 scripts/frontier_scan.py diff --direction video-generation < candidates.
   - visual-localization：2510.00978 FastForward（ICLR 2026）、2603.27170 MultiLoc
   - world-models：2506.24113 Epona、2507.00603 World4Drive、2505.22421 GeoDrive
 
-  **Tier-2 共 33 篇**：
+  **Tier-2 历史清单共 33 篇，已全部完成（2026-11-30）**：iLRM、MetricAnything、LSRM、No Pose No Problem in 4D、RayDer 这 5 篇此前已完成；本次补齐剩余 **28 篇**（3D 重建 6、图像匹配 3、视觉基础模型 4、视觉重定位 4、世界模型 11），均为 `status: analyzed`。原「方向待归」的 FutureSightDrive 归入 world-models，MoGe-2 与 GenSplatCodec 归入 3d-reconstruction。以下保留历史分组，不重建旧清单：
   - 3d-reconstruction（9）：2507.23277 iLRM、2601.22054 MetricAnything、2604.05182 LSRM、2605.22190 No Pose No Problem in 4D、2605.31535 RayDer、2606.05035 Anchor3R、2607.07168 NoDrift3R、2607.14203 Instant NuRec、2607.20417 ATSplat
   - image-matching（3）：2606.24330 REDI-Match、2606.31077 AnyMatch、2607.24024 GeoStereo
   - vision-foundation-models（4）：2505.04601 OpenVision、2507.22062 Meta CLIP 2、2602.22394 ViT Need More Than Registers、2607.05247 Vision Pretraining for Dense Spatial Perception
@@ -83,7 +83,9 @@ python3 scripts/frontier_scan.py diff --direction video-generation < candidates.
 
   重建方式：`python3` 扫 `indices/frontier-scans/*.md` 的 Tier 小节取 arXiv id，减去 `papers/*/*.md` frontmatter 的 `arxiv` 集合。
 
-- **待深析优先级（Tier-1 内部加权）**：
+  上述 Tier-2 历史清单的 33 个 id 均已入库，深析差集为 **0**。这不代表后续扫描没有新增候选，也不改变上面的续扫窗口。
+
+- **已完成批次的历史优先级（Tier-1 内部加权，保留当时判断）**：
   1. **GenCeption**（2607.09024，ECCV 2026，vision-foundation-models，code coming-soon）——**2026-07-31 从「仅登记」升级**。拿预训练视频生成扩散骨干定义前馈感知模型，文本指令驱动做深度/法向/相机位姿/3D 关键点，对标 D4RT、VGGT-Omega、DepthAnything3、SAM 3 并宣称常超过，训练数据少 7–500×。若成立即是对主线「几何需要几何专用预训练」的**替代路径**，比 VidMap 更承重。方向标签正确：视频生成是预训练手段，对照组是 V-JEPA / VideoMAE。
   2. VidMap（2607.27194，ECCV 2026 待核，ETH CVG，已开源）——时序结构驱动的视频 SfM，恢复 metric 位姿+内参，自述动机是解锁大规模训练数据，属主线上游基础设施。
 - **分级教训**：会议审计把 GenCeption 归入「非奖项漏项、仅登记」，只看了 venue 与奖项级别，没读摘要里的对标对象。**当一篇论文的 baseline 列表里出现本仓已建档论文、且宣称超过，就足以进 Tier-1**，与有无奖项无关。已在会议审计报告对应条目就地更正。

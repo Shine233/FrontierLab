@@ -1,0 +1,20 @@
+[
+  {
+    "file": "assets/world-models/2026-wcog-vla/figure-1.png",
+    "url": "https://arxiv.org/html/2607.08375v1/ECCV_intro.png",
+    "caption": "Figure 1 : Four paradigms of leveraging VLM in E2E autonomous driving. Our method (d) advances existing frameworks to enable proactive driving by establishing a dual-level world cognition with the integration of semantic forecasting and generative evolution.",
+    "figure_id": "S1.F1"
+  },
+  {
+    "file": "assets/world-models/2026-wcog-vla/figure-2.png",
+    "url": "https://arxiv.org/html/2607.08375v1/ECCV_Frame.png",
+    "caption": "Figure 2 : Overview of WCog-VLA. Our framework achieves dual-level world cognition by tightly coupling a multi-modal VLM backbone with a generative world model ADDT. The VLM integrates vision, text, and agent tokens to perform Game-CoT reasoning and semantic world forecasting, while the ADDT translates these cognitive representations to generate physically-plausible, joint multi-agent trajectories.",
+    "figure_id": "S2.F2"
+  },
+  {
+    "file": "assets/world-models/2026-wcog-vla/figure-3.png",
+    "url": "https://arxiv.org/html/2607.08375v1/ADDT.png",
+    "caption": "Figure 3 : Illustration of the ADDT. The ADDT features a decoupled architecture comprising a condition encoder with representation alignment and a generation decoder.",
+    "figure_id": "S3.F3"
+  }
+]
