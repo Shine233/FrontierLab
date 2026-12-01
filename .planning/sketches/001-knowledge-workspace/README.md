@@ -2,13 +2,17 @@
 sketch: 001
 name: knowledge-workspace
 question: "知识工作台与图谱优先布局，哪种适合作为个人前沿探索入口？"
-winner: null
+winner: A
 tags: [layout, lineage, library, comparison, timeline, experiments]
 ---
 
 # FrontierLab 研究工作台界面样例
 
 **可运行设计样例，完整系统尚未实现。**
+
+2026-12-01：系统范围已扩展为个人学习、跨资料搜索与 Codex 任务/审查闭环，见[方案 v2](../../../docs/superpowers/specs/2026-12-01-personal-learning-system-design.md)。此样例仍是论文工作台，不包含新版课程/PPT/项目导入或 Agent 运行能力。
+
+[新版 UI 与看板交互样例](../002-personal-learning/README.md)单独提供，顶部「v2 预览」可进入；新增方案和界面均待用户确认。
 
 ```bash
 cd /Workspace/FrontierLab
@@ -17,8 +21,10 @@ python3 scripts/serve_preview.py --port 8765
 
 访问 http://127.0.0.1:8765。顶部切换：
 
-- **A · 知识工作台**：浅色、深绿强调、侧栏导航、阅读与方向入口。
-- **B · 探索图谱**：深色、顶部导航、谱系优先。
+- **A · 知识工作台（已选默认）**：侧栏导航，概览首页，阅读与方向入口。
+- **B · 探索图谱**：顶部导航，谱系首页，保留作布局参考。
+
+布局和配色独立：右上角提供「跟随系统／浅色／深色」，A/B 均可使用两种配色。默认跟随系统，并即时响应系统明暗变化；手动选择保存在当前浏览器，刷新后继续使用。初次绘制前应用配色。
 
 真实数据由 `scripts/export_knowledge_preview.py` 读取现有 frontmatter/正文、专题文档、复现目录和 Git 历史。服务启动时刷新 `data.js`；生成快照不提交，可随时重建。
 
@@ -32,7 +38,7 @@ python3 scripts/serve_preview.py --port 8765
 6. 写批注/关联 commit/实验说明 → 保存本浏览器 → 在知识笔记或实验室查看 → 导出 JSON。
 7. 查看真实 Git 提交和改动文件。
 
-需要确认：视觉方案、内容密度、阅读/谱系/实验的主次，以及完整系统设计是否符合预期。完整提案：[设计文档](../../../docs/superpowers/specs/2026-11-30-frontierlab-workspace-design.md)。
+用户已选 A，随后明确要求同时提供浅色、深色和自动切换。完整系统的实现路径仍为提案；页面齐全不代表写回、实验记录和自动追踪已经完成。完整提案：[设计文档](../../../docs/superpowers/specs/2026-11-30-frontierlab-workspace-design.md)。
 
 已实现与边界：草稿不写回仓库，不创建 Git commit；没有真实实验结果；公式/Mermaid 显示源码；谱系未解析关系保留缺口；论文与开源信息沿用现有核查日期。完整系统采用正式 Markdown/math/diagram renderer 与编辑写回流程。
 
@@ -43,3 +49,5 @@ python3 scripts/serve_preview.py --port 8765
 - `python3 -m pytest -q`：46 项通过，涵盖原有脚本、快照导出、元数据保留、日期、未解析关系、草稿导出编码，以及只读服务拒绝私有路径/目录列表/越界链接。
 - 独立无界面 Chrome 验证：112 篇加载，搜索与跨方向筛选，三篇元数据对比，论文全文/本地配图，节点阅读，真实待办与复核队列，学习文档和专题对比表格，草稿与 commit 保存/刷新保留，时间轴，12 条真实提交，移动导航及页面无整体横向溢出；没有浏览器运行异常。
 - 样例生成 117 条已解析谱系关系、11 份专题对比、5 份方向判断、11 份学习文档；复现记录 0。
+
+主题回归检查：`node --test tests/test_preview_theme.cjs`，3 项通过，覆盖系统变化、手动覆盖、刷新恢复、返回自动和存储异常。无界面 Chrome 验证通过：A/B 均支持明暗配色，375/390/768px 页面无整体横向溢出；切换主题保留当前页面、搜索、筛选和对比选择；没有运行异常。截图仍是最初的 A 浅色和 B 深色示例。

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FrontierLab · 个人学习系统 · 待确认样例</title>
+  <script src="../001-knowledge-workspace/theme.js"></script>
+  <link rel="stylesheet" href="../themes/default.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">跳到主要内容</a>
+  <div class="review-strip">
+    <span><b>方案 v2 · 待你确认</b><span class="strip-detail">　交互样例 · 新流程均为演示，不调用 AI、不写知识库</span></span>
+    <button class="strip-button" data-action="feedback">查看评审清单 <span aria-hidden="true">↗</span></button>
+  </div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#page=home" data-page="home"><span class="brand-mark" aria-hidden="true">f</span>FrontierLab</a>
+      <div class="brand-sub">个人学习与探索工作台</div>
+      <div class="workspace-label"><span class="workspace-mark">我</span><span>我的学习空间<small>本地优先 · 设计预览</small></span><span class="chevron">⌄</span></div>
+      <div class="nav-caption">工作空间</div>
+      <nav id="navigation" aria-label="主导航"></nav>
+      <div class="sidebar-bottom">
+        <div class="draft-status"><span class="status-dot"></span>方案仍待确认</div>
+        <p>已确认 A 布局与主题。<br>新版页面和工作流一起评审。</p>
+        <a href="../001-knowledge-workspace/index.html">打开原论文工作台 ↗</a>
+      </div>
+    </aside>
+    <div class="main-shell">
+      <header class="topbar">
+        <button class="icon-button menu-button" id="menu-button" aria-label="打开导航" aria-expanded="false">☰</button>
+        <span class="breadcrumb" id="breadcrumb">学习首页</span>
+        <form class="global-search" id="search-form" role="search">
+          <span aria-hidden="true">⌕</span><input id="search" aria-label="按知识点搜索全部资料" placeholder="搜索知识点、资料或做过的项目…" autocomplete="off"><kbd>/</kbd>
+        </form>
+        <label class="theme-label"><span class="sr-only">配色主题</span><select id="theme-select" aria-label="配色主题"><option value="system">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label>
+        <button class="notification-button icon-button" data-action="notifications" aria-label="打开通知"><svg width="17" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z"/><path d="M10 21h4M12 2V0"/></svg><span class="notification-count" id="notification-count">2</span></button>
+        <button class="button primary import-button" data-action="import">＋ 导入资料</button>
+      </header>
+      <main class="content" id="content" tabindex="-1"></main>
+      <footer class="app-footer"><span>FrontierLab <span class="footer-dot">·</span> 学习、实践、连接、探索</span><span>v2 评审样例 · <span id="snapshot-label">读取真实快照中</span></span></footer>
+    </div>
+  </div>
+  <dialog id="modal" aria-labelledby="modal-title"></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="../001-knowledge-workspace/data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

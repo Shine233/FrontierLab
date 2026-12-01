@@ -4,11 +4,15 @@
 
 写作与维护约定见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
+下一阶段扩展为本地个人学习与能力系统，统一接入课程笔记、PPT、文章、图片、开源与个人项目，增加跨资料搜索和 Codex 分析/审查闭环；当前仍为设计草案。见 [设计入口](DESIGN.md) · [完整方案 v2](docs/superpowers/specs/2026-12-01-personal-learning-system-design.md) · [本地优先路线图](ROADMAP.md)。开源发版暂缓。
+
+[新版 UI 与看板交互样例](.planning/sketches/002-personal-learning/README.md)已提供；v2 的方案、页面与流程仍待确认。此前仅确认 A 布局与主题。新样例中的导入、Agent、对话及审查只作演示。
+
 ## 网页工作台设计样例
 
-运行 `python3 scripts/serve_preview.py --port 8765`，打开 `http://127.0.0.1:8765`，可切换浅色知识工作台与深色探索图谱。样例读取真实论文、谱系、对比与 Git 历史；批注和实验说明仅保存为本浏览器草稿。
+运行 `python3 scripts/serve_preview.py --port 8765`，打开 `http://127.0.0.1:8765`，默认使用 A 知识工作台布局，可切换 B 探索图谱布局；右上角独立选择跟随系统、浅色或深色。样例读取真实论文、谱系、对比与 Git 历史；批注和实验说明仅保存为本浏览器草稿。
 
-[交互样例说明](.planning/sketches/001-knowledge-workspace/README.md) · [完整系统设计提案（待确认）](docs/superpowers/specs/2026-11-30-frontierlab-workspace-design.md)
+[交互样例说明](.planning/sketches/001-knowledge-workspace/README.md) · [新版系统方案（待审阅）](docs/superpowers/specs/2026-12-01-personal-learning-system-design.md) · [旧论文工作台提案](docs/superpowers/specs/2026-11-30-frontierlab-workspace-design.md)
 
 ## 按方向进入
 
