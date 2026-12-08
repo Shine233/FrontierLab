@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FrontierLab · 个人学习工作台</title>
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/renderer.css">
+  <link rel="stylesheet" href="/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/reader.css">
+  <link rel="stylesheet" href="/pdf-reader.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">跳到主要内容</a>
+  <div class="review-strip"><b>本地工作台 · 实现待验收</b><span id="connection" role="status">正在连接</span></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#page=home"><span class="brand-mark" aria-hidden="true">f</span>FrontierLab</a>
+      <div class="brand-sub">个人学习与探索工作台</div>
+      <div class="workspace-label"><span class="workspace-mark">我</span><span>我的学习空间<small>本地工作台</small></span></div>
+      <div class="nav-caption">工作空间</div><nav id="navigation" aria-label="主导航"></nav>
+      <div class="sidebar-bottom"><div class="draft-status"><span class="status-dot"></span>本地工作台 · 实现待验收</div></div>
+    </aside>
+    <div class="main-shell">
+      <header class="topbar">
+        <button class="icon-button menu-button" id="menu-button" aria-label="打开导航" aria-expanded="false">☰</button>
+        <span class="breadcrumb" id="breadcrumb">学习首页</span>
+        <form class="global-search" id="search-form" role="search"><span aria-hidden="true">⌕</span><input id="search" aria-label="搜索资料" placeholder="搜索知识点、资料或项目…" autocomplete="off"></form>
+        <label class="theme-label"><span class="sr-only">配色主题</span><select id="theme-select"><option value="system">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label>
+        <button class="notification-button icon-button" data-action="notifications" aria-label="打开通知">♧<span class="notification-count" id="notification-count" hidden></span></button>
+        <button class="button primary import-button" data-action="import">＋ 导入资料</button>
+      </header>
+      <main class="content" id="content" tabindex="-1"><p>正在读取工作台…</p></main>
+      <footer class="app-footer"><span>FrontierLab · 学习、实践、连接、探索</span><span id="snapshot-label"></span></footer>
+    </div>
+  </div>
+  <dialog id="modal" aria-labelledby="modal-title"></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/vendor/markdown-it/markdown-it.min.js"></script>
+  <script src="/vendor/katex/katex.min.js"></script>
+  <script src="/renderer.js"></script>
+  <script src="/reader.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

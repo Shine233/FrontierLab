@@ -1,0 +1,28 @@
+@import url('./vendor/pdfjs/web/pdf_viewer.css');
+
+.frontier-pdf { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 480px; height: 100%; background: #525659; color: #222; }
+.frontier-pdf-toolbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 6px 8px; background: #24282b; color: #f4f5f6; }
+.frontier-pdf-toolbar button, .frontier-pdf-toolbar select, .frontier-pdf-toolbar input { min-height: 30px; box-sizing: border-box; }
+.frontier-pdf-toolbar select, .frontier-pdf-toolbar input:not([type="range"]) { background: #fff; color: #222; border: 1px solid #687178; border-radius: 3px; }
+.frontier-pdf-toolbar button { padding: 2px 9px; border: 1px solid #5a6268; border-radius: 3px; background: #343a40; color: inherit; cursor: pointer; }
+.frontier-pdf-toolbar button[aria-pressed="true"] { background: #1769aa; }
+.frontier-pdf-toolbar input[type="search"] { width: 180px; }
+.frontier-pdf-toolbar input[type="number"] { width: 58px; }
+.frontier-pdf-toolbar a { color: #b9ddff; padding: 5px 8px; }
+.frontier-pdf-find-status { min-width: 42px; font-size: 12px; }
+.frontier-pdf-body { display: grid; grid-template-columns: auto minmax(0, 1fr); min-height: 0; }
+.frontier-pdf-body:has(.frontier-pdf-sidebar[hidden]) { grid-template-columns: minmax(0, 1fr); }
+.frontier-pdf-sidebar { width: 220px; max-height: 100%; overflow: auto; padding: 8px; background: #f4f4f4; }
+.frontier-pdf-sidebar button { display: block; width: 100%; margin: 0 0 8px; border: 0; background: transparent; cursor: pointer; text-align: left; }
+.frontier-pdf-sidebar button:hover { background: #dbeafe; }
+.frontier-pdf-outline-children { margin-left: 12px; }
+.frontier-pdf-thumbnail canvas { display: block; max-width: 100%; height: auto; margin: 0 auto 4px; }
+.frontier-pdf-stage { position: relative; min-width: 0; min-height: 0; }
+.frontier-pdf-scroll { position: absolute; inset: 0; overflow: auto; }
+.frontier-pdf .pdfViewer { min-height: 100%; }
+.frontier-pdf .page { position: relative; }
+.frontier-pdf-overlays { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
+.frontier-pdf-highlight { position: absolute; pointer-events: auto; padding: 0; border: 1px solid rgba(197, 130, 0, .85); background: rgba(255, 214, 64, .28); cursor: pointer; }
+.frontier-pdf.select-region .textLayer { cursor: crosshair; }
+.frontier-pdf.select-region .textLayer ::selection { background: transparent; }
+@media (max-width: 720px) { .frontier-pdf-sidebar { width: 180px; } .frontier-pdf-toolbar input[type="search"] { width: 120px; } }

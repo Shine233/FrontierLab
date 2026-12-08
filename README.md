@@ -4,9 +4,17 @@
 
 写作与维护约定见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
-下一阶段扩展为本地个人学习与能力系统，统一接入课程笔记、PPT、文章、图片、开源与个人项目，增加跨资料搜索和 Codex 分析/审查闭环；当前仍为设计草案。见 [设计入口](DESIGN.md) · [完整方案 v2](docs/superpowers/specs/2026-12-01-personal-learning-system-design.md) · [本地优先路线图](ROADMAP.md)。开源发版暂缓。
+## 本地学习工作台（实现待验收）
 
-[新版 UI 与看板交互样例](.planning/sketches/002-personal-learning/README.md)已提供；v2 的方案、页面与流程仍待确认。此前仅确认 A 布局与主题。新样例中的导入、Agent、对话及审查只作演示。
+访问固定地址 `http://127.0.0.1:8766`，使用真实统一搜索、资料导入、Codex 任务/对话/通知及候选审查。本机已配置常驻服务，可用 `systemctl --user start frontierlab.service` 启动，后端更新后用 `systemctl --user restart frontierlab.service` 重启；前台调试入口仍为 `python3 scripts/serve_workspace.py --port 8766`，同端口只能启动一份。浏览器与服务不在同一台电脑时需 SSH 端口转发。现有知识文件保留，私有原件和运行数据存于 Git 忽略的 `.frontierlab/`。实现改动暂不提交，等待整体效果确认；网页 Git 提交入口同步禁用。[使用、边界与备份说明](docs/local-workspace.md)。
+
+研究待办可从首页进入探索页，清单指回原始记录；设置支持模型与推理强度选择，任务保留独立会话，跨任务可显式引用来源摘要。长期共享知识需经人工审查入库。
+
+当前实现按本地个人学习与能力系统接入资料、搜索及 Codex 候选审查，整体效果等待用户验收。见 [设计入口](DESIGN.md) · [完整方案 v2](docs/superpowers/specs/2026-12-01-personal-learning-system-design.md) · [本地优先路线图](ROADMAP.md) · [实施记录](docs/superpowers/plans/2026-12-01-personal-learning-implementation.md)。开源发版暂缓。
+
+阅读工作台已接入独立阅读页、PDF 原稿、公式/图表、对照、批注/comment 与阅读书桌。原稿按单篇获取或上传，版本及批注独立保存；浅色/深色/跟随系统均支持。[阅读设计与边界](docs/superpowers/specs/2026-12-02-reading-workspace-design.md)。
+
+[新版 UI 与看板交互样例](.planning/sketches/002-personal-learning/README.md)保留为设计参考；8765 的样例继续只作演示，8766 使用真实本地服务。用户已授权按方案实施，尚未确认最终效果。
 
 ## 网页工作台设计样例
 

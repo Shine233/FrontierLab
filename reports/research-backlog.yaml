@@ -1,0 +1,141 @@
+updated_at: '2026-12-02'
+notes:
+  - 历史 Tier-2 清单共 33 篇，包含曾称“剩余 28 篇”的批次，已全部完成；不在此重复登记。
+  - analysis 表示缺少本仓一手分析，evaluation 表示已有外部入口但尚未做效果核验，gap 表示比较文档认为应补的承重节点，不等于新的前沿扫描结果。
+  - 开源状态复核、复现计划和 2026-07-31 之后的前沿续扫是独立工作流，不计入论文分析完成数。
+items:
+  - id: alpamayo-effect
+    title: NVIDIA Alpamayo 效果评估
+    kind: evaluation
+    priority: P0
+    description: 核对 Alpamayo 具体版本、轨迹规划收益、开环与闭环指标、长尾场景、延迟显存及代码权重训练数据许可。
+    template: deep-analysis
+    paper_ids: []
+    paper_keys: []
+    source: {path: ROADMAP.md, line: 104}
+  - id: pi4-effect
+    title: Pi4（π⁴）效果评估
+    kind: evaluation
+    priority: P0
+    description: 核对 yyfz/Pi4 的几何与运动联合效果、动态场景一致性、度量尺度、长序列泛化、速度显存及开放范围。
+    template: deep-analysis
+    paper_ids: []
+    paper_keys: []
+    source: {path: ROADMAP.md, line: 105}
+  - id: videomae-v2
+    title: VideoMAE V2 一手分析
+    kind: analysis
+    priority: P0
+    description: 补齐视觉预训练跨范式对照中的掩码式中间档，核实论文数字及其与生成式预训练的比较依据。
+    template: paper-read
+    paper_ids: []
+    paper_keys: [VideoMAE V2]
+    source: {path: comparisons/vision-foundation-models/insights.md, line: 196}
+  - id: marco
+    title: MARCO 一手分析
+    kind: analysis
+    priority: P1
+    description: 核实冻结 DINOv2、全量微调泛化下降及稠密匹配效率的原始实验，替换当前二手转述。
+    template: paper-read
+    paper_ids: []
+    paper_keys: [MARCO]
+    source: {path: comparisons/vision-foundation-models/insights.md, line: 198}
+  - id: feedforward-lrm-roots
+    title: 前馈 3DGS/LRM 承重节点
+    kind: gap
+    priority: P0
+    description: 补齐 Splatt3R、NoPoSplat、GS-LRM、Long-LRM、LIRM 与 GLOMAP，修复 iLRM、LSRM、4D-LRM 的主要对照和后端参照断链。
+    template: paper-read
+    paper_ids: []
+    paper_keys: [Splatt3R, NoPoSplat, GS-LRM, Long-LRM, LIRM, GLOMAP]
+    source: {path: comparisons/3d-reconstruction/insights.md, line: 198}
+  - id: image-matching-roots
+    title: 图像匹配承重基线
+    kind: gap
+    priority: P0
+    description: 补齐 ELoFTR、LoFTR、AspanFormer、XoFTR、MASt3R，给 VMatcher 及多视图效率比较提供独立条目。
+    template: paper-read
+    paper_ids: []
+    paper_keys: [ELoFTR, LoFTR, AspanFormer, XoFTR, MASt3R]
+    source: {path: comparisons/image-matching/insights.md, line: 137}
+  - id: localization-roots
+    title: 视觉定位承重基线
+    kind: gap
+    priority: P0
+    description: 补齐 ACE，并按优先级补 MASt3R、GLACE、MegaLoc，支撑 FastForward 的误差和建图成本比较。
+    template: paper-read
+    paper_ids: []
+    paper_keys: [ACE, MASt3R, GLACE, MegaLoc]
+    source: {path: comparisons/visual-localization/insights.md, line: 132}
+  - id: driving-roots
+    title: 驾驶世界模型承重基线
+    kind: gap
+    priority: P0
+    description: 补齐 Vista，并按比较表需要补 CogVideoX、LAW、DiffusionDrive、DrivingWorld、StreetGaussians。
+    template: paper-read
+    paper_ids: []
+    paper_keys: [Vista, CogVideoX, LAW, DiffusionDrive, DrivingWorld, StreetGaussians]
+    source: {path: comparisons/world-models/insights.md, line: 201}
+  - id: robot-policy-baselines
+    title: 机器人策略基线
+    kind: gap
+    priority: P1
+    description: 补 π0.5、π0.7 和 GR00T N1.x，作为 τ0-VLA 及机器人策略横向比较的参照。
+    template: paper-read
+    paper_ids: []
+    paper_keys: [pi0.5, pi0.7, GR00T N1.x]
+    source: {path: comparisons/world-models/insights.md, line: 203}
+  - id: feedforward-rendering-extensions
+    title: 前馈可渲染表示与动态扩展
+    kind: gap
+    priority: P1
+    description: 补齐 PixelNeRF、LRM、MVSNeRF、PixelSplat、MVSplat、AnySplat、IGGT、4D-GS、VGGT4D、AnyUp 和 MoGe-2；已有条目由当前库自动排除。
+    template: paper-read
+    paper_ids: []
+    paper_keys: [PixelNeRF, LRM, MVSNeRF, PixelSplat, MVSplat, AnySplat, IGGT, 4D-GS, VGGT4D, AnyUp, MoGe-2]
+    source: {path: comparisons/3d-reconstruction/insights.md, line: 200}
+  - id: pretraining-backbones
+    title: 视觉预训练教师与骨干
+    kind: gap
+    priority: P1
+    description: 补齐 SigLIP 2、WAN 2.1、VGGT-Omega，核对 C-RADIOv4 与 GenCeption 的教师或骨干；已有条目自动排除。
+    template: paper-read
+    paper_ids: []
+    paper_keys: [SigLIP 2, WAN 2.1, VGGT-Omega]
+    source: {path: comparisons/vision-foundation-models/insights.md, line: 197}
+  - id: localization-additional
+    title: 视觉定位可选对照
+    kind: gap
+    priority: P2
+    description: 比较表已经列出但正文尚未展开的 Map-Free 和 ExReNet，按实际研究需要选择补齐。
+    template: paper-read
+    paper_ids: []
+    paper_keys: [Map-Free, ExReNet]
+    source: {path: comparisons/visual-localization/insights.md, line: 134}
+  - id: robot-policy-additional
+    title: 机器人策略可选对照
+    kind: gap
+    priority: P2
+    description: 将 OpenVLA、RDT、Diffusion Policy、Octo 纳入统一策略比较，需先确定具体论文版本。
+    template: paper-read
+    paper_ids: []
+    paper_keys: [OpenVLA, RDT, Diffusion Policy, Octo]
+    source: {path: comparisons/world-models/insights.md, line: 204}
+  - id: driving-additional
+    title: 驾驶与仿真可选对照
+    kind: gap
+    priority: P2
+    description: 将 Waymo World Model、GAIA-2、MagicDrive-V2、Genesis 纳入驾驶线表，需先确定论文或项目身份与可比任务。
+    template: paper-read
+    paper_ids: []
+    paper_keys: [Waymo World Model, GAIA-2, MagicDrive-V2, Genesis]
+    source: {path: comparisons/world-models/insights.md, line: 204}
+  - id: tau-predecessor-leads
+    title: τ0-WM 与 LWD 前作线索
+    kind: gap
+    priority: P2
+    description: 两项源于既有二手解读，论文身份、arXiv 编号与开源状态待一手核实；先核实是否应纳入，再决定分析。
+    template: paper-read
+    paper_ids: []
+    paper_keys: [tau0-WM, LWD]
+    source: {path: comparisons/world-models/insights.md, line: 205}

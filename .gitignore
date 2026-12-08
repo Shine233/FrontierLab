@@ -7,3 +7,7 @@ __pycache__/
 
 # Obsidian per-machine config & vendored plugins
 .obsidian/
+
+# Managed originals and durable local task/chat data contain private content.
+# Paper PDF links stay in Markdown; downloaded originals stay local.
+.frontierlab/

@@ -1,0 +1,15 @@
+.markdown-body .table-scroll { position: relative; max-width: 100%; overflow-x: auto; }
+.markdown-body .table-scroll table { min-width: max-content; }
+.markdown-body .table-scroll th { position: sticky; top: 0; z-index: 1; }
+.table-expand { display: block; margin: .25rem 0 .5rem auto; }
+.table-scroll.table-expanded { position: fixed; z-index: 1000; inset: 1rem; padding: 1rem; overflow: auto; background: Canvas; box-shadow: 0 0 0 100vmax rgb(0 0 0 / .55); }
+.table-scroll.table-expanded table { width: max-content; min-width: 100%; }
+.markdown-body pre { max-width: 100%; overflow: auto; }
+.markdown-body img { max-width: 100%; height: auto; }
+.frontier-math { position: relative; }
+.frontier-math-block { overflow-x: auto; margin: 1em 0; }
+.math-copy { font-size: .75rem; margin-left: .5em; }
+.math-source { font-size: .8rem; }
+.math-source code { white-space: pre-wrap; }
+.math-error { color: #a33232; }
+.frontier-mermaid iframe { display: block; width: 100%; min-height: 320px; border: 0; }

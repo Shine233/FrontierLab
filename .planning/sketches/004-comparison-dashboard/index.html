@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>方法对比 · FrontierLab 设计样例</title>
+  <script src="../001-knowledge-workspace/theme.js"></script>
+  <link rel="stylesheet" href="../themes/default.css">
+  <link rel="stylesheet" href="sketch.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">跳到主要内容</a>
+  <div class="review-strip"><strong>设计样例 · 待确认</strong><span>可编辑与模拟保存 · 刷新恢复 · 不写知识库、不调用 AI</span><button id="reset-sketch" class="text-button">重置样例</button></div>
+  <div class="shell">
+    <aside class="sidebar" aria-label="工作空间导航">
+      <div class="brand"><span class="brand-mark">f</span> FrontierLab</div>
+      <p class="brand-sub">个人学习与探索工作台</p>
+      <div class="space"><span class="avatar">我</span><span>我的学习空间<small>本地优先 · 设计预览</small></span></div>
+      <div class="nav-caption">工作空间</div>
+      <nav aria-label="主导航">
+        <span>⌂ <span>学习首页</span></span><span>▤ <span>知识库与搜索</span></span><span>⌘ <span>知识点与能力</span></span><span>⌁ <span>项目与实验</span></span><span class="active">◎ <span>探索与行业</span></span><span>◇ <span>Agent 中心</span></span><span>▧ <span>收件与审查</span></span>
+      </nav>
+      <div class="sidebar-bottom"><span class="dot"></span> 交互样例 · 待验收<p>基于已有知识资料的<br>独立交互样例。</p></div>
+    </aside>
+    <div class="main-shell">
+      <header class="topbar"><div class="crumb">探索与行业 <span>/</span> 横向对比</div><label class="theme-label"><span class="sr-only">配色主题</span><select id="theme-select"><option value="system">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label></header>
+      <main id="content">
+        <div class="page-heading"><div><div class="eyebrow">COMPARISON WORKSPACE <span> / 01</span></div><h1>方法对比</h1><p>围绕一个研究问题，比较方法、条件与证据。</p></div><button class="button primary" data-action="new">＋ 新建集合</button></div>
+        <div class="walkthrough" aria-label="样例体验步骤"><span>① 新建问题与集合</span><span>② 选择方法与维度</span><span>③ 核对候选与证据</span><span>④ 模拟保存</span></div>
+        <aside class="research-inbox-banner" aria-label="研究待办与暂存入口"><div><strong>看到新方法，先暂存</strong><p>2026-12-03 待办快照：Pi4、Alpamayo 待评估；实时状态请查看研究待办。</p></div><div class="actions"><a class="button" href="http://127.0.0.1:8766/#page=explore&amp;view=backlog" target="_blank" rel="noopener">查看研究待办 ↗</a><a class="button primary" href="http://127.0.0.1:8766/#page=explore&amp;view=backlog&amp;capture=1" target="_blank" rel="noopener">＋ 暂存线索 ↗</a></div></aside>
+        <details class="browser">
+          <summary class="browser-heading"><h2>浏览比较集合</h2><span id="collection-count" class="badge"></span><span class="muted">分类原则已认可 · 归类示意</span></summary>
+          <p>方向组织研究领域，主题组织具体问题或路线，集合围绕研究问题比较方法。支持跨方向关联；以下名称和归类仍为示意，可重新设计，无需兼容旧分类。</p>
+          <div class="filters"><label>方向 <select id="direction-filter"></select></label><label>主题 <select id="topic-filter"></select></label><label>查找集合 <input id="collection-search" type="search" placeholder="问题、名称或主题"></label></div>
+          <div id="collection-list" class="collection-list" aria-label="比较集合"></div>
+        </details>
+        <section class="collection" aria-labelledby="collection-title">
+          <div class="collection-top"><div><div id="collection-label" class="collection-label"></div><h2 id="collection-title"></h2><p id="collection-question"></p><p id="collection-meta"></p><a id="collection-source" class="source-link" target="_blank" rel="noopener">打开原对比文档 ↗</a></div><div class="actions"><button class="button" data-action="question">编辑问题与约束</button><button class="button" data-action="classification">编辑分类</button></div></div>
+          <div class="context"><div><span>方向草案</span><strong id="primary-direction"></strong></div><div><span>主题草案</span><strong id="associated-directions"></strong></div><div><span>场景与约束</span><strong id="collection-constraints"></strong></div></div>
+          <details class="source-methods"><summary>原文方法引用（静态快照）</summary><p id="collection-methods"></p></details>
+        </section>
+        <div class="workspace-header"><div><h2>比较工作台</h2><p id="workspace-meta"></p></div><div class="actions"><button class="button" data-action="objects">＋ 选择方法</button><button class="button" data-action="dimensions">编辑维度</button><button class="button" data-action="save">模拟保存</button><button class="button primary" data-action="review">AI 候选审查 · 演示</button></div></div>
+        <div id="save-state" class="save-state" role="status"></div>
+        <div class="tabs" role="tablist" aria-label="比较视图"><button id="tab-matrix" role="tab" aria-controls="view" aria-selected="true" data-tab="matrix">矩阵</button><button id="tab-differences" role="tab" aria-controls="view" aria-selected="false" tabindex="-1" data-tab="differences">差异</button><button id="tab-experiments" role="tab" aria-controls="view" aria-selected="false" tabindex="-1" data-tab="experiments">实验</button><button id="tab-conclusions" role="tab" aria-controls="view" aria-selected="false" tabindex="-1" data-tab="conclusions">结论与证据</button></div>
+        <div id="view" role="tabpanel" aria-labelledby="tab-matrix" tabindex="0" aria-live="polite"></div>
+      </main>
+      <footer><span>FrontierLab · 学习、实践、连接、探索</span><span>设计样例 · 待确认</span></footer>
+    </div>
+  </div>
+  <dialog id="evidence" aria-labelledby="evidence-title"><div class="drawer-header"><div><div class="eyebrow">SOURCE / 证据来源</div><h2 id="evidence-title"></h2></div><button class="icon-button" id="close-evidence" aria-label="关闭证据">×</button></div><div id="evidence-body"></div></dialog>
+  <dialog id="editor" class="editor-dialog" aria-labelledby="editor-title"><div class="drawer-header"><div><div class="eyebrow">DESIGN / 仅本页演示</div><h2 id="editor-title"></h2></div><button class="icon-button" data-close="editor" aria-label="关闭编辑">×</button></div><div id="editor-body"></div></dialog>
+  <dialog id="review" class="review-dialog" aria-labelledby="review-title"><div class="drawer-header"><div><div class="eyebrow">REVIEW / 候选审查演示</div><h2 id="review-title">核对候选，再决定采纳</h2></div><button class="icon-button" data-close="review" aria-label="关闭候选审查">×</button></div><p class="scope-note">以下是预置交互样本，未调用模型。采纳只更新本页矩阵或演示计划；不会写入正式知识库，也不会执行实验。</p><div id="review-body"></div></dialog>
+  <div id="notice" class="notice" role="status" hidden></div>
+  <script src="sketch.js"></script>
+</body>
+</html>

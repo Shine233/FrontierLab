@@ -5,6 +5,7 @@ year:
 venue: ""
 arxiv: ""
 paper_url: ""
+pdf_url: ""             # 原稿下载链接；PDF 按需存于 .frontierlab/sources/，不入 Git
 code: ""
 github: ""
 open_source: unknown
