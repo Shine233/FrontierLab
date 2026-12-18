@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, "scripts")
-from workspace_agents import AgentManager
+from workspace_agents import AgentManager, SKILLS, TEMPLATES
 from workspace_common import WorkspaceError, digest
 
 
@@ -27,6 +27,53 @@ def item(path, content="---\ntitle: New\n---\n\nNew material\n"):
         "dependencies": [],
         "sources": ["input-1"],
     }
+
+
+@pytest.mark.parametrize("template", SKILLS)
+@pytest.mark.parametrize("prompt", ["", " \n "])
+def test_skill_task_uses_default_instruction_when_prompt_is_blank(tmp_path, template, prompt):
+    skill = f"skills/{template}/SKILL.md"
+    write(tmp_path, skill, f"# {template}\nFollow this workflow.")
+    manager = AgentManager(tmp_path, tmp_path / ".frontierlab")
+    inputs = [{"id": "input-1", "markdown": "Selected evidence"}]
+    task = manager.create_task(template, prompt, inputs, "MAGiSt3R")
+
+    assert task["status"] == "queued"
+    assert template in task["prompt"] and "MAGiSt3R" in task["prompt"]
+    assert task["messages"][0]["content"] == task["turns"][0]["prompt"] == task["prompt"]
+    assert task["inputs"] == inputs
+    assert skill in task["skill_hashes"]
+
+
+def test_optional_prompt_preserves_explicit_text_and_rejects_invalid_types(tmp_path):
+    write(tmp_path, "skills/paper-read/SKILL.md", "# Paper reading")
+    manager = AgentManager(tmp_path, tmp_path / ".frontierlab")
+    prompt = "  重点核对证据，不生成复现计划。\n"
+    assert manager.create_task("paper-read", prompt, [])["prompt"] == prompt
+    assert "paper-read" in manager.create_task("paper-read", "", [])["prompt"]
+    for invalid in (None, 42, [], {}):
+        with pytest.raises(WorkspaceError, match="任务说明无效"):
+            manager.create_task("paper-read", invalid, [])
+    with pytest.raises(WorkspaceError, match="模板或输入无效"):
+        manager.create_task("unknown", "", [])
+
+
+def test_public_skills_merge_paper_analysis_and_keep_legacy_template_ids(tmp_path):
+    assert SKILLS == (
+        "paper-analysis", "material-learning", "course-builder",
+        "frontier-tracking", "open-source-tracking", "paper-compare",
+        "concept-note", "repro-plan",
+    )
+    assert TEMPLATES["paper-read"] == "paper-analysis"
+    assert TEMPLATES["deep-analysis"] == "paper-analysis"
+    assert TEMPLATES["analysis"] == "material-learning"
+    write(tmp_path, "skills/paper-analysis/SKILL.md", "# Paper analysis")
+    manager = AgentManager(tmp_path, tmp_path / ".frontierlab")
+    legacy = manager.create_task("paper-read", "", [])
+    canonical = manager.create_task("paper-analysis", "", [])
+    assert "paper-read" in legacy["prompt"]
+    assert canonical["template"] == "paper-analysis"
+    assert "skills/paper-analysis/SKILL.md" in canonical["skill_hashes"]
 
 
 def test_manual_revision_is_durable_and_reviewable(tmp_path):
@@ -56,6 +103,22 @@ def test_frozen_existing_formal_hash_and_candidate_validation(tmp_path):
     assert created["base_hashes"]["materials/source.md"] == digest(source.read_bytes())
     with pytest.raises(WorkspaceError):
         manager.create_manual_revision("Bad", [], [{**item("materials/bad.md"), "dependencies": ["missing"]}])
+
+
+def test_only_approved_taxonomy_is_frozen_with_analysis(tmp_path):
+    manager = AgentManager(tmp_path, tmp_path / ".frontierlab")
+    write(tmp_path, "knowledge/taxonomy-proposal.yaml", "directions: []\ntopics: []\n")
+    pending = manager.create_task("analysis", "inspect", [])
+    with manager._db() as db:
+        assert "knowledge/taxonomy-proposal.yaml" not in json.loads(db.execute("SELECT skill_texts FROM tasks WHERE id=?", (pending["id"],)).fetchone()[0])
+    approved = write(tmp_path, "knowledge/taxonomy.yaml", "directions:\n- {id: geometry, name: 几何, aliases: []}\ntopics: []\n")
+    task = manager.create_task("analysis", "inspect", [])
+    frozen = approved.read_text()
+    approved.write_text("directions: []\ntopics: []\n")
+    with manager._db() as db:
+        references = json.loads(db.execute("SELECT skill_texts FROM tasks WHERE id=?", (task["id"],)).fetchone()[0])
+    assert references["knowledge/taxonomy.yaml"] == frozen
+    assert task["skill_hashes"]["knowledge/taxonomy.yaml"] == digest(frozen)
 
 
 def test_settings_are_persistent_and_isolation_is_not_user_configurable(tmp_path, monkeypatch):
@@ -115,7 +178,7 @@ def test_scheduler_resume_timeout_cancel_and_retry(tmp_path, monkeypatch):
         deadline = time.monotonic() + 5
         while len(manager.task(task["id"])["revisions"]) < 2 and time.monotonic() < deadline:
             time.sleep(.03)
-        assert calls[:2] == [(None, ""), ("11111111-1111-4111-8111-111111111111", "")]
+        assert calls[:2] == [(None, "gpt-6.3-astra"), ("11111111-1111-4111-8111-111111111111", "gpt-6.3-astra")]
         manager.update_settings({"timeout_seconds": 1})
         timed = manager.create_task("analysis", "sleep timeout", [])
         assert wait_for(manager, timed["id"], "failed")["attempts"][-1]["status"] == "timed_out"
@@ -241,7 +304,7 @@ def test_handoff_is_explicit_bounded_frozen_and_sent_to_cli(tmp_path, monkeypatc
     assert "secret source" not in json.dumps(context)
     assert child["inputs"] == [] and child["session_id"] == ""
     assert manager.create_task("analysis", "Separate", [])["context"] == []
-    assert child["turns"][0]["settings"]["model"] == ""
+    assert child["turns"][0]["settings"]["model"] == "gpt-6.3-astra"
     for ids in (["missing"], [parent["id"]] * 6, "all", [3]):
         with pytest.raises(WorkspaceError):
             manager.create_task("analysis", "bad", [], context_task_ids=ids)
@@ -266,7 +329,7 @@ def test_inherited_model_configuration_is_frozen_when_enqueued(tmp_path, monkeyp
     assert manager.settings()["reasoning_effort"] == "ultra"
     default = manager.create_task("analysis", "Default", [])["turns"][0]["settings"]
     assert default["effective_reasoning_effort"] == "ultra"
-    manager.update_settings({"reasoning_effort": ""})
+    manager.update_settings({"model": "", "reasoning_effort": ""})
     task = manager.create_task("analysis", "Analyze", [])
     monkeypatch.setattr("workspace_agents.model_catalog", lambda: {"default_model": "host-second", "default_reasoning_effort": "low"})
     frozen = manager.task(task["id"])["turns"][0]["settings"]

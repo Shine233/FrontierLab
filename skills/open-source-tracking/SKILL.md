@@ -53,7 +53,7 @@ description: 扫描仓库已分析论文的开源程度（未开源/仅推理/�
 
 ## 与其他 skill 的关系
 - 发现代码新发布、值得复现 → 转 `repro-plan`。
-- 新论文首次入库时的开源状态由 `deep-analysis`/`paper-read` 在 frontmatter 填好，本 skill 只做**存量跟踪与重审**。
+- 新论文首次入库时的开源状态由 `paper-analysis` 在 frontmatter 填好，本 skill 只做**存量跟踪与重审**。
 
 ## 验收
 - `indices/open-source.md` 三档桶数之和 = 论文总数（与 `build_indices` 的篇数一致）。

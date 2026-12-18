@@ -62,6 +62,7 @@
 - [NoPo4D](.././papers/3d-reconstruction/2026-nopo4d.md) （2026）
 - [OmniX: Any-view and Any-time 4D Reconstruction via Feed-forward Trajectory Fields](.././papers/3d-reconstruction/2026-omnix.md) （2026）
 - [Pi3](.././papers/3d-reconstruction/2026-pi3.md) （2026）
+- [Pi4](.././papers/3d-reconstruction/2026-pi4.md) （2026）
 - [R3](.././papers/3d-reconstruction/2026-r3.md) （2026）
 - [RayDer](.././papers/3d-reconstruction/2026-rayder.md) （2026）
 - [Reloc-VGGT](.././papers/visual-localization/2026-reloc-vggt.md) （2026）
@@ -104,6 +105,7 @@
 - [MetricAnything](.././papers/3d-reconstruction/2026-metric-anything.md) （2026）
 - [MoGe-3](.././papers/3d-reconstruction/2026-moge3.md) （2026）
 - [Pi3](.././papers/3d-reconstruction/2026-pi3.md) （2026）
+- [Pi4](.././papers/3d-reconstruction/2026-pi4.md) （2026）
 - [VGGT-Omega](.././papers/3d-reconstruction/2026-vggt-omega.md) （2026）
 
 ## depth-estimation
@@ -216,6 +218,7 @@
 - [LingBot-Map](.././papers/3d-reconstruction/2026-lingbot-map.md) （2026）
 - [MetricAnything](.././papers/3d-reconstruction/2026-metric-anything.md) （2026）
 - [Pi3](.././papers/3d-reconstruction/2026-pi3.md) （2026）
+- [Pi4](.././papers/3d-reconstruction/2026-pi4.md) （2026）
 - [R3](.././papers/3d-reconstruction/2026-r3.md) （2026）
 - [Reloc-VGGT](.././papers/visual-localization/2026-reloc-vggt.md) （2026）
 - [τ0-VLA](.././papers/world-models/2026-tau0-vla.md) （2026）

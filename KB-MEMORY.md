@@ -1,11 +1,17 @@
 # 知识库记忆（KB-MEMORY）
 
-> 七个 skill（paper-read / paper-compare / repro-plan / deep-analysis / open-source-tracking / frontier-tracking / concept-note）每次运行先读本文件，收尾按需更新。
+> 当前 8 个 skill（paper-analysis / material-learning / course-builder / paper-compare / repro-plan / open-source-tracking / frontier-tracking / concept-note）每次运行先读本文件，收尾按需更新。
 > 分工：indices/ = 结构化机读事实；本文件 = 叙事性决策与待办。
+
+## 2026-12-08：Pi4 文献与源码分析完成，本地效果验证待办
+
+- **分析与证据已落盘**：[Pi4 深析](papers/3d-reconstruction/2026-pi4.md) 覆盖 `2611.23144v1`、固定源码 `b9f771f02c5d643523773a95c733e7ea2ba6c171`、核心公式、训练／推理、性能协议与开放范围；8 张原文图片及来源清单保存在专属 assets。同日并行独立复核未发现公式、尺度源码、主要数字和许可的实质性错误；核查口径见 [source-check](reports/2026-12-08-pi4-source-check.md)。
+- **比较处置**：纳入既有 [visual-geometry-foundation-models §3.14](comparisons/3d-reconstruction/visual-geometry-foundation-models.md)，保留历史表；新增数字限定为 Pi4 作者同协议报告，未进行本地复测。
+- **完成边界**：文献与静态源码分析已完成，GPU 推理／效果／速度显存实测未做，`reproduction: none`。完整 loss／训练实现、scorer／split／方差、实际权重加载及训练数据取得与许可仍未验证；代码与权重的非商用及第三方许可限制继续保留。后续本地验证仍登记于 [research-backlog](reports/research-backlog.yaml) 的 `pi4-effect`。
 
 ## 2026-11-30：Codex 技能注册与旧清单收尾
 
-- **技能共用同一事实源**：新增 `.agents/skills -> ../skills`，Codex 原生 `skills/list` 已发现 7 个项目级技能，均为 `enabled: true`、无发现错误；7 份 `SKILL.md` 均通过 `quick_validate.py`。按任务描述选择或显式 `$name` 调用；`concept-note` 仍须用户要求落盘，不新增后台扫描。`deep-analysis` 已移除旧 Claude Workflow 首选流程，沿用骨架先行、逐篇编辑、独立核查。
+- **技能共用同一事实源**：新增 `.agents/skills -> ../skills`，Codex 从仓库发现 8 个公开项目级 skill，均按 `SKILL.md` 描述选择；论文阅读与深度分析已合并为 `paper-analysis`，新增 `material-learning` 和 `course-builder`。`concept-note` 仍须用户要求落盘，不新增后台扫描。旧 `paper-read`、`deep-analysis` ID 只保留工作台兼容映射。
 - **旧 Tier-2 33 篇已全部完成**：此前完成 5 篇（iLRM、MetricAnything、LSRM、No Pose No Problem in 4D、RayDer），本次补齐其余 28 篇，均为 `status: analyzed`：3D 重建 6、图像匹配 3、视觉基础模型 4、视觉重定位 4、世界模型 11。保留原历史清单，完成状态见 [扫描记录](indices/frontier-scans/README.md)。本次没有扩展新的扫描窗口。
 - **对比处置**：更新 `streaming-3d-reconstruction`、`visual-geometry-foundation-models`、`scene-representation-paradigms`、`image-matching-methods`、`visual-pretraining-paradigms`、`feed-forward-visual-relocalization`、`driving-world-model-objectives` 七份既有对比，并补充世界模型与视觉预训练方向判断。没有为这批另建平行对比。
 - **批次核查边界**：独立核查覆盖 28 篇的核心方法、主要公式、代表结果、图注和可取得的官方代码树；修正 AnyMatch 的 AUC@20° 数值归属，GeoWorldAD 已链接现有 StreamVGGT 谱系条目。抽查不等于逐式穷举，也不等于实验复现。Orbis 2 为部分训练公开，缺完整训练入口、DF 实现和 recipe；Genie Sim PanoWorld 未定位可确认的官方发布入口。其余代码、权重、数据和许可缺口保留在各篇复现判断中，不以仓库链接代替可复现性。
@@ -17,8 +23,8 @@
 - 对比维度按方向稳定复用（见各 comparisons 文件末尾"建议固定对比维度"）。
 - 谱系信息写两处：frontmatter 的 supersedes/builds_on + 正文「方法谱系」小节标准 markdown 链接。
 - 新增/改动论文后运行 `python3 scripts/build_indices.py` 重建索引。
-- **分析新论文必做横向对比判断**（paper-read SOP 步骤 7）：查同方向相似论文，决定纳入现有对比 / 新建对比 / 暂记待攒；正文「## 6.」不留空。
-- **分析新论文必挂前置知识**（paper-read SOP 步骤 4b）：frontmatter 填 `prerequisites: [doc#anchor]`，正文「## 前置知识」每条说明「这篇哪里用到它」。可选锚点见 `indices/prerequisites.md`；`build_indices.py` 校验锚点，**引用错误 exit 1**。
+- **分析新论文必做横向对比判断**（paper-analysis SOP）：查同方向相似论文，决定纳入现有对比 / 新建对比 / 暂记待攒；正文「## 6.」不留空。
+- **分析新论文必挂前置知识**（paper-analysis SOP）：frontmatter 填 `prerequisites: [doc#anchor]`，正文「## 前置知识」每条说明「这篇哪里用到它」。可选锚点见 `indices/prerequisites.md`；`build_indices.py` 校验锚点，**引用错误 exit 1**。
 
 ## 方向判断在哪里（2026-08-04 迁出）
 
@@ -90,8 +96,8 @@
 
 ## 未完成意图
 - [ ] **NVIDIA Alpamayo 效果评估**（用户 2026-11-30 指定为后续任务，尚未开始深析/实测）：入口为 [官方开发者中心](https://github.com/NVlabs/alpamayo-recipes) 与 [原始模型仓库](https://github.com/NVlabs/alpamayo)。本次核对官方 README，开发者中心已列出 Alpamayo 2 Super 与 2 Edge，原始仓库提示后续开发迁往新版本；正式执行时重新确认具体版本，不混用 R1/1、1.5、2 的成绩。重点评估推理对轨迹规划的真实收益、开环与闭环指标、长尾场景、延迟/显存，以及代码、权重、训练数据和许可；与本库驾驶世界模型按可比协议对照。
-- [ ] **Pi4（π⁴）效果评估**（用户 2026-11-30 指定为后续任务，尚未开始深析/实测）：保留用户提供的 [yyfz/Pi4](https://github.com/yyfz/Pi4)，标题为 *A Foundation Model for 4D Scene Geometry and Motion*。重点核对几何重建与运动/跟踪的联合效果、动态场景一致性、度量尺度、长序列泛化、速度与显存，并与 Pi3、VGGT 等区分同协议结果和跨论文自报；同时核验训练实现、权重及代码/模型许可。
-  - 两项后续均沿用 `deep-analysis` 与 `paper-compare`，按 `open-source-tracking` 的检查口径区分发布范围；需要实测时再明确数据、硬件与复现步骤。此次仅登记待办并核对入口，没有启动模型评估，也未推进常规前沿扫描窗口。
+- [ ] **Pi4（π⁴）本地效果验证**（2026-12-08 文献／静态源码分析及独立复核已完成，GPU 实测未做）：[分析](papers/3d-reconstruction/2026-pi4.md)、[来源与独立复核](reports/2026-12-08-pi4-source-check.md) 和既有比较已接入。后续在相同输入／对齐协议下验证几何与运动联合效果、动态场景一致性、原生度量尺度、长序列泛化及速度显存，区分作者报告与本地测量；完整训练实现、scorer／split／方差、权重实际加载和训练数据许可仍有缺口。
+  - 两项后续沿用 `deep-analysis` 与 `paper-compare`，按 `open-source-tracking` 的口径区分发布范围；实测前明确数据、硬件与复现步骤。Alpamayo 仍为入口登记，Pi4 已完成文献／源码分析，两者均未启动本地模型评估；未推进常规前沿扫描窗口。
 - 复现 planned 列表见 indices/directions.md 各方向「复现状态」。
 
 ## 跟踪基础设施（2026-07-23 新增）
@@ -106,7 +112,7 @@
   - **重审记录 2026-07-27**（4 篇未开源，状态**均未变化**）：MoGe-3 → `microsoft/MoGe` README 仍写 `moge-3-vitg/vitl (coming soon)`，仓库最后推送 2026-07-21；MAGiSt3R → 项目页仍只有 "Code (coming soon)"，无仓库；D4RT → 项目页与 arXiv 均无仓库入口（页面上唯一 GitHub 链接是第三方 splat viewer，非官方实现）；Reloc-VGGT → 仓库是**空壳**（仅 12 字节 README「# Reloc-VGGT」，无任何代码文件，最后推送 2025-12-25）。四篇均已回填 `oss_last_checked: 2026-07-27`。
   - **核实手法**：`curl -sS https://api.github.com/repos/<owner>/<repo>/contents` 列文件树最直接（能识破只有 README 的空壳仓库，WebFetch 看渲染页容易被 star 数和项目页排版误导）；配合 `/repos/<r>` 的 `pushed_at` 判断是否还在维护。
 - **前沿跟踪**：skill `frontier-tracking` + `scripts/frontier_scan.py`。search-history 差分：已见 id = 历史扫描记录 ∪ 已入库论文 frontmatter 的 arxiv；`diff` 只回没见过的，`record` 登记本次扫描窗口。状态存 `indices/frontier-scans/history.jsonl`。首扫用长窗、复扫从上次窗口末尾续，起点见 `indices/frontier-scans/README.md`。
-- **深度分析**：skill `deep-analysis` 沉淀了本仓多次用过的 workflow SOP（`.superpowers/create-papers.js` 新建 / `deepen-papers.js` 加深，pipeline 起草→核查，效率 high）。注意 verify agent 可能直接落盘文件而非返回完整 markdown——收尾要核实 `papers/` 下文件实际存在与完整性。
+- **论文分析**：skill `paper-analysis` 沉淀了本仓多次用过的 workflow SOP（`.superpowers/create-papers.js` 新建 / `deepen-papers.js` 加深，pipeline 起草→核查，效率 high）。注意 verify agent 可能直接落盘文件而非返回完整 markdown——收尾要核实 `papers/` 下文件实际存在与完整性。
   - **⚠️ 已知失效模式（2026-07-27，D4RT）**：`create-papers.js` 的 verify 阶段把完整 markdown 塞进 prompt 并要求逐字返回，论文一大就**必然 stall**——D4RT 那次 6 次重试全部 `no progress for 180s`，烧掉 375k tokens / 223 tool uses / ~9080s，`result: []`，磁盘零产出。**不要重试同一路径**。可行替代：单个 `executor` agent + 明确约束「不要把完整 markdown 作为返回值，直接 Write 到磁盘，只返回 ≤500 字报告」——D4RT 用这条路径一次成功（240 行，质量达标）。已写入 deep-analysis skill。
 
 ## 前置知识层（2026-07-31 新增）
@@ -116,7 +122,7 @@
 - **三层分工**（规范写在 CONTRIBUTING「learning/ 的三层分工」）：`learning/<direction>.md` 学习路线 / `learning/<direction>-prerequisites.md` **只做编排** / `learning/basics-<topic>.md` **概念正文唯一事实源**。basics 不挂在任何 `papers/` 方向下——「基础方向」（SLAM 基础、深度学习原理、LLM）**不建 papers/ 目录**，只作为 basics 文档的 topic 存在，否则会造出一堆永远没论文的空目录。
 - **现有三篇**：`basics-3d-geometry`（相机模型/对极/三角化/点图/尺度不确定性/BA，6 锚点）、`basics-deep-learning`（attention/ViT/训练范式，3 锚点）、`basics-llm`（scaling law 五条轴/zero-few-shot，2 锚点）。
 - **机制**：basics 小节标题后接 `<a id="kebab-case"></a>`；论文 frontmatter `prerequisites: [basics-3d-geometry#point-map]`；`scripts/lib_basics.py` 扫锚点 + 校验引用 + 聚合反向索引，`build_indices.py` 生成 `indices/prerequisites.md` 并在引用错误时 **exit 1**（三种错：格式错 / 文档不存在 / 锚点不存在）。
-- **已回填 5 篇**（DUSt3R 8 条、VGGT 6、COLMAP 5、RoMa 5、NeRF 2）。剩余 44 篇未挂——**这不是欠账**，按 paper-read SOP 步骤 4b 在下次碰到该论文时补即可，不必专门跑一轮全量回填。
+- **已回填 5 篇**（DUSt3R 8 条、VGGT 6、COLMAP 5、RoMa 5、NeRF 2）。剩余 44 篇未挂——**这不是欠账**，按 paper-analysis SOP 的前置知识步骤在下次碰到该论文时补即可，不必专门跑一轮全量回填。
 - **落盘触发是手动的**：skill `concept-note`，用户喊「记下来」/「落盘」/`/concept-note` 才写。有意不做 Stop hook 自动触发（闲聊轮次也会触发，噪音大）。
 - **改锚点名前必须** `rg 'basics-xxx#old-anchor' papers/`——锚点是论文引用的契约，改名会打断引用（好在 build 会 exit 1 报出来）。
 - **basics vs 方向学习路线的判断**：会被 ≥2 方向复用、或属于成片基础领域的概念进 basics；只服务单一方向的窄概念写进该方向学习路线。单个孤立概念不新建文件，先塞进最近的那个，攒够 3 节再拆。

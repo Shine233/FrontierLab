@@ -4,6 +4,7 @@ import sys
 import threading
 import urllib.error
 import urllib.request
+from urllib.parse import quote
 from pathlib import Path
 
 import pytest
@@ -70,6 +71,7 @@ def test_security_boundary_and_persistent_import(server):
     assert code == 200, raw
     imported = json.loads(raw)
     assert imported["scope"] == "inbox"
+    assert imported["metadata"]["source_type"] == "text"
     assert json.loads(request(server, "/api/search?q=BA&scope=inbox")[1])["total"] == 1
     assert json.loads(request(server, "/api/search?q=BA&scope=formal")[1])["total"] == 1
     assert request(server, "/api/bootstrap", headers={"Host": "evil.example"})[0] == 403
@@ -78,6 +80,39 @@ def test_security_boundary_and_persistent_import(server):
         assert request(server, path)[0] in (400, 404)
     code, raw, _ = request(server, "/api/file?id=" + imported["id"])
     assert code == 200 and "束调整" in raw.decode()
+
+
+def test_import_api_accepts_explicit_resource_source_type(server):
+    token = json.loads(request(server, "/api/bootstrap")[1])["csrf_token"]
+    headers = {"X-FrontierLab-Token": token}
+    code, raw, _ = request(server, "/api/import/text", {
+        "title": "公众号文章", "text": "正文", "kind": "note",
+        "source_type": "wechat-article", "source_url": "https://example.org/article",
+    }, headers)
+    assert code == 200, raw
+    item = json.loads(raw)
+    assert item["metadata"]["source_type"] == "wechat-article"
+    assert item["metadata"]["source_url"] == "https://example.org/article"
+
+
+@pytest.mark.parametrize("optional_prompt", [{}, {"prompt": ""}, {"prompt": " \n "}])
+def test_skill_task_api_accepts_missing_or_blank_prompt(server, optional_prompt):
+    skill = server.root / "skills/paper-read/SKILL.md"
+    skill.parent.mkdir(parents=True)
+    skill.write_text("# Paper reading")
+    token = json.loads(request(server, "/api/bootstrap")[1])["csrf_token"]
+    headers = {"X-FrontierLab-Token": token}
+    code, raw, _ = request(server, "/api/tasks", {
+        "template": "paper-read", "title": "MAGiSt3R", **optional_prompt,
+    }, headers)
+    assert code == 200, raw
+    task = json.loads(raw)
+    assert task["status"] == "queued" and not task["attempts"]
+    assert "paper-read" in task["prompt"] and "MAGiSt3R" in task["prompt"]
+    for invalid in (None, 42, [], {}):
+        code, raw, _ = request(server, "/api/tasks", {"template": "paper-read", "prompt": invalid}, headers)
+        assert code == 400 and "error" in json.loads(raw)
+    assert len(server.agents.list_tasks()) == 1
 
 
 def test_bad_requests_stay_json_and_do_not_spawn(server):
@@ -91,6 +126,76 @@ def test_bad_requests_stay_json_and_do_not_spawn(server):
         assert code in (400, 404, 409, 422), (path, code, raw)
         assert "error" in json.loads(raw)
     assert request(server, "/api/review/commit", {}, headers)[0] == 409
+
+
+def test_research_clue_edit_archive_and_explicit_task_api(server):
+    token = json.loads(request(server, "/api/bootstrap")[1])["csrf_token"]
+    headers = {"X-FrontierLab-Token": token}
+    captured = json.loads(request(server, "/api/research/capture", {
+        "url": "https://example.org/method", "title": "方法", "note": "核对速度"}, headers)[1])
+    records = json.loads(request(server, "/api/research/clues?include_archived=1")[1])
+    clue = records[0]
+    original = server.library.original_path(captured["id"]).read_bytes()
+    assert request(server, "/api/research/update", {"id": clue["id"], "expected_revision": clue["research_revision"], "note": "修改"})[0] == 403
+    changed = json.loads(request(server, "/api/research/update", {
+        "id": clue["id"], "expected_revision": clue["research_revision"],
+        "title": "几何新方法", "note": "新增检索备注"}, headers)[1])
+    assert request(server, "/api/research/update", {
+        "id": clue["id"], "expected_revision": clue["research_revision"], "note": "过期修改"}, headers)[0] == 409
+    search_url = "/api/search?q=" + quote("新增检索备注") + "&scope=inbox"
+    assert json.loads(request(server, search_url)[1])["total"] == 1
+    assert server.library.original_path(captured["id"]).read_bytes() == original
+    archived = json.loads(request(server, "/api/research/update", {
+        "id": clue["id"], "expected_revision": changed["research_revision"], "archived": True}, headers)[1])
+    assert json.loads(request(server, "/api/research/clues")[1]) == []
+    assert json.loads(request(server, search_url)[1])["total"] == 0
+    restored = json.loads(request(server, "/api/research/update", {
+        "id": clue["id"], "expected_revision": archived["research_revision"], "archived": False}, headers)[1])
+    assert server.agents.list_tasks() == []
+    body = {"id": clue["id"], "expected_revision": restored["research_revision"], "template": "analysis", "prompt": "核对一手来源"}
+    code, raw, _ = request(server, "/api/research/analyze", body, headers)
+    assert code == 200, raw
+    assert len(server.agents.list_tasks()) == 1
+    assert request(server, "/api/research/analyze", body, headers)[0] == 200
+    assert len(server.agents.list_tasks()) == 1
+    linked = json.loads(request(server, "/api/research/clues")[1])[0]
+    assert linked["research_state"] == "queued"
+    task = server.agents.task(linked["research_task_id"])
+    assert "新增检索备注" in json.dumps(task["inputs"], ensure_ascii=False)
+
+
+def test_taxonomy_draft_and_selected_review_api(server):
+    bootstrap = json.loads(request(server, "/api/bootstrap")[1])
+    headers = {"X-FrontierLab-Token": bootstrap["csrf_token"]}
+    original = (server.root / "learning/basics-geometry.md").read_bytes()
+    data = json.loads(request(server, "/api/taxonomy")[1])
+    catalog = {"directions": [{"id": "geometry", "name": "几何", "aliases": ["Geometry"]}],
+               "topics": [{"id": "bundle-adjustment", "name": "束调整", "aliases": ["BA"], "direction_ids": ["geometry"]}]}
+    body = {"catalog": catalog, "expected_revision": data["revision"]}
+    assert request(server, "/api/taxonomy/draft", body)[0] == 403
+    code, raw, _ = request(server, "/api/taxonomy/draft", body, headers)
+    assert code == 200, raw
+    data = json.loads(raw)
+    assert request(server, "/api/taxonomy/draft", body, headers)[0] == 409
+    assert not (server.root / "knowledge/taxonomy.yaml").exists()
+    assert (server.root / "learning/basics-geometry.md").read_bytes() == original
+    asset = next(item for item in bootstrap["assets"] if item["path"] == "learning/basics-geometry.md")
+    assignment = {"asset_id": asset["id"], "direction_ids": ["geometry"], "topic_ids": ["bundle-adjustment"], "concept_ids": []}
+    code, raw, _ = request(server, "/api/taxonomy/review", {
+        "assignments": [assignment], "expected_revision": data["revision"], "include_catalog": True}, headers)
+    assert code == 200, raw
+    task = json.loads(raw)
+    revision = task["revisions"][-1]
+    assert len(revision["items"]) == 2
+    assert (server.root / "learning/basics-geometry.md").read_bytes() == original
+    ids = [item["id"] for item in revision["items"]]
+    code, raw, _ = request(server, "/api/review/apply", {
+        "task_id": task["id"], "revision": revision["number"], "selected": ids, "operation_id": "taxonomy-api-test"}, headers)
+    assert code == 200, raw
+    assert (server.root / "knowledge/taxonomy.yaml").exists()
+    assert "direction_ids:" in (server.root / "learning/basics-geometry.md").read_text()
+    assert json.loads(request(server, "/api/search?scope=formal&topic=BA")[1])["total"] >= 1
+    assert not (server.root / ".git/index").exists()
 
 
 def test_research_capture_validation(server):

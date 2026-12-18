@@ -267,6 +267,18 @@ def test_trigram_index_and_short_query_fallback(tmp_path):
     assert library.search('adjustment', scope='inbox')['total'] == 1
 
 
+def test_imports_preserve_resource_source_type_separately_from_semantic_kind(tmp_path):
+    library = KnowledgeLibrary(tmp_path, tmp_path / '.frontierlab')
+    article = library.import_text('公众号文章', '正文', kind='note', source_url='https://example.org/a', source_type='wechat-article')
+    markdown = library.import_file('notes.md', b'# Notes', kind='note', source_url='https://example.org/m', source_type='markdown')
+    webpage = library.import_text('网页快照', '<h1>正文</h1>', kind='note', source_url='https://example.org/w', source_type='webpage')
+    assert article['kind'] == markdown['kind'] == webpage['kind'] == 'note'
+    assert article['metadata']['source_type'] == 'wechat-article'
+    assert markdown['metadata']['source_type'] == 'markdown'
+    assert webpage['metadata']['source_type'] == 'webpage'
+    assert markdown['metadata']['source_url'] == 'https://example.org/m'
+
+
 def test_configured_concept_alias_and_project_symlink_exclusion(tmp_path):
     write(tmp_path, 'knowledge/concepts.yaml', 'concepts:\n  - name: 图优化\n    aliases: [graph optimization]\n')
     library = KnowledgeLibrary(tmp_path, tmp_path / '.frontierlab')

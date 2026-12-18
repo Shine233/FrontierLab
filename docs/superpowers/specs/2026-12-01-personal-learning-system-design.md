@@ -245,7 +245,9 @@ flowchart TD
 | 页面动作 | 现有 skill | 表单 / 候选输出 |
 |---|---|---|
 | 前沿巡检 | frontier-tracking | 方向、日期窗、渠道/预算 → 核实来源、差分线索与分级建议 |
-| 深读论文 | paper-read / deep-analysis | 论文/输入、深度 → 分析文稿、关系与证据 |
+| 论文分析 | paper-analysis | 论文/输入、深度 → 分析文稿、关系与证据；统一论文阅读与深度分析 |
+| 资料学习与整理 | material-learning | 公众号文章、网页、PPT、Markdown、PDF、图片、文本或项目资料 → 事实、分类、知识关联候选 |
+| 课程构建 | course-builder | 已审查知识点、论文、资料和实践记录 → 学习路线、章节或 PPT 候选 |
 | 横向比较 | paper-compare | 选中方法、比较问题/协议 → 对比报告 |
 | 核查开源变化 | open-source-tracking | 条目范围、陈旧阈值 → 发布范围、日期、拟改字段 |
 | 沉淀概念 | concept-note | 选中概念建议、目标已有文档 → 符合规范的候选小节 |

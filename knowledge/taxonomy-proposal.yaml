@@ -1,0 +1,48 @@
+# 未确认草案：方向、主题名称及归属均需要人工审查。
+# 代表资料及证据见 docs/superpowers/specs/2026-12-08-taxonomy-proposal.md。
+# 本文件只有词表；不预置全库归类，也不声明已批准。
+directions:
+  - id: 3d-reconstruction
+    name: 三维重建
+    aliases: [3D Reconstruction, 3D 重建]
+  - id: world-models
+    name: 世界模型
+    aliases: [World Models, World Model]
+  - id: image-matching
+    name: 图像匹配
+    aliases: [Image Matching, Feature Matching]
+  - id: vision-foundation-models
+    name: 视觉基础模型
+    aliases: [Vision Foundation Models, Visual Foundation Models]
+  - id: visual-localization
+    name: 视觉重定位
+    aliases: [Visual Localization, Visual Relocalization]
+topics:
+  - id: feedforward-reconstruction
+    name: 前馈三维重建
+    aliases: [Feed-forward 3D Reconstruction, Feedforward Reconstruction]
+    direction_ids: [3d-reconstruction]
+  - id: streaming-reconstruction
+    name: 流式三维重建
+    aliases: [Streaming 3D Reconstruction, Streaming Reconstruction]
+    direction_ids: [3d-reconstruction]
+  - id: local-feature-matching
+    name: 局部特征匹配
+    aliases: [Local Feature Matching]
+    direction_ids: [image-matching, visual-localization, 3d-reconstruction]
+  - id: visual-self-supervision
+    name: 视觉自监督学习
+    aliases: [Visual Self-supervised Learning]
+    direction_ids: [vision-foundation-models]
+  - id: relative-pose-regression
+    name: 相对位姿回归
+    aliases: [Relative Camera Pose Regression, Relative Pose Regression]
+    direction_ids: [visual-localization, 3d-reconstruction]
+  - id: driving-world-models
+    name: 自动驾驶世界模型
+    aliases: [Driving World Model, Driving World Models]
+    direction_ids: [world-models]
+  - id: bundle-adjustment
+    name: Bundle Adjustment
+    aliases: [束调整, BA]
+    direction_ids: [3d-reconstruction, image-matching, visual-localization]

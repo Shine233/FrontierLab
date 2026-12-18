@@ -16,13 +16,15 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 import yaml
 
-from workspace_agents import AgentManager
+from workspace_agents import AgentManager, COMPATIBILITY_TEMPLATES, SKILLS
 from workspace_backup import create_backup
 from workspace_common import WorkspaceError, digest, safe_path
 from workspace_codex import model_catalog
 from workspace_library import KnowledgeLibrary
 from workspace_publish import Publisher
 from workspace_reading import ReadingStore
+from workspace_research import ResearchInbox
+from workspace_taxonomy import TaxonomyStore
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_BODY = 29 * 1024 * 1024
@@ -30,6 +32,7 @@ STATIC = {
     "/": ("web/index.html", "text/html; charset=utf-8"),
     "/index.html": ("web/index.html", "text/html; charset=utf-8"),
     "/app.js": ("web/app.js", "text/javascript; charset=utf-8"),
+    "/organize.js": ("web/organize.js", "text/javascript; charset=utf-8"),
     "/style.css": ("web/style.css", "text/css; charset=utf-8"),
     "/reader.js": ("web/reader.js", "text/javascript; charset=utf-8"),
     "/reader.css": ("web/reader.css", "text/css; charset=utf-8"),
@@ -78,6 +81,8 @@ class WorkspaceServer(ThreadingHTTPServer):
         self.library.reindex()
         self.reading = ReadingStore(self.root, self.state_dir, self.library)
         self.agents = AgentManager(self.root, self.state_dir)
+        self.research = ResearchInbox(self.library, self.agents)
+        self.taxonomy = TaxonomyStore(self.library, self.agents)
         self.import_lock = threading.RLock()
         self.backups = {}
         super().__init__(address, WorkspaceHandler)
@@ -100,12 +105,19 @@ class WorkspaceServer(ThreadingHTTPServer):
 
     def skills(self):
         result = []
-        for path in sorted((self.root / "skills").glob("*/SKILL.md")):
+        legacy_for = {target: legacy for legacy, target in COMPATIBILITY_TEMPLATES.items()}
+        for skill_id in SKILLS:
+            path = self.root / "skills" / skill_id / "SKILL.md"
+            if not path.is_file():
+                legacy = legacy_for.get(skill_id)
+                path = self.root / "skills" / legacy / "SKILL.md" if legacy else path
+            if not path.is_file() or path.is_symlink():
+                continue
             text = path.read_text(encoding="utf-8")
             metadata = {}
             if text.startswith("---\n"):
                 metadata = yaml.safe_load(text.split("---", 2)[1]) or {}
-            result.append({"id": path.parent.name, "name": metadata.get("name", path.parent.name),
+            result.append({"id": skill_id, "name": metadata.get("name", skill_id),
                            "description": metadata.get("description", ""), "hash": digest(text)})
         return result
 
@@ -123,6 +135,7 @@ class WorkspaceServer(ThreadingHTTPServer):
                 "capabilities": self.library.capabilities(), "goals": self.library.goals(),
                 "settings": self.agents.settings(), "model_catalog": model_catalog(),
                 "research_backlog": self.library.research_backlog(snapshot),
+                "taxonomy": self.taxonomy.snapshot(),
                 "skills": self.skills(), "tasks": tasks,
                 "notifications": self.agents.notifications(), "git": self.git_status(),
                 "recovery_warning": self.recovery_warning, "publication_conflicts": self.publisher.conflicts(),
@@ -254,8 +267,14 @@ class WorkspaceHandler(BaseHTTPRequestHandler):
             return app.bootstrap()
         if path == "/api/search":
             return app.library.search(**{key: query.get(key, "") for key in
-                                        ("q", "kind", "direction", "industry", "concept", "learning_state")},
+                                        ("q", "kind", "direction", "topic", "industry", "concept", "learning_state")},
                                       scope=query.get("scope", "formal"))
+        if path == "/api/research/clues":
+            return app.research.list_clues(include_archived=query.get("include_archived") == "1")
+        if path == "/api/taxonomy":
+            return app.taxonomy.snapshot()
+        if path == "/api/taxonomy/suggestions":
+            return app.taxonomy.suggestions(query.get("id") or None)
         if path == "/api/asset":
             return app.library.asset(required(query, "id"))
         if path == '/api/reading/document':
@@ -321,7 +340,7 @@ class WorkspaceHandler(BaseHTTPRequestHandler):
     def after_import(self, result):
         app = self.server
         if app.agents.settings().get("auto_analyze") and not result.get("duplicate") and result.get("markdown"):
-            result["task"] = app.agents.create_task("analysis", "分析所选资料，提出分类、关联知识点和后续行动；不要执行建议中的实验。", [result], result["title"])
+            result["task"] = app.agents.create_task("material-learning", "分析所选资料，提出分类、关联知识点和后续行动；不要执行建议中的实验。", [result], result["title"])
         return result
 
     def post(self, path, data):
@@ -355,7 +374,7 @@ class WorkspaceHandler(BaseHTTPRequestHandler):
                 # Context used for local quote relocation is not selected model input.
                 locator = {key: anchor[key] for key in ('type', 'source_hash', 'attachment_id', 'heading', 'page_index') if key in anchor}
                 selected['metadata'] = {'selection_only': True, 'anchor': locator, 'source_title': asset.get('title', '')}
-                return app.agents.create_task('analysis', prompt + '\n仅根据选定内容回答；证据不足时说明缺口。建议进入候选，不修改原文。', [selected], '阅读：' + str(asset.get('title', ''))[:160])
+                return app.agents.create_task('material-learning', prompt + '\n仅根据选定内容回答；证据不足时说明缺口。建议进入候选，不修改原文。', [selected], '阅读：' + str(asset.get('title', ''))[:160])
         if path == "/api/research/capture":
             url = required(data, "url").strip()
             title, note = data.get("title", ""), data.get("note", "")
@@ -372,11 +391,32 @@ class WorkspaceHandler(BaseHTTPRequestHandler):
             text = f"# {title}\n\n研究线索，尚未分析；只保存链接与备注，未抓取原文。\n\n来源：{url}\n\n关注问题：{note.strip() or '待补充'}\n"
             # Capture deliberately bypasses automatic import analysis.
             with app.import_lock:
-                return app.library.import_text(title, text, "research_clue", url)
+                return app.library.import_text(title, text, "research_clue", url, "webpage")
+        if path == "/api/research/update":
+            changes = {key: data[key] for key in ("title", "note", "archived") if key in data}
+            with app.import_lock:
+                result = app.research.update(required(data, "id"), data.get("expected_revision"), **changes)
+                app.library.reindex()
+                return result
+        if path == "/api/research/analyze":
+            with app.import_lock:
+                result = app.research.analyze(required(data, "id"), data.get("expected_revision"),
+                                              data.get("template", "paper-analysis"), data.get("prompt", ""))
+                app.library.reindex()
+                return result
+        if path == "/api/research/link":
+            with app.import_lock:
+                return app.research.link_task(required(data, "id"), data.get("expected_revision"), required(data, "task_id"))
+        if path == "/api/taxonomy/draft":
+            return app.taxonomy.save_draft(data.get("catalog"), data.get("expected_revision"))
+        if path == "/api/taxonomy/review":
+            return app.taxonomy.create_review(data.get("assignments", []), data.get("expected_revision"),
+                                              include_catalog=data.get("include_catalog", True))
         if path == "/api/import/text":
             with app.import_lock:
                 return self.after_import(app.library.import_text(required(data, "title"), required(data, "text"),
-                                                                data.get("kind", "note"), data.get("source_url", "")))
+                                                                data.get("kind", "note"), data.get("source_url", ""),
+                                                                data.get("source_type", "text")))
         if path == "/api/import/file":
             name = required(data, "name")
             if Path(name).name != name or "\\" in name:
@@ -385,7 +425,8 @@ class WorkspaceHandler(BaseHTTPRequestHandler):
             if len(raw) > 20 * 1024 * 1024:
                 raise WorkspaceError("单文件上限 20MB", 413)
             with app.import_lock:
-                return self.after_import(app.library.import_file(name, raw, data.get("kind", "note")))
+                return self.after_import(app.library.import_file(name, raw, data.get("kind", "note"),
+                                                                 data.get("source_url", ""), data.get("source_type", "")))
         if path == "/api/import/project/preview":
             return app.library.preview_project(required(data, "path"), data.get("files", []))
         if path == "/api/import/project":
@@ -445,7 +486,7 @@ class WorkspaceHandler(BaseHTTPRequestHandler):
             if not isinstance(ids, list) or len(ids) > 20:
                 raise WorkspaceError("最多明确选择 20 份资料")
             inputs = [app.library.asset(identifier) for identifier in ids]
-            return app.agents.create_task(required(data, "template"), required(data, "prompt"), inputs, data.get("title", ""), data.get("context_task_ids", []))
+            return app.agents.create_task(required(data, "template"), data.get("prompt", ""), inputs, data.get("title", ""), data.get("context_task_ids", []))
         if path == "/api/tasks/chat":
             return app.agents.chat(required(data, "task_id"), required(data, "message"))
         if path == "/api/tasks/cancel":

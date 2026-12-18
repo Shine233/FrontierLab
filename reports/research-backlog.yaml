@@ -1,7 +1,7 @@
-updated_at: '2026-12-02'
+updated_at: '2026-12-08'
 notes:
   - 历史 Tier-2 清单共 33 篇，包含曾称“剩余 28 篇”的批次，已全部完成；不在此重复登记。
-  - analysis 表示缺少本仓一手分析，evaluation 表示已有外部入口但尚未做效果核验，gap 表示比较文档认为应补的承重节点，不等于新的前沿扫描结果。
+  - analysis 表示缺少本仓一手分析，evaluation 表示已有外部入口或本仓分析但尚未做本地效果核验，gap 表示比较文档认为应补的承重节点，不等于新的前沿扫描结果。
   - 开源状态复核、复现计划和 2026-07-31 之后的前沿续扫是独立工作流，不计入论文分析完成数。
 items:
   - id: alpamayo-effect
@@ -12,16 +12,16 @@ items:
     template: deep-analysis
     paper_ids: []
     paper_keys: []
-    source: {path: ROADMAP.md, line: 104}
+    source: {path: ROADMAP.md, line: 110}
   - id: pi4-effect
     title: Pi4（π⁴）效果评估
     kind: evaluation
     priority: P0
-    description: 核对 yyfz/Pi4 的几何与运动联合效果、动态场景一致性、度量尺度、长序列泛化、速度显存及开放范围。
+    description: '文献／静态源码分析及独立复核已完成，见 [Pi4 分析](papers/3d-reconstruction/2026-pi4.md)、[来源与独立复核](reports/2026-12-08-pi4-source-check.md)。本地 GPU 效果验证仍待办：同协议检查几何与运动联合效果、动态一致性、度量尺度、长序列、速度显存；完整训练实现、scorer／split／方差、权重加载及训练数据许可仍未验证。'
     template: deep-analysis
-    paper_ids: []
+    paper_ids: [2026-pi4]
     paper_keys: []
-    source: {path: ROADMAP.md, line: 105}
+    source: {path: ROADMAP.md, line: 112}
   - id: videomae-v2
     title: VideoMAE V2 一手分析
     kind: analysis

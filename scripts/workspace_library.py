@@ -18,10 +18,16 @@ from export_knowledge_preview import build_data, json_safe, read_markdown
 from frontier_scan import _entry_parts, _norm_id
 from lib_basics import ANCHOR_RE
 from workspace_common import WorkspaceError, atomic_write, connect, digest, now, safe_path
+from workspace_research import decorate_clues
+from workspace_taxonomy import read_approved_catalog
 
 
 LIMIT = 20 * 1024 * 1024
 TOTAL_LIMIT = 100 * 1024 * 1024
+SOURCE_TYPES = {
+    "wechat-article", "pptx", "markdown", "webpage", "pdf", "image",
+    "text", "project",
+}
 ALIASES = (("束调整", "bundle adjustment", "ba"),)
 PROJECT_EXTENSIONS = {".md", ".txt", ".rst", ".py", ".cpp", ".cc", ".c", ".h", ".hpp", ".js", ".ts", ".yaml", ".yml", ".json"}
 BLOCKED_PARTS = {".git", ".ssh", ".aws", ".config", "node_modules", "datasets", "dataset", "data", "weights", "checkpoints", "secrets", "credentials"}
@@ -202,6 +208,21 @@ class KnowledgeLibrary:
 
     def reindex(self):
         assets = self._formal(self._snapshot()) + self.list_imports()
+        catalog = read_approved_catalog(self.root) or {}
+        terms = {group: {term["id"]: term for term in catalog.get(group, [])}
+                 for group in ("directions", "topics")}
+        for item in assets:
+            metadata = item.get("metadata", {})
+            item["classification"] = {}
+            for group, field in (("directions", "direction_ids"), ("topics", "topic_ids")):
+                ids = metadata.get(field, [])
+                if not isinstance(ids, list):
+                    ids = []
+                approved = [terms[group][key] for key in ids if isinstance(key, str) and key in terms[group]]
+                item["classification"][group] = [term["name"] for term in approved]
+                item["classification"][group + "_search"] = [value for term in approved for value in
+                    [term["id"], term["name"], *term.get("aliases", [])]]
+            item["classification"]["state"] = "classified" if any(item["classification"][group] for group in ("directions", "topics")) else "unclassified"
         seen = {}
         for item in assets:
             identifier = item.get('id')
@@ -226,10 +247,11 @@ class KnowledgeLibrary:
             row = db.execute("SELECT data FROM assets WHERE id=?", (id,)).fetchone()
         if not row:
             raise WorkspaceError("资产不存在", 404)
-        return json.loads(row[0])
+        item = json.loads(row[0])
+        return decorate_clues(self.state_dir, [item], self.root)[0] if item.get("kind") == "research_clue" else item
 
-    def search(self, q='', scope='formal', kind='', direction='', industry='', concept='', learning_state=''):
-        for name, value in (("q", q), ("scope", scope), ("kind", kind), ("direction", direction), ("industry", industry), ("concept", concept), ("learning_state", learning_state)):
+    def search(self, q='', scope='formal', kind='', direction='', industry='', concept='', learning_state='', topic=''):
+        for name, value in (("q", q), ("scope", scope), ("kind", kind), ("direction", direction), ("topic", topic), ("industry", industry), ("concept", concept), ("learning_state", learning_state)):
             _input(value, name)
         if scope not in ('', 'all', 'formal', 'inbox'):
             raise WorkspaceError("搜索范围无效")
@@ -261,13 +283,22 @@ class KnowledgeLibrary:
         results, groups = [], {}
         for row in rows:
             item = json.loads(row[0])
+            if item.get("kind") == "research_clue":
+                item = decorate_clues(self.state_dir, [item], self.root)[0]
+                if item.get("research_archived"):
+                    continue
             metadata = item.get("metadata", {})
             if scope not in ('', 'all') and item.get("scope") != scope:
                 continue
             if kind and item.get("kind") != kind:
                 continue
-            if any(value and not _matches(json.dumps(metadata.get(key, metadata.get('concepts', '') if key == 'concept' else item.get(key, '')), ensure_ascii=False), value)
-                   for key, value in (("direction", direction), ("industry", industry), ("concept", concept), ("learning_state", learning_state))):
+            classification = item.get("classification", {})
+            def values(key):
+                base = metadata.get(key, metadata.get("concepts", metadata.get("concept_ids", "")) if key == "concept" else item.get(key, ""))
+                group = {"direction": "directions_search", "topic": "topics_search"}.get(key)
+                return [base, classification.get(group, [])] if group else base
+            if any(value and not _matches(json.dumps(values(key), ensure_ascii=False), value)
+                   for key, value in (("direction", direction), ("topic", topic), ("industry", industry), ("concept", concept), ("learning_state", learning_state))):
                 continue
             searchable = json.dumps(item, ensure_ascii=False)
             matched = next((term for term in terms if _matches(searchable, term)), None)
@@ -293,7 +324,7 @@ class KnowledgeLibrary:
         for path in sorted(self.imports_dir.glob("*/manifest.json")):
             if not path.is_symlink() and not path.parent.is_symlink():
                 result.append(json.loads(path.read_text(encoding="utf-8")))
-        return result
+        return decorate_clues(self.state_dir, result, self.root)
 
     def _save(self, title, data, kind, name, markdown, status, metadata):
         checksum = digest(data)
@@ -317,19 +348,28 @@ class KnowledgeLibrary:
                 db.execute("INSERT INTO asset_fts VALUES (?, ?)", (id, encoded))
         return item
 
-    def import_text(self, title, text, kind='note', source_url=''):
+    @staticmethod
+    def _source_type(value, default):
+        value = value or default
+        if not isinstance(value, str) or value not in SOURCE_TYPES:
+            raise WorkspaceError("资料来源类型无效")
+        return value
+
+    def import_text(self, title, text, kind='note', source_url='', source_type='text'):
         _input(title, '标题', required=True)
         _input(text, '正文', LIMIT)
         _input(kind, '类型', 100, required=True)
         _input(source_url, '来源', 4096)
+        source_type = self._source_type(source_type, 'text')
         data = text.encode('utf-8')
         if len(data) > LIMIT:
             raise WorkspaceError("文件超过 20 MB")
-        return self._save(title, data, kind, title + ".txt", text, "searchable", {"format": "text", "source_url": source_url})
+        return self._save(title, data, kind, title + ".txt", text, "searchable", {"format": "text", "source_url": source_url, "source_type": source_type})
 
-    def import_file(self, name, data, kind='note'):
+    def import_file(self, name, data, kind='note', source_url='', source_type=''):
         _input(name, '文件名', 255, required=True)
         _input(kind, '类型', 100, required=True)
+        _input(source_url, '来源', 4096)
         if not isinstance(name, str) or not name or Path(name).name != name or '\\' in name:
             raise WorkspaceError("文件名无效")
         if isinstance(data, str):
@@ -342,7 +382,14 @@ class KnowledgeLibrary:
         if not isinstance(data, bytes) or len(data) > LIMIT:
             raise WorkspaceError("文件无效或超过 20 MB")
         suffix = Path(name).suffix.lower()
-        metadata = {"format": suffix.lstrip('.')}
+        inferred_source_type = {
+            '.md': 'markdown', '.markdown': 'markdown', '.pdf': 'pdf',
+            '.pptx': 'pptx', '.png': 'image', '.jpg': 'image',
+            '.jpeg': 'image', '.webp': 'image', '.tif': 'image',
+            '.tiff': 'image',
+        }.get(suffix, 'text')
+        source_type = self._source_type(source_type, inferred_source_type)
+        metadata = {"format": suffix.lstrip('.'), "source_url": source_url, "source_type": source_type}
         status, text = "searchable", ""
         if suffix in {'.txt', '.md', '.markdown', '.rst'}:
             try:
@@ -521,7 +568,7 @@ class KnowledgeLibrary:
             sections.append((dict(path=item['path'], commit=preview['commit'], line_start=1, line_end=len(data.decode('utf-8').splitlines())), data.decode('utf-8')))
         text, locations = self._sections(sections)
         payload = json.dumps(dict(files=[{**entry, 'content': body} for entry, (_, body) in zip(preview['files'], sections)], commit=preview['commit']), ensure_ascii=False).encode('utf-8')
-        return self._save(Path(preview['path']).name, payload, 'project', 'project.json', text, 'searchable', {**preview, 'origin': origin, 'contribution': contribution, 'format': 'project', 'locations': locations})
+        return self._save(Path(preview['path']).name, payload, 'project', 'project.json', text, 'searchable', {**preview, 'origin': origin, 'contribution': contribution, 'format': 'project', 'source_type': 'project', 'locations': locations})
 
     def concepts(self):
         result = []

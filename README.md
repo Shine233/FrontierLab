@@ -1,6 +1,6 @@
 # FrontierLab
 
-前沿视觉论文的深度阅读、方法谱系与横向对比库。截至 **2026-11-30**，共 **112 篇**论文分析、**11 份**方法横向对比、**1 份**方向综述、**5 份**方向判断、**8 条**学习路线、**3 篇**跨方向基础文档。
+前沿视觉论文的深度阅读、方法谱系与横向对比库。截至 **2026-12-08**，共 **113 篇**论文分析、**11 份**方法横向对比、**1 份**方向综述、**5 份**方向判断、**8 条**学习路线、**3 篇**跨方向基础文档。
 
 写作与维护约定见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
@@ -9,6 +9,8 @@
 访问固定地址 `http://127.0.0.1:8766`，使用真实统一搜索、资料导入、Codex 任务/对话/通知及候选审查。本机已配置常驻服务，可用 `systemctl --user start frontierlab.service` 启动，后端更新后用 `systemctl --user restart frontierlab.service` 重启；前台调试入口仍为 `python3 scripts/serve_workspace.py --port 8766`，同端口只能启动一份。浏览器与服务不在同一台电脑时需 SSH 端口转发。现有知识文件保留，私有原件和运行数据存于 Git 忽略的 `.frontierlab/`。实现改动暂不提交，等待整体效果确认；网页 Git 提交入口同步禁用。[使用、边界与备份说明](docs/local-workspace.md)。
 
 研究待办可从首页进入探索页，清单指回原始记录；设置支持模型与推理强度选择，任务保留独立会话，跨任务可显式引用来源摘要。长期共享知识需经人工审查入库。
+
+“分类整理”支持编辑方向／主题草案、检查归类依据并选择资料进入审查；正式词表与资料标签在审查保存后生效。“研究线索”支持临时收藏、编辑备注、归档恢复和显式发起分析，并区分任务完成、待审查与已入库。
 
 当前实现按本地个人学习与能力系统接入资料、搜索及 Codex 候选审查，整体效果等待用户验收。见 [设计入口](DESIGN.md) · [完整方案 v2](docs/superpowers/specs/2026-12-01-personal-learning-system-design.md) · [本地优先路线图](ROADMAP.md) · [实施记录](docs/superpowers/plans/2026-12-01-personal-learning-implementation.md)。开源发版暂缓。
 
@@ -26,7 +28,7 @@
 
 | 方向 | 论文 | 从这里开始 |
 |---|---:|---|
-| **3D 重建** | 60 | [发展全景 2000→2026](comparisons/3d-reconstruction/development-survey.md) · [学习路线](learning/3d-reconstruction.md) |
+| **3D 重建** | 61 | [发展全景 2000→2026](comparisons/3d-reconstruction/development-survey.md) · [学习路线](learning/3d-reconstruction.md) |
 | **世界模型** | 20 | [驾驶世界模型目标对比](comparisons/world-models/driving-world-model-objectives.md) · [Robot WAM 对比](comparisons/world-models/robot-world-action-models.md) · [学习路线](learning/world-models.md) |
 | **图像匹配** | 11 | [方法横向对比](comparisons/image-matching/image-matching-methods.md) · [学习路线](learning/image-matching.md) |
 | **视觉基础模型** | 11 | [预训练范式对比](comparisons/vision-foundation-models/visual-pretraining-paradigms.md) · [学习路线](learning/vision-foundation-models.md) |
@@ -74,7 +76,7 @@ SIFT(2004) → COLMAP(2016) → NeRF(2020) → 3DGS(2023)
 
 | 主题 | 方法 |
 |---|---|
-| [Any-view 视觉几何基础模型](comparisons/3d-reconstruction/visual-geometry-foundation-models.md) | DA3 / VGGT-Ω / VGGT / Pi3 / MapAnything / LingBot-Map |
+| [Any-view 视觉几何基础模型](comparisons/3d-reconstruction/visual-geometry-foundation-models.md) | DA3 / VGGT-Ω / VGGT / Pi3 / Pi4 / MapAnything / LingBot-Map |
 | [Streaming 3D 重建](comparisons/3d-reconstruction/streaming-3d-reconstruction.md) | LingBot-Map / Stream3R / WinT3R / TTT3R / CUT3R / MAGiSt3R |
 | [场景表示范式](comparisons/3d-reconstruction/scene-representation-paradigms.md) | 经典几何 / 神经渲染 / 显式高斯 |
 | [3D 重建发展全景](comparisons/3d-reconstruction/development-survey.md) | 2000→2026 方向 survey |
@@ -90,10 +92,10 @@ SIFT(2004) → COLMAP(2016) → NeRF(2020) → 3DGS(2023)
 
 ## 想跑代码
 
-[indices/open-source.md](indices/open-source.md) 把 112 篇按代码发布情况分三档，含核实日期与仓库地址：
+[indices/open-source.md](indices/open-source.md) 把 113 篇按代码发布情况分三档，含核实日期与仓库地址：
 
 - **训练（含部分）开源** 57 篇 — 训练实现全部或部分公开；完整训练仍可能缺数据、配方或权重
-- **仅推理开源** 21 篇 — 代码公开但未公开本方法训练，或方法无需训练；权重需逐篇确认
+- **仅推理开源** 22 篇 — 代码公开但未公开本方法训练，或方法无需训练；权重需逐篇确认
 - **未开源** 34 篇 — 未按完整方法确认公开，含未定位实现、占位仓库或仅公开非核心部分
 
 这些档位表示代码发布范围，不等于复现实验已通过，也不保证代码、权重和数据具有相同许可。
@@ -102,7 +104,7 @@ SIFT(2004) → COLMAP(2016) → NeRF(2020) → 3DGS(2023)
 
 | 索引 | 内容 |
 |---|---|
-| [papers.md](indices/papers.md) | 112 篇总表：方向、方法族、状态、机构、一句话核心、仓库 |
+| [papers.md](indices/papers.md) | 113 篇总表：方向、方法族、状态、机构、一句话核心、仓库 |
 | [timeline.md](indices/timeline.md) | 按年份排列，★ 标记 landmark |
 | [directions.md](indices/directions.md) | 按方向标签分组 |
 | [methods.md](indices/methods.md) | 按方法族分组 |

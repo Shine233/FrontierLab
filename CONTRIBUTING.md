@@ -104,7 +104,7 @@ updated: 2026-07-28
 
 ## Codex 技能发现
 
-`.agents/skills` 链接到本仓库的 `skills/`，与 Claude 复用同一份 SOP。Codex 按 `SKILL.md` 的描述自动选择匹配技能，也可用 `$paper-read`、`$deep-analysis` 等显式调用。自动选择只响应当前任务，不会启动后台定时扫描；`concept-note` 仍仅在用户要求「记下来 / 落盘」时执行。
+`.agents/skills` 链接到本仓库的 `skills/`，与 Claude 复用同一份 SOP。当前公开入口是 8 个独立 skill：`paper-analysis`、`material-learning`、`course-builder`、`frontier-tracking`、`open-source-tracking`、`paper-compare`、`concept-note` 和 `repro-plan`。Codex 按 `SKILL.md` 的描述自动选择匹配技能，也可用这些 skill ID 显式调用。自动选择只响应当前任务，不会启动后台定时扫描；`concept-note` 仍仅在用户要求「记下来 / 落盘」时执行。旧的 `paper-read`、`deep-analysis` 等 ID 只在工作台任务兼容映射中保留，不再作为独立 skill 发现。
 
 批量深度分析采用 `KB-MEMORY.md` 最新决策：核实来源和骨架后，单篇代理逐节直接编辑文件，独立核查读取磁盘；不运行已知会停滞的 `.superpowers/create-papers.js` / `deepen-papers.js`。新增或修改技能可自动发现；若当前客户端未刷新，在下一轮或重启 Codex 后查看 `/skills`。
 

@@ -134,7 +134,7 @@ timeline
 ## 3. 已分析 vs 待补充 小结
 
 - **已独立分析（3d-recon 主目录，32 篇）：** 历史里程碑 SIFT(2004)、KinectFusion(2011)、COLMAP(2016)、NeRF(2020)、Instant-NGP(2022)、3DGS(2023) 已补齐；前馈谱系 DUSt3R(2023)→MASt3R(2024)→{Spann3R、Fast3R、MV-DUSt3R、MASt3R-SLAM、MUSt3R}→VGGT(2025)→{Depth Anything 3、MapAnything、CUT3R、OmniVGGT、HunyuanWorld-Mirror}→{VGGT-Ω、Pi3、LingBot-Map}(2026) 全部入库；动态/流式分支 MonST3R、MegaSaM、Stream3R、Wint3R、TTT3R 亦已补齐；2026-07 新增单目几何 MoGe-3（2D→3D 体素细化）、FoundationGeo（单目 metric 标定场）、多智能体 MAGiSt3R，以及 D4RT——它把"稠密逐帧输出"这条主线之外的另一个轴打开：编码一次得固定场景表示，之后任意时空查询独立解码，任务差异只体现在查询模式而非 decoder head。2026-07-29 补齐三个**谱系承重节点**：MoGe(2024，MoGe-3 线的根)、MUSt3R(2025，Spann3R/CUT3R/STream3R 这条 memory-based streaming 分支的技术源头)、MASt3R-SLAM(2024，前馈先验 + 显式 SLAM 后端这条路的代表)。
-- **本方向 survey 已全部落地为独立分析文件**，🟡/⬜ 清零。后续新论文按 paper-read SOP 增量补入并同步本表。
+- **本方向 survey 已全部落地为独立分析文件**，🟡/⬜ 清零。后续新论文按 paper-analysis SOP 增量补入并同步本表。
 - **2026-08-03 补入 12 篇**（综述/评测 2 篇 + 3D 主线 10 篇）：AMB3R、StreamVGGT、Dens3R、4D-LRM、E3D-Bench、前馈 3D 综述、R³、Trust3R、Glob3R、HD-VGGT、IGGT4D、VGGT-World。这批的横向结论已并入 [visual-geometry-foundation-models](visual-geometry-foundation-models.md)（§3.10 表示层 vs 优化层、§3.11 三个正交增量、§3.12 评测口径警告）、[streaming-3d-reconstruction](streaming-3d-reconstruction.md)（§4.6 StreamVGGT vs STream3R、§4.7 流式三个机制轴）与 [scene-representation-paradigms](scene-representation-paradigms.md)（§3.5 第四种范式）。
 
 ## 4. 与前馈 3D 综述（arXiv 2507.14501）的对照

@@ -27,9 +27,9 @@ description: 追踪已有方向的前沿新论文与版本更新（CVPR/ICCV bes
    - **核实 id 真伪**：`curl "http://export.arxiv.org/api/query?id_list=ID1,ID2,..."` 批量查，确认每个 id 存在且标题匹配。**记录假 id 会永久压制真论文**（差分把它当已见）。畸形 id（非 `\d{4}\.\d{4,5}`）剔除不记录。
 5. **价值判断**（对新条目，人工/agent 评估，不是照单全收）：
    - 是否本仓库已覆盖方向、是否 SOTA/best paper/被广泛引用、是否是已有方法的重要新代次、是否有开源。
-   - 分三级：**值得深度分析**（转 `deep-analysis`）/ **仅登记待观察**（记 KB-MEMORY，不建文件）/ **忽略**（增量小/偏题）。
+   - 分三级：**值得深度分析**（转 `paper-analysis`）/ **仅登记待观察**（记 KB-MEMORY，不建文件）/ **忽略**（增量小/偏题）。
 6. **记录本次扫描**：`python3 scripts/frontier_scan.py record --window <窗口> --note "<方向> <频率>扫" < candidates.tsv`（把这次看过的**全部**候选登记为已见，下次不再冒出来）。候选 TSV 带第 3 列方向即自动存入；单方向扫描也可用 `--direction <方向>` 给整批兜底。
-7. 值得分析的 → 交给 `deep-analysis` skill 逐篇产出；产出后其 frontmatter 的 `arxiv` 会自动进入「已见」。
+7. 值得分析的 → 交给 `paper-analysis` skill 逐篇产出；产出后其 frontmatter 的 `arxiv` 会自动进入「已见」。
 8. 更新 `KB-MEMORY.md`：本次新增了哪些、哪些登记待观察、下次续扫的起点窗口。
 
 ## 会议渠道硬要求
@@ -52,7 +52,7 @@ description: 追踪已有方向的前沿新论文与版本更新（CVPR/ICCV bes
 **非 arXiv-first 提醒**：SIGGRAPH、3DV、以及部分 ECCV accepted 论文在 arXiv 上排名很低或根本没传。这类只能靠读 accepted list 捞。
 
 ## 与其他 skill 的关系
-- 捞到值得分析的新论文 → `deep-analysis`（或单篇 `paper-read`）。
+- 捞到值得分析的新论文 → `paper-analysis`（或单篇 `paper-analysis`）。
 - 捞到已有方法的新版本、且旧版未开源/新版开源 → 顺带触发 `open-source-tracking` 重审。
 - 同方向新论文 ≥2 篇同主题 → 可能要 `paper-compare` 建/更对比。
 
@@ -60,7 +60,7 @@ description: 追踪已有方向的前沿新论文与版本更新（CVPR/ICCV bes
 - `frontier_scan.py diff` 的「已见」数与预期一致（已入库论文一定被过滤）。
 - 复扫时时间窗与上次衔接，无缝无重叠遗漏。
 - 每次扫描都 `record` 了（否则下次会重复冒出同批候选）。
-- 值得分析的条目已转 `deep-analysis` 或明确记入 KB-MEMORY 待观察。
+- 值得分析的条目已转 `paper-analysis` 或明确记入 KB-MEMORY 待观察。
 - **会议渠道逐个走过官方列表**（awards + oral + spotlight，含 SIGGRAPH/3DV），不是只搜了 arXiv。
 - **所有待 record 的 id 经 arXiv API 核实存在且标题匹配**，畸形/查不到的剔除不记录。
 - **谱系每条主线都查了原作者最新产出**，不只搜了方法名。

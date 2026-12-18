@@ -2,8 +2,8 @@
 
 ## Source of truth
 
-- Status: 已按用户要求实施首个本地版本，整体效果待验收；实现未提交。
-- Last refreshed: 2026-12-03。
+- Status: 首个本地版本已提交为 `66780c6`，整体效果待验收；本轮分类整理和线索闭环改动未提交。
+- Last refreshed: 2026-12-08。
 - Primary product surfaces: 本地个人学习工作台、统一检索、知识/能力详情、Codex 任务与对话、候选审查。
 - 产品/运行合同：[个人学习系统方案 v2](docs/superpowers/specs/2026-12-01-personal-learning-system-design.md)；实施优先级：[ROADMAP.md](ROADMAP.md)。
 - Evidence reviewed: [旧提案](docs/superpowers/specs/2026-11-30-frontierlab-workspace-design.md)、[原型](.planning/sketches/001-knowledge-workspace/README.md)、[主题](.planning/sketches/themes/default.css)、[导出器](scripts/export_knowledge_preview.py)、[预览服务](scripts/serve_preview.py)、[维护规范](CONTRIBUTING.md)及本机 Codex 0.172.0 帮助。
@@ -32,12 +32,13 @@
 
 ## Information architecture
 
-- 主导航：学习首页、知识库、知识点与能力、项目与实验、探索与行业、Agent 中心、收件与审查、设置。
+- 主导航：学习首页、阅读书桌、知识库与搜索、分类整理、知识点与能力、项目与实验、探索与行业、Agent 中心、收件与审查、设置。
 - 顶部：统一搜索、导入、持久通知入口、独立主题选择。
 - 保留论文谱系、同方向/跨方向对比、时间轴及真实 Git 历史，纳入探索/详情视图。
 - 详情层次：来源 → 正文 → 知识关联 → 实践证据 → 历史；右侧可打开绑定所选资料的对话。
 - 内容类型与文件格式分开；理论/行业是观察轴，不能与资产类型混用。
 - 比较按方向、主题和研究问题集合浏览，支持多方向关联与未归类状态；分类组织原则已获用户认可。方向对应研究领域，主题对应具体问题或路线，集合按问题组织方法与证据；具体词表与资料归属仍需整理，不要求兼容已有 `direction`。行业/应用场景和资料类型作为独立信息。
+- 分类整理已接入词表草案、带依据的逐篇建议、调整与选中审查；实际名称和归类等待人工确认。研究收件箱支持编辑、归档恢复及明确创建分析任务，任务完成、待审查与已保存产物分别显示。
 
 ## Design principles
 

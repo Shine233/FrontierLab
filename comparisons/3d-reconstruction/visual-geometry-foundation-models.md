@@ -2,10 +2,10 @@
 type: method-comparison
 title: "Any-view Visual Geometry Foundation Models"
 direction: [3d-reconstruction, dense-vision, robotics-autonomous-driving]
-methods: [Depth-Anything-3, VGGT-Omega, VGGT, Pi3, MapAnything, LingBot-Map, Depth-Anything-2, DUSt3R, MASt3R, CUT3R, MoGe, MoGe-3, FoundationGeo, D4RT, R3, AMB3R, Glob3R, Dens3R, HD-VGGT, Trust3R, OmniX, VidMap, VIDAR, LRFM, MoGe-2]
+methods: [Depth-Anything-3, VGGT-Omega, VGGT, Pi3, Pi4, MapAnything, LingBot-Map, Depth-Anything-2, DUSt3R, MASt3R, CUT3R, MoGe, MoGe-3, FoundationGeo, D4RT, R3, AMB3R, Glob3R, Dens3R, HD-VGGT, Trust3R, OmniX, VidMap, VIDAR, LRFM, MoGe-2]
 status: initial-completed
 confidence: medium
-updated: '2026-11-30'
+updated: '2026-12-08'
 ---
 
 # Any-view Visual Geometry Foundation Models 横向对比
@@ -359,6 +359,25 @@ LRFM 的几何证据也值得记，因为**它是在用更少相机信息的前�
 
 **VGGT-World 开源现状（与骨架初判相反）**：论文正文/脚注/摘要页均无代码链接，但 GitHub 搜索定位到官方仓库 `SimonSun0810/VGGT-World`（创建于论文提交同日，README 作者与 BibTeX 吻合），含完整两阶段 `training_fm/`、4 个 yaml、`eval/` 4 个脚本、`demo/`、核心 `vggt/models/fm.py` 与 OneDrive 权重。但**两处硬缺口**：yaml 引用的 `data` 包（`data.datasets.kitti`、`data.dynamic_dataloader`）在仓库中不存在（已 404 核实，上游 vggt 也没有 KITTI/Cityscapes loader）→ **训练开箱不可跑**；TartanAir 实验无 eval 脚本。许可证是 Meta 的 VGGT License（非 OSI，"Research Materials" + Acceptable Use Policy）。另：论文 Eq. 9 与 Eq. 12 关于损失是否带 $1/(1-\tau)$ 加权**自相矛盾**（仓库实现偏向 Eq. 9），Table 3 的 1-view 与 2-views 数字完全相同的原因未核到。
 
+## 3.14 Pi4 vs Pi3 / Pi3X：作者同协议比较（2026-12-08）
+
+以下数值全部来自 [Pi4 原文 v1 Table 2](https://arxiv.org/html/2611.23144v1#S5.T2)，是 **Pi4 作者报告**，未由本仓复跑；保留上面的历史表，不与其它论文自报值拼接。分析与固定源码定位见 [Pi4 正文](../../papers/3d-reconstruction/2026-pi4.md) 和 [来源核查及独立复核](../../reports/2026-12-08-pi4-source-check.md)。
+
+| 指标／口径 | Pi3 | Pi3X | Pi4 |
+|---|---:|---:|---:|
+| 几何评测 loaded params | 959M | 992M | 343M |
+| 单目组平均名次 ↓ | 2.96 | 2.57 | 3.50 |
+| 综合平均名次 ↓ | 3.85 | 3.10 | 3.00 |
+| Sintel 视频 AbsRel ↓ | 0.211 | 0.189 | 0.160 |
+| KITTI 视频 AbsRel ↓ | 0.037 | 0.034 | 0.036 |
+| 独立度量尺度误差均值 ↓ | 未列 | **16.92%** | 20.11% |
+
+**读表协议**：几何覆盖四组、16 个任务／数据集设置；先在各组内平均指标名次，再将四组等权平均，综合值是名次。单目深度逐帧 median-scale 对齐，视频深度整序列 scale-and-shift 对齐；两者均不能证明原生米制尺度准确。独立尺度表用无尺度拟合、无 ICP 的点云半径相对误差，7-Scenes／ETH3D／NRGBD 等权，且不计入综合名次。**Pi3X 在该独立尺度均值上更好**；Pi4 的综合名次与 Sintel 优势不代表各任务全面胜出，也未给方差或显著性。343M 仅为几何评测口径，完整几何＋运动模型约 0.5B。
+
+**方法与使用边界**：Pi4 将参考无关几何扩展到几何条件化二维对应、三维轨迹和移动物体 mask，适合离线联合几何／运动分析。它对全组输入做 joint attention，**不是 causal streaming**；CPU staging 不提供持续在线状态、回环或有界时序记忆保证。固定源码 `b9f771f02c5d643523773a95c733e7ea2ba6c171` 公开模型与推理，未见完整训练 loop／loss、recipe 和 Tables 2–5 重跑链路；权重实际加载、完整 scorer／split、训练数据许可与本地速度显存均未验证。Pi3／Pi3X 的历史分支与许可本次没有重新审计。
+
+**许可**：Pi4 原始代码与权重分别由 [LICENSE](https://github.com/yyfz/Pi4/blob/b9f771f02c5d643523773a95c733e7ea2ba6c171/LICENSE) 和 [LICENSE_MODEL](https://github.com/yyfz/Pi4/blob/b9f771f02c5d643523773a95c733e7ea2ba6c171/LICENSE_MODEL) 规定为 CC BY-NC 4.0；[NOTICE](https://github.com/yyfz/Pi4/blob/b9f771f02c5d643523773a95c733e7ea2ba6c171/NOTICE) 保留第三方上游限制，含 CoWTracker 的 FAIR Noncommercial Research License。源码公开不等于允许商用。
+
 ## 4. 复现优先级
 
 1. **VGGT-Ω gated checkpoint sanity check**：申请 `facebook/VGGT-Omega` 权重，先跑 3-10 张图和一个短视频，导出 depth / cameras / GLB，记录 1B-512 显存和速度。
@@ -418,6 +437,7 @@ LRFM 的几何证据也值得记，因为**它是在用更少相机信息的前�
 - Pi3 analysis note: [`../../papers/3d-reconstruction/2026-pi3.md`](../../papers/3d-reconstruction/2026-pi3.md)
 - Pi3 GitHub: <https://github.com/yyfz/Pi3>
 - Pi3 OpenReview: <https://openreview.net/forum?id=DTQIjngDta>
+- Pi4 analysis note: [2026-pi4](../../papers/3d-reconstruction/2026-pi4.md)；[来源核查与独立复核](../../reports/2026-12-08-pi4-source-check.md)；[原文 v1](https://arxiv.org/html/2611.23144v1)；[固定源码](https://github.com/yyfz/Pi4/tree/b9f771f02c5d643523773a95c733e7ea2ba6c171)。
 - LingBot-Map analysis note: [`../../papers/3d-reconstruction/2026-lingbot-map.md`](../../papers/3d-reconstruction/2026-lingbot-map.md)
 - Existing feed-forward comparison: [`../../reports/feedforward_3d_reconstruction_compare.md`](../../reports/feedforward_3d_reconstruction_compare.md)
 - MoGe-3 analysis note: [`../../papers/3d-reconstruction/2026-moge3.md`](../../papers/3d-reconstruction/2026-moge3.md)

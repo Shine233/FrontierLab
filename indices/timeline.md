@@ -40,6 +40,7 @@
 - [Orbis 2](.././papers/world-models/2026-orbis2.md) — 以低频抽象预测引导高频细节生成，并结合 diffusion forcing 预训练与 teacher forcing 微调。
 - [OWMDrive](.././papers/world-models/2026-owmdrive.md) — 以多尺度时空占据 token 自回归预测未来场景，条件化扩散轨迹规划，并用安全奖励强化。
 - [Pi3](.././papers/3d-reconstruction/2026-pi3.md) — 去掉参考帧偏置，用置换等变架构 + 仿射不变位姿 + 尺度不变局部点图，实现任意视图 feed-forward 几何重建
+- [Pi4](.././papers/3d-reconstruction/2026-pi4.md) — 共享视觉编码器，以几何条件化运动分支预测二维对应，再提升到目标视图三维表面；统一重建、跟踪与运动分割
 - [R3](.././papers/3d-reconstruction/2026-r3.md) — 放弃全局坐标系回归，用轻量 MLP 在 DA3 相机 token 上预测成对相对位姿 + 旋转/平移解耦置信度，把绝对位姿降级为下游置信度加权装配，同一 checkpoint 兼顾有界内存流式与全上下文推理
 - [RayDer](.././papers/3d-reconstruction/2026-rayder.md) — 把自监督 NVS 的三网络流水线（相机估计 / 场景重建 / 渲染）合并进单个 transformer，再用一个「只在训练期存在」的动态状态向量吸收视频里的运动内容，从而能直接在无约束真实视频上稳定训练，使自监督 NVS 首次表现出干净的数据/算力幂律缩放
 - [REDI-Match](.././papers/image-matching/2026-redi-match.md) — 将视觉基础模型蒸馏到旋转等变编码器，以匹配熵选择离散方向后细化稠密对应。
@@ -60,7 +61,7 @@
 - [Xiaomi Auto World Model / JointWM](.././papers/world-models/2026-xiaomi-auto-world-model.md) — 
 - [Zero-Shot DINOv3-Based Image Matching via Many-to-Many Association](.././papers/image-matching/2026-zeroshot-dinov3-match.md) — 不训练、直接用 DINOv3 特征做匹配：承认通用特征语义强但几何歧义大（最近邻常是错的几何对应），因此保留多对多关联并把估计写成极大似然推断，据此导出两阶段 LO-RANSAC，配合层选择与位置偏置校正形成零样本管线。
 
-方向分布：3d-reconstruction: 30, dense-vision: 7, depth-estimation: 1, efficient-training-inference: 2, evaluation-benchmarks: 8, generation-diffusion: 7, image-matching: 6, monocular-depth: 2, multi-agent: 1, online-streaming: 1, robotics-autonomous-driving: 14, slam: 1, vision-foundation-models: 5, visual-localization: 6, world-models: 16
+方向分布：3d-reconstruction: 31, dense-vision: 8, depth-estimation: 1, efficient-training-inference: 2, evaluation-benchmarks: 8, generation-diffusion: 7, image-matching: 6, monocular-depth: 2, multi-agent: 1, online-streaming: 1, robotics-autonomous-driving: 15, slam: 1, vision-foundation-models: 5, visual-localization: 6, world-models: 16
 
 ## 2025
 

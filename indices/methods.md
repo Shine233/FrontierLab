@@ -207,6 +207,10 @@
 
 - [MegaSaM](.././papers/3d-reconstruction/2025-megasam.md) （2025）
 
+## dense-4d-tracking
+
+- [Pi4](.././papers/3d-reconstruction/2026-pi4.md) （2026）
+
 ## dense-feature-learning
 
 - [DINOv3](.././papers/vision-foundation-models/2025-dinov3.md) （2025）
@@ -404,6 +408,7 @@
 - [MAGiSt3R](.././papers/3d-reconstruction/2026-magist3r.md) （2026）
 - [NoPo4D](.././papers/3d-reconstruction/2026-nopo4d.md) （2026）
 - [Pi3](.././papers/3d-reconstruction/2026-pi3.md) （2026）
+- [Pi4](.././papers/3d-reconstruction/2026-pi4.md) （2026）
 - [R3](.././papers/3d-reconstruction/2026-r3.md) （2026）
 - [Trust3R](.././papers/3d-reconstruction/2026-trust3r.md) （2026）
 - [VGGT-Omega](.././papers/3d-reconstruction/2026-vggt-omega.md) （2026）
@@ -518,6 +523,10 @@
 ## geometry-conditioned-generation
 
 - [GeoDrive](.././papers/world-models/2025-geodrive.md) （2025）
+
+## geometry-conditioned-motion
+
+- [Pi4](.././papers/3d-reconstruction/2026-pi4.md) （2026）
 
 ## geometry-foundation-model
 
@@ -815,6 +824,7 @@
 ## permutation-equivariant-visual-geometry
 
 - [Pi3](.././papers/3d-reconstruction/2026-pi3.md) （2026）
+- [Pi4](.././papers/3d-reconstruction/2026-pi4.md) （2026）
 
 ## plucker-ray-conditioning
 

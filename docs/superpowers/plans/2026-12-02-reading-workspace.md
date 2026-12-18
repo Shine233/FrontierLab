@@ -102,7 +102,7 @@ GET `/api/reading/document?id=`, `/api/reading/desk?q=&state=`, `/api/reading/fi
 ### 字号、模型配置与对比设计补充（2026-12-02）
 
 - 阅读滑块改为中文字号和磅数下拉选择，默认四号 14 磅；旧像素值保留为对应磅数原设置，手机不再额外缩小。回归覆盖字号计算、刷新保持及旧设置兼容。
-- 模型预设为 `gpt-6-astra`、`gpt-6.1-sol`、`gpt-5.6-sol`、`gpt-6.2-sol`，默认 `ultra`，可选 `xhigh`；保留缓存及自定义输入、显式 CLI 继承和入队配置冻结。预设不依赖过期模型缓存。
+- 模型预设为 `gpt-6.3-astra`、`gpt-6-astra`、`gpt-6.1-sol`、`gpt-5.6-sol`、`gpt-6.2-sol`，默认使用 `gpt-6.3-astra`，推理强度默认 `ultra`、可选 `xhigh`；保留缓存及自定义输入、显式 CLI 继承和入队配置冻结。预设不依赖过期模型缓存。
 - 当前提供方、Codex CLI 0.172.0 的四模型乘两档强度共八次最小隔离调用全部通过，exit 0 且返回有效结构化响应。记录位于忽略目录 `.frontierlab/reading-verification/model-smoke-2026-12-02.json`。只能证明请求可调用，不能证明提供方内部模型映射、实际推理档位或长任务质量；未修改宿主 CLI 配置。
 - 字号/配置改动后 Python 全量 118 passed、6 subtests passed，Node 六组 28 passed；随后新增只读设计路由，服务器六项测试通过。实际 Chrome 验证字号、刷新、模型列表、默认强度、看板四视图/证据链接/演示按钮、1440/1920/768/390/375px 及明暗/系统主题，无页面横向溢出、资源错误、脚本异常或 CSP 错误；看板没有写请求。截图与 JSON 位于 `.frontierlab/reading-verification/`。
 - 对比看板仅产出[设计](../specs/2026-12-02-comparison-dashboard-design.md)和[交互样例](../../../.planning/sketches/004-comparison-dashboard/README.md)，在固定 8766 的 `/designs/comparison/` 只读展示。正式集合、写回和 AI 审查功能等待用户确认后实施。

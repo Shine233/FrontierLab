@@ -274,4 +274,13 @@ dialog { max-width: min(900px, 94vw); max-height: 90vh; }
 .backlog-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 16px 0; padding: 12px 16px; border: 1px solid var(--line); background: var(--surface); border-radius: 8px; }
 .backlog-note, .backlog-group > h3, .backlog-group > p { margin: 12px 16px; }
 .backlog-group { border-top: 1px solid var(--line); }
+.organize-toolbar, .taxonomy-controls { margin: 12px 20px; }
+.clue-actions { flex: 0 1 340px; justify-content: flex-end; }
+.clue-note { white-space: pre-wrap; overflow-wrap: anywhere; margin: 8px 0; }
+.taxonomy-suggestions { max-height: 680px; overflow: auto; border-top: 1px solid var(--line); }
+.taxonomy-suggestion { border-bottom: 1px solid var(--line); padding: 14px 20px; overflow-wrap: anywhere; }
+.taxonomy-suggestion p { margin: 5px 0; font-size: 12px; }
+.taxonomy-suggestion small { display: block; color: var(--muted); margin-top: 5px; }
+.taxonomy-suggestion .toolbar { margin-top: 12px; }
+@media(max-width:700px) { .clue-actions { justify-content: flex-start; flex-basis: 100%; } .list-row:has(.clue-actions) { flex-wrap: wrap; } }
 @media(max-width:700px) { .filter-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .review-strip { flex-wrap: wrap; } .sidebar.open { top: 36px; } }
